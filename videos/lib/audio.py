@@ -753,6 +753,21 @@ def fx(kind, dur=None):
             tone = lp(saw(f, n) * 0.6 + np.sin(2 * np.pi * f * n) * 0.4, 1800) * env * (1 + 0.04 * np.sin(2 * np.pi * 5.5 * n))
             add(out, tone, [0, 0.5, 1.0, 1.5][i], 0.5)
         return reverb(out, 2.5, 0.5, seed=41)[:len(t)] * 0.6
+    if kind == "mer":  # the sea around a ship: slow swells of low noise, a hiss of foam on each one (an ambience bed)
+        d = dur or 8.0
+        t = t_axis(d)
+        r = np.random.default_rng(int(d * 100) % 9973 + 5)
+        houle = 0.5 + 0.5 * np.sin(2 * np.pi * 0.16 * t + 0.4) * np.sin(2 * np.pi * 0.07 * t + 1.1)
+        bas = lp(r.normal(0, 1, len(t)), 400) * (0.4 + 0.6 * houle)
+        ecume = bp(r.normal(0, 1, len(t)), 1500, 6000) * houle ** 3 * 0.25
+        fade = np.clip(np.minimum(t / 1.5, (d - t) / 1.5), 0, 1)
+        return (bas * 0.55 + ecume) * fade
+    if kind == "moteur":  # a ship's diesel far below deck: a low steady hum (bed)
+        d = dur or 8.0
+        t = t_axis(d)
+        hum = sum(np.sin(2 * np.pi * 42 * h * t + h) / h for h in (1, 2, 3, 4)) * (0.85 + 0.15 * np.sin(2 * np.pi * 7 * t))
+        fade = np.clip(np.minimum(t / 2.0, (d - t) / 2.0), 0, 1)
+        return lp(hum, 300) * 0.18 * fade
     raise ValueError(kind)
 
 
