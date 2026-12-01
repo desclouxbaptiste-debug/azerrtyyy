@@ -49,69 +49,223 @@ function ampoule(g, x, y, z, puissance = 3) {
 }
 
 
-const toile = (x, w, h) => { x.fillStyle = "#8A8466"; x.fillRect(0, 0, w, h); for (let i = 0; i < 6; i++) { x.fillStyle = "rgba(0,0,0,.12)"; x.fillRect(i * w / 6, 0, 2, h); } grainDe(x, w, h, 0.07, 41, 700); };
-const herbe = (x, w, h) => { x.fillStyle = "#5E6E48"; x.fillRect(0, 0, w, h); grainDe(x, w, h, 0.1, 43, 900); };
-const merTex = (x, w, h) => { x.fillStyle = "#3E4C52"; x.fillRect(0, 0, w, h); const r = rng(47); for (let i = 0; i < 120; i++) { x.fillStyle = `rgba(${200 + r() * 40},${210 + r() * 30},${215 + r() * 30},${0.05 + r() * 0.12})`; x.fillRect(r() * w, r() * h, 6 + r() * 18, 2); } };
-const sable = (x, w, h) => { x.fillStyle = "#A89C80"; x.fillRect(0, 0, w, h); grainDe(x, w, h, 0.08, 53, 900); };
-const coque = (x, w, h) => { x.fillStyle = "#5A6066"; x.fillRect(0, 0, w, h); x.fillStyle = "rgba(0,0,0,.2)"; for (let i = 0; i < 8; i++) x.fillRect(0, i * h / 8, w, 2); grainDe(x, w, h, 0.07, 59, 500); };
+// ---------------------------------------------------------------- painted textures of the sets (detailed, sharp)
+const toile = (x, w, h) => { x.fillStyle = "#8C866A"; x.fillRect(0, 0, w, h); for (let i = 0; i < 8; i++) { x.fillStyle = "rgba(0,0,0,.13)"; x.fillRect(i * w / 8, 0, 2, h); x.fillStyle = "rgba(255,255,240,.05)"; x.fillRect(i * w / 8 + 3, 0, 1, h); } for (let j = 0; j < 4; j++) { x.fillStyle = "rgba(0,0,0,.06)"; x.fillRect(0, j * h / 4, w, 1); } grainDe(x, w, h, 0.07, 41, 900); };
+const herbe = (x, w, h) => { x.fillStyle = "#5A6C44"; x.fillRect(0, 0, w, h); const r = rng(43); for (let i = 0; i < 900; i++) { x.fillStyle = r() > 0.5 ? "#6E8050" : "#4A5A38"; x.fillRect(r() * w, r() * h, 1, 2 + r() * 3); } };
+const sable = (x, w, h) => { x.fillStyle = "#B4A88A"; x.fillRect(0, 0, w, h); for (let j = 0; j < 10; j++) { x.strokeStyle = "rgba(90,80,60,.18)"; x.lineWidth = 2; x.beginPath(); for (let i = 0; i <= w; i += 4) { const y = j * h / 10 + 3 * Math.sin(i * 0.2 + j); if (i) x.lineTo(i, y); else x.moveTo(i, y); } x.stroke(); } grainDe(x, w, h, 0.08, 53, 900); };
+const sableMouille = (x, w, h) => { sable(x, w, h); x.fillStyle = "rgba(60,62,58,.45)"; x.fillRect(0, 0, w, h); };
+const pont = (x, w, h) => { x.fillStyle = "#6A6458"; x.fillRect(0, 0, w, h); for (let i = 0; i < 8; i++) { x.fillStyle = "rgba(0,0,0,.35)"; x.fillRect(i * w / 8, 0, 2, h); x.fillStyle = "rgba(0,0,0,.25)"; x.fillRect(i * w / 8, ((i * 37) % 64) / 64 * h, w / 8, 2); } grainDe(x, w, h, 0.07, 57, 500); };
+const coqueTex = (x, w, h) => { x.fillStyle = "#6A7076"; x.fillRect(0, 0, w, h); x.fillStyle = "#3A3E42"; x.fillRect(0, 0, w, h * 0.32); x.fillStyle = "#24282A"; x.fillRect(0, h * 0.3, w, h * 0.03); for (let i = 0; i < 10; i++) { x.fillStyle = "rgba(0,0,0,.18)"; x.fillRect(i * w / 10, h * 0.33, 2, h * 0.67); } const r = rng(59); for (let i = 0; i < 26; i++) { x.fillStyle = `rgba(110,70,40,${0.08 + r() * 0.12})`; x.fillRect(r() * w, h * (0.45 + r() * 0.4), 2, 6 + r() * 20); } grainDe(x, w, h, 0.06, 61, 500); };
+const brique = (x, w, h) => { x.fillStyle = "#6E5A4E"; x.fillRect(0, 0, w, h); x.fillStyle = "rgba(30,24,20,.5)"; for (let j = 0; j < 16; j++) { x.fillRect(0, j * h / 16, w, 1); for (let i = 0; i < 8; i++) x.fillRect(i * w / 8 + (j % 2) * w / 16, j * h / 16, 1, h / 16); } grainDe(x, w, h, 0.08, 63, 600); };
+const paves = (x, w, h) => { x.fillStyle = "#6A6A64"; x.fillRect(0, 0, w, h); x.fillStyle = "rgba(20,20,18,.45)"; for (let j = 0; j < 8; j++) { x.fillRect(0, j * h / 8, w, 2); for (let i = 0; i < 6; i++) x.fillRect(i * w / 6 + (j % 2) * w / 12, j * h / 8, 2, h / 8); } grainDe(x, w, h, 0.09, 65, 700); };
+const facade = c => (x, w, h) => { x.fillStyle = c; x.fillRect(0, 0, w, h); grainDe(x, w, h, 0.06, 67, 500); for (let j = 0; j < 2; j++) for (let i = 0; i < 3; i++) { const fx = w * (0.14 + i * 0.3), fy = h * (0.2 + j * 0.42); x.fillStyle = "#24282C"; x.fillRect(fx, fy, w * 0.14, h * 0.24); x.fillStyle = "#EDE9DE"; x.fillRect(fx - 2, fy - 2, w * 0.14 + 4, 3); x.fillRect(fx + w * 0.07 - 1, fy, 2, h * 0.24); x.fillStyle = "#4A5A52"; x.fillRect(fx - 6, fy, 5, h * 0.24); x.fillRect(fx + w * 0.14 + 1, fy, 5, h * 0.24); } };
+const bouee = (x, w, h) => { x.fillStyle = "#E8E4DA"; x.fillRect(0, 0, w, h); x.fillStyle = "#A8402E"; for (let i = 0; i < 4; i++) x.fillRect(i * w / 4, 0, w / 8, h); };
 
-// ---------------------------------------------------------------- the tent in the camp, England
+// ---------------------------------------------------------------- the sky: a dome with its gradient, clouds, stars and moon
+function toileCiel({ haut, milieu, horizon, bas, nuages = 0, nuageCouleur = "255,255,255", etoiles = 0, lune = null, lueur = null, graine = 1 }) {
+  const c = document.createElement("canvas"); c.width = 2048; c.height = 1024; const x = c.getContext("2d"), r = rng(graine);
+  const g = x.createLinearGradient(0, 0, 0, 1024); g.addColorStop(0, haut); g.addColorStop(0.36, milieu); g.addColorStop(0.5, horizon); g.addColorStop(0.52, bas); g.addColorStop(1, bas);
+  x.fillStyle = g; x.fillRect(0, 0, 2048, 1024);
+  if (lueur) { const l = x.createRadialGradient(1024, 512, 0, 1024, 512, 700); l.addColorStop(0, lueur); l.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = l; x.fillRect(0, 200, 2048, 330); }
+  for (let i = 0; i < etoiles; i++) { x.fillStyle = `rgba(230,235,255,${0.3 + r() * 0.6})`; x.fillRect(r() * 2048, r() * 430, 1 + r() * 1.6, 1 + r() * 1.6); }
+  if (lune) { const [u, v] = lune; const l = x.createRadialGradient(u, v, 0, u, v, 120); l.addColorStop(0, "rgba(220,228,240,.5)"); l.addColorStop(1, "rgba(220,228,240,0)"); x.fillStyle = l; x.fillRect(u - 130, v - 130, 260, 260); x.fillStyle = "#E6EAF0"; x.beginPath(); x.arc(u, v, 22, 0, TAU); x.fill(); }
+  for (let i = 0; i < nuages; i++) {   // soft banks of cloud, thicker near the horizon
+    const cx = r() * 2048, cy = 180 + Math.pow(r(), 0.6) * 300, w = 160 + r() * 380, h = 26 + r() * 50, a = 0.08 + r() * 0.22;
+    for (let k = 0; k < 6; k++) { const px = cx + (r() - 0.5) * w, py = cy + (r() - 0.5) * h, rr = h * (0.8 + r()); const l = x.createRadialGradient(px, py, 0, px, py, rr * 2.2); l.addColorStop(0, `rgba(${nuageCouleur},${a})`); l.addColorStop(1, `rgba(${nuageCouleur},0)`); x.fillStyle = l; x.fillRect(px - rr * 2.4, py - rr * 2.4, rr * 4.8, rr * 4.8); }
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+const CIELS = {
+  port: toileCiel({ haut: "#6E8094", milieu: "#A6B2BA", horizon: "#CDD2D0", bas: "#8A949A", nuages: 70, nuageCouleur: "235,236,232", graine: 3 }),
+  camp: toileCiel({ haut: "#7C8C9C", milieu: "#B6BEC0", horizon: "#DADAD0", bas: "#9AA096", nuages: 50, nuageCouleur: "240,238,230", lueur: "rgba(255,236,200,.35)", graine: 5 }),
+  nuit: toileCiel({ haut: "#04070E", milieu: "#0C1420", horizon: "#1C2836", bas: "#0A1018", nuages: 30, nuageCouleur: "60,72,90", etoiles: 900, lune: [1180, 300], graine: 7 }),
+  aube: toileCiel({ haut: "#3E4A5C", milieu: "#8A8C96", horizon: "#D8B898", bas: "#6E7478", nuages: 60, nuageCouleur: "200,170,150", lueur: "rgba(255,200,150,.55)", graine: 9 }),
+  plage: toileCiel({ haut: "#6A7A8C", milieu: "#A2ACB4", horizon: "#D6D4CA", bas: "#8E989E", nuages: 60, nuageCouleur: "236,236,230", lueur: "rgba(255,230,200,.3)", graine: 11 }),
+};
+const dome = new THREE.Mesh(new THREE.SphereGeometry(2000, 48, 24), new THREE.MeshBasicMaterial({ map: CIELS.port, side: THREE.BackSide, fog: false, depthWrite: false }));
+dome.renderOrder = -10; st.scene.add(dome);
+
+// ---------------------------------------------------------------- the camp in England: the field, the rows of tents, a truck, the trees
+const camp = new THREE.Group(); st.plateau.add(camp);
+{
+  plan(camp, lam({ map: peint(64, 64, herbe, 60, 60) }), 400, 400, 0, 0, 0, 0, -Math.PI / 2);
+  const tc = lam({ map: peint(64, 64, toile, 2, 2) }), tri = new THREE.Shape([new THREE.Vector2(-2.6, 0), new THREE.Vector2(2.6, 0), new THREE.Vector2(0, 3.0)]);
+  const tg = new THREE.ExtrudeGeometry(tri, { depth: 8, bevelEnabled: false });
+  for (let r = 0; r < 4; r++) for (let i = 0; i < 7; i++) { const m = new THREE.Mesh(tg, tc); m.position.set(-24 + i * 8, 0, -12 - r * 12); camp.add(m); boite(camp, lam({ color: "#4A4636" }), 1.4, 2.0, 0.05, -24 + i * 8, 1.0, -12 - r * 12 + 8.02); }
+  for (let i = 0; i < 9; i++) { const c = new THREE.Mesh(new THREE.ConeGeometry(2.2, 3.4, 12), tc); c.position.set(-30 + i * 7.5, 1.7, 12); camp.add(c); }
+  const arbre = (x, z, s) => { cylindre(camp, lam({ color: "#3A3026" }), 0.25 * s, 0.35 * s, 4 * s, x, 2 * s, z, 7); for (let k = 0; k < 4; k++) { const b = new THREE.Mesh(new THREE.SphereGeometry((2.4 - k * 0.3) * s, 9, 7), lam({ color: ["#3E5032", "#46583A", "#38482E", "#4E6040"][k] })); b.position.set(x + (k - 1.5) * 0.9 * s, (4.2 + k * 0.9) * s, z + Math.sin(k) * s); camp.add(b); } };
+  const r = rng(77); for (let i = 0; i < 26; i++) arbre(-70 + i * 5.6 + r() * 2, -70 - r() * 12, 1.2 + r() * 0.6);
+  for (let i = 0; i < 8; i++) arbre(-50 + r() * 4, 30 - i * 12, 1.1 + r() * 0.5);
+  // a canvas-covered truck parked along the track
+  const camion = new THREE.Group(); camion.position.set(9, 0, 2); camion.rotation.y = -0.4; camp.add(camion);
+  { const v = lam({ color: "#4E5038" }); boite(camion, v, 2.3, 0.4, 6.2, 0, 0.9, 0); boite(camion, v, 2.2, 1.5, 1.8, 0, 1.8, -2.1); boite(camion, lam({ color: "#1A1E20", emissive: "#6A7680", emissiveIntensity: 0.3 }), 1.9, 0.6, 0.02, 0, 2.2, -3.01); boite(camion, lam({ color: "#5E5C44" }), 2.3, 1.9, 4.2, 0, 2.05, 1.0); for (const s of [-1, 1]) for (const z of [-2.0, 1.0, 2.4]) { const w = cylindre(camion, lam({ color: "#18181A" }), 0.48, 0.48, 0.35, s * 1.05, 0.48, z, 14); w.rotation.z = Math.PI / 2; } }
+  plan(camp, lam({ map: peint(64, 64, (x, w, h) => { x.fillStyle = "#6A604C"; x.fillRect(0, 0, w, h); grainDe(x, w, h, 0.1, 79, 700); }, 1, 30) }), 4, 200, 6, 0.02, -20, 0, -Math.PI / 2);   // the dirt track
+  for (let i = 0; i < 10; i++) boite(camp, lam({ map: peint(64, 64, bois) }), 0.9, 0.7, 0.6, 3 + (i % 3) * 1.0, 0.35 + Math.floor(i / 3) * 0.7, -3 - (i % 2) * 0.1);   // stacked crates
+}
+
+// ---------------------------------------------------------------- inside the tent
 const tente = new THREE.Group(); st.plateau.add(tente);
 const LIT = { x: -1.55, y: 0.45, z: 0 };
+const ampouleTente = lam({ color: "#2A2620", emissive: "#FFE2B0", emissiveIntensity: 1 });
 {
   const tri = new THREE.Shape([new THREE.Vector2(-2.8, 0), new THREE.Vector2(2.8, 0), new THREE.Vector2(0, 3.2)]);
   const g = new THREE.ExtrudeGeometry(tri, { depth: 11, bevelEnabled: false });
   const m = new THREE.Mesh(g, lam({ map: peint(64, 64, toile, 4, 3), side: THREE.BackSide })); m.position.set(0, 0, -6); tente.add(m);
   plan(tente, lam({ map: peint(64, 64, herbe, 4, 8) }), 5.6, 11, 0, 0.01, -0.5, 0, -Math.PI / 2);
-  const bois = lam({ color: "#5A4C3A" }), drap = lam({ color: "#6E6A54" });
-  for (const s of [-1, 1]) for (let z = -4; z <= 3.2; z += 1.8) { boite(tente, bois, 0.75, 0.06, 1.9, s * 1.55, 0.42, z); boite(tente, drap, 0.72, 0.08, 1.3, s * 1.55, 0.49, z + 0.25); for (const dx of [-0.33, 0.33]) for (const dz of [-0.9, 0.9]) boite(tente, bois, 0.04, 0.42, 0.04, s * 1.55 + dx, 0.21, z + dz); }
-  boite(tente, bois, 0.08, 3.1, 0.08, 0, 1.55, -5.9); boite(tente, bois, 0.08, 3.1, 0.08, 0, 1.55, 4.9);
-  plan(tente, lam({ color: "#0A0C0E", emissive: "#D8DCD0", emissiveIntensity: 0.95 }), 1.6, 2.2, 0, 1.1, 4.97, Math.PI);
+  const bois2 = lam({ map: peint(64, 64, bois) }), drap = lam({ color: "#6E6A54" }), sacMat = lam({ color: "#5E5236" });
+  for (const s of [-1, 1]) for (let z = -4; z <= 3.2; z += 1.8) {
+    boite(tente, bois2, 0.75, 0.06, 1.9, s * 1.55, 0.42, z); boite(tente, drap, 0.72, 0.08, 1.3, s * 1.55, 0.49, z + 0.25); boite(tente, lam({ color: "#D6D2C4" }), 0.45, 0.08, 0.3, s * 1.55, 0.52, z - 0.75);
+    for (const dx of [-0.33, 0.33]) for (const dz of [-0.9, 0.9]) boite(tente, bois2, 0.04, 0.42, 0.04, s * 1.55 + dx, 0.21, z + dz);
+    boite(tente, sacMat, 0.4, 0.32, 0.26, s * 2.2, 0.16, z + 0.5);                                  // kit bag by the bed
+    for (const dx of [-0.08, 0.08]) boite(tente, lam({ color: "#241C14" }), 0.1, 0.12, 0.28, s * 1.1 + dx, 0.06, z - 0.6);   // boots
+  }
+  boite(tente, bois2, 0.08, 3.1, 0.08, 0, 1.55, -5.9); boite(tente, bois2, 0.08, 3.1, 0.08, 0, 1.55, 4.9); boite(tente, bois2, 0.06, 0.06, 11, 0, 3.05, -0.5);
+  // a folding table with a map and mugs at the back; a line with shirts drying; a hanging bulb
+  boite(tente, bois2, 1.2, 0.05, 0.7, 0, 0.74, -4.9); for (const dx of [-0.55, 0.55]) boite(tente, bois2, 0.04, 0.72, 0.6, dx, 0.36, -4.9);
+  boite(tente, lam({ color: "#C8C0A4" }), 0.8, 0.005, 0.5, 0, 0.775, -4.9);
+  for (const dx of [0.42, -0.4]) cylindre(tente, lam({ color: "#8A8E86" }), 0.04, 0.035, 0.09, dx, 0.82, -4.75, 10);
+  cylindre(tente, lam({ color: "#2A2826" }), 0.006, 0.006, 1.2, 0, 2.45, -1.5, 4); const b = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 8), ampouleTente); b.position.set(0, 1.82, -1.5); tente.add(b);
+  const fil = cylindre(tente, lam({ color: "#2A2826" }), 0.006, 0.006, 4.4, 1.2, 2.0, -2.6, 4); fil.rotation.x = Math.PI / 2;
+  for (let i = 0; i < 3; i++) boite(tente, lam({ color: ["#6A604A", "#7A7458", "#5E5844"][i] }), 0.02, 0.55, 0.45, 1.2, 1.7, -3.8 + i * 0.9);
+  plan(tente, lam({ color: "#0A0C0E", emissive: "#E2E4D8", emissiveIntensity: 0.95 }), 1.6, 2.2, 0, 1.1, 4.97, Math.PI);
+}
+// Jean's kit laid out on the next bed: the rucksack, folded clothes, a mess tin, a towel
+const paquetage = new THREE.Group(); tente.add(paquetage);
+{
+  boite(paquetage, lam({ color: "#5E5236" }), 0.42, 0.34, 0.3, -1.55, 0.7, 1.75); boite(paquetage, lam({ color: "#4E442C" }), 0.44, 0.1, 0.32, -1.55, 0.9, 1.78);
+  for (const dx of [-0.12, 0.12]) boite(paquetage, lam({ color: "#3A3222" }), 0.05, 0.36, 0.02, -1.55 + dx, 0.72, 1.92);
+  for (let k = 0; k < 3; k++) boite(paquetage, lam({ color: ["#6A604A", "#7A7458", "#5E5844"][k] }), 0.34, 0.05, 0.26, -1.42, 0.56 + k * 0.05, 1.12);
+  const g = cylindre(paquetage, lam({ color: "#9A9C94" }), 0.09, 0.09, 0.06, -1.78, 0.56, 1.2, 14); g.scale.z = 0.7;
+  boite(paquetage, lam({ color: "#D6D2C4" }), 0.2, 0.03, 0.5, -1.82, 0.55, 1.6);
 }
 const jourTente = new THREE.PointLight("#E8E6D8", 4, 0, 1.4); jourTente.position.set(0, 1.6, 3.8); tente.add(jourTente);
+const lampeTente = new THREE.PointLight("#FFD8A8", 2.5, 0, 1.5); lampeTente.position.set(0, 1.75, -1.5); tente.add(lampeTente);
 
-// ---------------------------------------------------------------- the sea, the landing ship, the fleet, the coast
+// ---------------------------------------------------------------- the sea: waves in relief, foam on the crests, the light on them
 const mer = new THREE.Group(); st.plateau.add(mer);
-const texMer = peint(64, 64, merTex, 120, 120);
-{ const p = new THREE.Mesh(new THREE.PlaneGeometry(1600, 1600), lam({ map: texMer })); p.rotation.x = -Math.PI / 2; mer.add(p); }
-function navire(g, o = {}) {   // a landing ship: long hull, deckhouse, rails, gangways at the bow
+const VAGUES = (() => {
+  const geo = new THREE.PlaneGeometry(900, 900, 150, 150); geo.rotateX(-Math.PI / 2);
+  const n = geo.attributes.position.count, base = geo.attributes.position.array.slice(), col = new Float32Array(n * 3);
+  geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  const mat = new THREE.MeshPhongMaterial({ vertexColors: true, flatShading: true, shininess: 70, specular: new THREE.Color("#8A98A4") });
+  const m = new THREE.Mesh(geo, mat); mer.add(m);
+  const loin = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshPhongMaterial({ color: "#3A4850", shininess: 40, specular: new THREE.Color("#55606A") })); loin.rotation.x = -Math.PI / 2; loin.position.y = -0.25; mer.add(loin);
+  const eau = new THREE.Color(), ecume = new THREE.Color("#D8DEE0"), c = new THREE.Color();
+  let dernier = null;
+  return {
+    mat, loin,
+    animer(t, amp, couleur) {
+      const cle = `${t.toFixed(3)}|${amp}|${couleur}`; if (cle === dernier) return; dernier = cle;
+      eau.set(couleur); loin.material.color.set(couleur);
+      const p = geo.attributes.position.array;
+      for (let i = 0; i < n; i++) {
+        const x = base[i * 3], z = base[i * 3 + 2], d = Math.min(1, Math.hypot(x, z) / 420);
+        const h = amp * (1 - d * 0.6) * (0.55 * Math.sin(0.09 * x + 0.05 * z + 1.1 * t) + 0.3 * Math.sin(0.13 * z - 0.04 * x + 1.6 * t + 1.3) + 0.18 * Math.sin(0.31 * (x + z) + 2.4 * t) + 0.1 * Math.sin(0.53 * x - 0.47 * z + 3.1 * t));
+        p[i * 3 + 1] = h;
+        const f = clamp((h / Math.max(0.01, amp) - 0.55) / 0.35);
+        c.copy(eau).lerp(ecume, f * 0.75).multiplyScalar(0.92 + 0.16 * (h / Math.max(0.01, amp)));
+        col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+      }
+      geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true; geo.computeVertexNormals();
+    },
+  };
+})();
+// the wake and the foam at the bow (white streaks moving along the hull)
+const sillage = (() => {
+  const c = document.createElement("canvas"); c.width = 128; c.height = 512; const x = c.getContext("2d"), r = rng(81);
+  for (let i = 0; i < 260; i++) { x.fillStyle = `rgba(235,240,240,${0.1 + r() * 0.35})`; const u = r(); x.fillRect(64 + (r() - 0.5) * 120 * Math.min(1, 0.25 + u), u * 512, 3 + r() * 10, 2 + r() * 4); }
+  const t = new THREE.CanvasTexture(c); t.wrapT = THREE.RepeatWrapping; t.repeat.set(1, 3);
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(14, 70), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, opacity: 0.8 })); m.rotation.x = -Math.PI / 2; m.position.set(0, 0.55, 58); mer.add(m);
+  return { m, t };
+})();
+
+// ---------------------------------------------------------------- the landing ship: shaped hull, planked deck, deckhouse and bridge, rails, gear
+function navire(g, o = {}) {
   const n = new THREE.Group(); g.add(n);
-  const h = lam({ map: peint(64, 64, coque, 6, 1) });
-  boite(n, h, 6, 3.2, 46, 0, 0.8, 0);
-  const proue = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 3.2, 3, 1, false, Math.PI / 6), h); proue.scale.set(1, 1, 1.4); proue.position.set(0, 0.8, -23.5); n.add(proue);
-  boite(n, lam({ color: "#6A7076" }), 4, 2.6, 7, 0, 3.7, 6); boite(n, lam({ color: "#4A5056" }), 2.4, 1.6, 3, 0, 5.8, 6.5);
-  for (let i = 0; i < 4; i++) boite(n, lam({ color: "#1A1E22", emissive: "#9AA4AC", emissiveIntensity: 0.3 }), 0.5, 0.4, 0.02, -1.2 + i * 0.8, 4.2, 2.48);
-  for (const s of [-1, 1]) { boite(n, lam({ color: "#3A4046" }), 0.05, 0.05, 44, s * 2.95, 3.3, 0); for (let z = -21; z <= 21; z += 2.4) boite(n, lam({ color: "#3A4046" }), 0.04, 0.9, 0.04, s * 2.95, 2.85, z); }
-  const passerelles = [-1, 1].map(s => { const p = new THREE.Group(); p.position.set(s * 2.6, 2.47, -19); n.add(p); boite(p, lam({ color: "#8A7E68" }), 0.8, 0.06, 9, 0, 0, -4.5); for (const dx of [-0.38, 0.38]) boite(p, lam({ color: "#3A3430" }), 0.04, 0.6, 9, dx, 0.3, -4.5); return p; });
+  const profil = new THREE.Shape([[-3, -23], [3, -23], [3, 13], [2.2, 19], [0, 24.5], [-2.2, 19], [-3, 13]].map(([x, z]) => new THREE.Vector2(x, z)));
+  const hg = new THREE.ExtrudeGeometry(profil, { depth: 3.4, bevelEnabled: false }); hg.rotateX(-Math.PI / 2); hg.translate(0, -1.0, 0);
+  const tc = peint(128, 128, coqueTex, 0.08, 1 / 3.4), td = peint(64, 64, pont, 1.2, 9);
+  const coque = new THREE.Mesh(hg, [lam({ map: td }), lam({ map: tc })]); n.add(coque);   // the top cap is the deck (y = 2.4), the sides the hull
+  const gris = lam({ color: "#6E747A" }), fonce = lam({ color: "#3A4046" }), clair = lam({ color: "#8A9096" });
+  // deckhouse, bridge with windows, mast
+  boite(n, gris, 4.2, 2.6, 7, 0, 3.7, 7); boite(n, clair, 4.4, 0.12, 7.2, 0, 5.05, 7);
+  boite(n, gris, 3.0, 1.6, 3.2, 0, 5.9, 8); boite(n, clair, 3.2, 0.1, 3.4, 0, 6.75, 8);
+  for (let i = 0; i < 5; i++) boite(n, lam({ color: "#101418", emissive: "#5A6670", emissiveIntensity: 0.25 }), 0.42, 0.38, 0.02, -1.0 + i * 0.5, 6.1, 6.39);
+  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const h = new THREE.Mesh(new THREE.CircleGeometry(0.14, 12), lam({ color: "#14181C", emissive: "#4A5660", emissiveIntensity: 0.3 })); h.position.set(s * 2.11, 3.9, 4.5 + i * 1.6); h.rotation.y = s * Math.PI / 2; n.add(h); }
+  cylindre(n, fonce, 0.09, 0.11, 6, 0, 9.5, 8.6, 8); boite(n, fonce, 2.4, 0.08, 0.08, 0, 11.2, 8.6);
+  // rails along both sides, bollards, rope coils, ventilators, life rings
+  for (const s of [-1, 1]) {
+    for (const y of [3.0, 3.5]) boite(n, fonce, 0.04, 0.04, 36, s * 2.92, y, 1.5);
+    for (let z = -17; z <= 18; z += 2) boite(n, fonce, 0.05, 1.1, 0.05, s * 2.92, 2.95, z);
+    for (const z of [-20, -6, 16]) for (const dz of [0, 0.5]) cylindre(n, fonce, 0.11, 0.13, 0.38, s * 2.5, 2.6, z + dz, 10);
+    for (const z of [-3, 12]) { const c = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.06, 6, 16), lam({ color: "#7A6A4E" })); c.rotation.x = Math.PI / 2; c.position.set(s * 2.1, 2.47, z); n.add(c); }
+    const b = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.08, 8, 20), lam({ map: peint(64, 16, bouee, 1, 1) })); b.position.set(s * 2.13, 3.9, 9.8); b.rotation.y = Math.PI / 2; n.add(b);
+    const v = cylindre(n, clair, 0.16, 0.16, 1.0, s * 1.4, 2.9, 1.5, 10); const tv = cylindre(n, clair, 0.2, 0.16, 0.35, s * 1.4, 3.5, 1.65, 10); tv.rotation.x = 0.9;
+  }
+  boite(n, fonce, 1.6, 0.6, 1.0, 0, 2.7, 20.5);                                                      // the anchor winch at the stern
+  const passerelles = [-1, 1].map(s => { const p = new THREE.Group(); p.position.set(s * 2.4, 2.47, -21.5); n.add(p); boite(p, lam({ color: "#8A7E68" }), 0.8, 0.06, 9, 0, 0, -4.5); for (let k = 0; k < 9; k++) boite(p, lam({ color: "#5A4E40" }), 0.8, 0.03, 0.05, 0, 0.04, -0.5 - k); for (const dx of [-0.38, 0.38]) { boite(p, fonce, 0.03, 0.03, 9, dx, 0.6, -4.5); for (let k = 0; k < 4; k++) boite(p, fonce, 0.03, 0.6, 0.03, dx, 0.3, -1 - k * 2.3); } return p; });
   return { n, passerelles };
 }
 const LCI = navire(mer);
+// the fleet: other landing ships (lower detail), bigger grey ships, barrage balloons on cables
 const FLOTTE = new THREE.Group(); mer.add(FLOTTE);
 {
-  const r = rng(61), gris = [lam({ color: "#5A6066" }), lam({ color: "#4E545A" }), lam({ color: "#666C70" })];
-  for (let i = 0; i < 70; i++) {
-    const a = r() * TAU, d = 60 + r() * 420, x = Math.cos(a) * d, z = Math.sin(a) * d, L = 20 + r() * 60, m = gris[i % 3];
-    const b = new THREE.Group(); b.position.set(x, 0, z); b.rotation.y = -0.3 + r() * 0.2; FLOTTE.add(b);
-    boite(b, m, L * 0.16, 3 + r() * 3, L, 0, 1.2, 0); boite(b, m, L * 0.1, 3 + r() * 5, L * 0.15, 0, 4 + r() * 2, L * 0.1);
-    if (r() > 0.45) { const ballon = new THREE.Mesh(new THREE.SphereGeometry(2.2, 10, 8), lam({ color: "#9AA0A4" })); ballon.scale.set(1, 0.75, 2); ballon.position.set(0, 35 + r() * 20, 0); b.add(ballon); const f = cylindre(b, lam({ color: "#2A2E30" }), 0.03, 0.03, 30, 0, 20, 0, 4); }
+  const r = rng(61), gris = [lam({ color: "#5E646A" }), lam({ color: "#52585E" }), lam({ color: "#686E72" })], ballonM = lam({ color: "#A4A8AA" });
+  for (let i = 0; i < 80; i++) {
+    const a = r() * TAU, d = 70 + Math.pow(r(), 0.7) * 700, x = Math.cos(a) * d, z = Math.sin(a) * d, gros = r() > 0.8, L = gros ? 90 + r() * 60 : 40 + r() * 10, m = gris[i % 3];
+    const b = new THREE.Group(); b.position.set(x, 0, z); b.rotation.y = -0.2 + r() * 0.4; FLOTTE.add(b);
+    boite(b, m, L * 0.13, 4, L, 0, 0.8, 0); const proue = new THREE.Mesh(new THREE.ConeGeometry(L * 0.065, L * 0.16, 4), m); proue.rotation.x = -Math.PI / 2; proue.rotation.y = Math.PI / 4; proue.scale.set(1, 1, 0.6); proue.position.set(0, 1.2, -L * 0.57); b.add(proue);
+    boite(b, m, L * 0.09, gros ? 8 : 4, L * 0.16, 0, gros ? 6 : 4, L * 0.1);
+    if (gros) { cylindre(b, m, 1.6, 1.8, 6, 0, 11, -L * 0.05, 10); cylindre(b, m, 0.3, 0.3, 16, 0, 16, L * 0.15, 6); cylindre(b, m, 0.3, 0.3, 12, 0, 14, -L * 0.25, 6); }
+    else cylindre(b, m, 0.15, 0.15, 6, 0, 8, L * 0.12, 6);
+    if (r() > 0.4) { const h = 32 + r() * 26; const bal = new THREE.Mesh(new THREE.SphereGeometry(2.6, 12, 8), ballonM); bal.scale.set(1, 0.72, 2.1); bal.position.set(0, h, 4); b.add(bal); for (const s of [-1, 1]) { const ail = boite(b, ballonM, 0.1, 1.6, 1.6, s * 1.6, h, 8.5); } cylindre(b, lam({ color: "#26282A" }), 0.025, 0.025, h - 3, 0, (h - 3) / 2 + 3, 4, 4); }
   }
 }
+// the coast at dawn: three ridges, lighter as they go (aerial perspective), roofs and a steeple on the nearest
 const cote = new THREE.Group(); mer.add(cote);
 {
-  boite(cote, lam({ color: "#3E463E" }), 1400, 16, 40, 0, 6, -560);
-  const r = rng(67); for (let i = 0; i < 40; i++) boite(cote, lam({ color: i % 2 ? "#5A5E5A" : "#4A4E4A" }), 6 + r() * 8, 5 + r() * 6, 6, -300 + r() * 600, 16, -545);
+  const crete = (z, y, h, coul, graine) => { const r = rng(graine), pts = []; for (let x = -1600; x <= 1600; x += 40) pts.push(new THREE.Vector2(x, h * (0.55 + 0.45 * Math.sin(x * 0.004 + graine) * Math.sin(x * 0.0017 + graine * 2) + 0.15 * r()))); pts.push(new THREE.Vector2(1600, -10), new THREE.Vector2(-1600, -10)); const m = new THREE.Mesh(new THREE.ShapeGeometry(new THREE.Shape(pts)), new THREE.MeshBasicMaterial({ color: coul, fog: false })); m.position.set(0, y, z); cote.add(m); };
+  crete(-1300, 0, 70, "#8E8A8C", 3); crete(-1000, 0, 48, "#6E6E70", 5); crete(-720, 0, 26, "#4A4E50", 7);
+  const r = rng(83); for (let i = 0; i < 34; i++) { const x = -360 + i * 22 + r() * 8; boite(cote, lam({ color: "#5A5C5C" }), 8 + r() * 6, 6 + r() * 5, 6, x, 5, -715); const t = new THREE.Mesh(new THREE.ConeGeometry(6, 4, 4), lam({ color: "#3E3A3A" })); t.rotation.y = Math.PI / 4; t.position.set(x, 12, -715); cote.add(t); }
+  cylindre(cote, lam({ color: "#5A5C5C" }), 3, 3, 26, 40, 13, -716, 4); const fl = new THREE.Mesh(new THREE.ConeGeometry(3.4, 16, 4), lam({ color: "#3E3A3A" })); fl.position.set(40, 34, -716); fl.rotation.y = Math.PI / 4; cote.add(fl);
 }
+// the beach at 7:30: wet and dry sand, wooden stakes in the water, the sea wall, the dunes, the seaside villas
 const plage = new THREE.Group(); mer.add(plage);
 {
-  plan(plage, lam({ map: peint(64, 64, sable, 30, 6) }), 400, 60, 0, 0.05, -95, 0, -Math.PI / 2);
-  boite(plage, lam({ color: "#6E7462" }), 400, 4, 12, 0, 2, -128);
-  const r = rng(71); for (let i = 0; i < 18; i++) { const x = -90 + i * 10 + r() * 4, w = 5 + r() * 3; boite(plage, lam({ color: ["#B8B0A0", "#A8A498", "#C0B8A8"][i % 3] }), w, 5 + r() * 2, 6, x, 6.5, -132); const t = new THREE.Mesh(new THREE.ConeGeometry(w * 0.75, 2.6, 4), lam({ color: "#5A4E44" })); t.rotation.y = Math.PI / 4; t.position.set(x, 10.5, -132); plage.add(t); }
+  plan(plage, lam({ map: peint(64, 64, sableMouille, 30, 3) }), 420, 22, 0, 0.12, -76, 0, -Math.PI / 2);
+  plan(plage, lam({ map: peint(64, 64, sable, 30, 4) }), 420, 40, 0, 0.3, -107, 0, -Math.PI / 2);
+  boite(plage, lam({ map: peint(64, 64, beton("#8E8E86"), 40, 1) }), 420, 3.2, 1.2, 0, 1.6, -127);
+  const r = rng(71);
+  for (let i = 0; i < 26; i++) { const x = -60 + i * 4.8 + r() * 2; const p = cylindre(plage, lam({ color: "#3E3428" }), 0.12, 0.14, 2.4, x, 0.9, -68 - r() * 8, 6); p.rotation.x = -0.3; }
+  for (let i = 0; i < 30; i++) { const d = new THREE.Mesh(new THREE.SphereGeometry(6 + r() * 6, 10, 6, 0, TAU, 0, Math.PI / 2), lam({ color: ["#8E8A6A", "#7E7C5E"][i % 2] })); d.scale.set(1.6, 0.35, 1); d.position.set(-150 + i * 10 + r() * 5, 3, -134 - r() * 4); plage.add(d); }
+  const coul = ["#C8C0B0", "#B8B4A8", "#D0C8B8", "#BCB2A0"];
+  for (let i = 0; i < 16; i++) {
+    const x = -70 + i * 9.5 + r() * 2, w = 7 + r() * 2, h = 7 + r() * 3, c = coul[i % 4], v = new THREE.Group(); v.position.set(x, 3.2, -140); plage.add(v);
+    const fm = lam({ map: peint(64, 64, facade(c), 1, 1) }), cote2 = lam({ color: c });
+    const corps = new THREE.Mesh(new THREE.BoxGeometry(w, h, 7), [cote2, cote2, cote2, cote2, fm, cote2]); corps.position.y = h / 2; v.add(corps);
+    const toit = new THREE.Mesh(new THREE.ConeGeometry(w * 0.78, 3.4 + r(), 4), lam({ color: ["#4A403A", "#5A4A40", "#3E3A38"][i % 3] })); toit.rotation.y = Math.PI / 4; toit.scale.z = 0.8; toit.position.y = h + 1.7; v.add(toit);
+    boite(v, lam({ color: "#6A5A50" }), 0.7, 2.2, 0.7, w * 0.25, h + 2.2, 1.2);
+  }
 }
-// the quay of the harbour
+// the quay of the harbour: cobbles, granite edge, bollards and ropes, sheds of brick, a crane, crates and barrels, lamps
 const quai = new THREE.Group(); mer.add(quai);
-{ boite(quai, lam({ map: peint(64, 64, beton("#7A7A72"), 4, 30) }), 14, 2.6, 120, -10, 0.3, 0); for (let z = -50; z < 50; z += 6) cylindre(quai, lam({ color: "#2E2E2A" }), 0.2, 0.25, 0.6, -3.5, 1.9, z, 8); }
+{
+  boite(quai, lam({ map: peint(64, 64, paves, 8, 60) }), 30, 3.0, 160, -18.5, 0.1, 0);
+  boite(quai, lam({ map: peint(64, 64, beton("#7E7C74"), 1, 80) }), 1.0, 3.1, 160, -3.6, 0.1, 0);
+  const fonce = lam({ color: "#26282A" }), r = rng(91);
+  for (let z = -70; z < 70; z += 8) { cylindre(quai, fonce, 0.22, 0.28, 0.6, -4.3, 1.9, z, 10); const c = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.07, 6, 14), lam({ color: "#6A5A40" })); c.rotation.x = Math.PI / 2; c.position.set(-5.2, 1.66, z + 1.5); quai.add(c); }
+  for (let i = 0; i < 4; i++) { const h = new THREE.Group(); h.position.set(-24, 1.6, -50 + i * 26); quai.add(h); const b = lam({ map: peint(64, 64, brique, 4, 2) }); boite(h, b, 12, 7, 20, 0, 3.5, 0); const t = new THREE.Mesh(new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-6.4, 0), new THREE.Vector2(6.4, 0), new THREE.Vector2(0, 3.2)]), { depth: 20.4, bevelEnabled: false }), lam({ color: "#3E3E40" })); t.position.set(0, 7, -10.2); h.add(t); boite(h, lam({ color: "#1C1E20" }), 0.1, 4, 5, 6.05, 2.2, 0); }
+  const grue = new THREE.Group(); grue.position.set(-8, 1.6, -26); quai.add(grue);
+  { const m = lam({ color: "#4A4E50" }); for (const [x, z] of [[-1.5, -1.5], [1.5, -1.5], [-1.5, 1.5], [1.5, 1.5]]) boite(grue, m, 0.3, 14, 0.3, x, 7, z); boite(grue, m, 3.6, 2.4, 3.6, 0, 15, 0); const fl = boite(grue, m, 0.5, 0.5, 22, 0, 16.5, 9); fl.rotation.x = -0.35; cylindre(grue, fonce, 0.03, 0.03, 12, 0, 13, 18, 4); }
+  for (let i = 0; i < 22; i++) boite(quai, lam({ map: peint(64, 64, bois) }), 1.1, 0.9, 1.1, -10 - (i % 4) * 1.2, 2.05 + Math.floor(i / 8) * 0.9, 10 + Math.floor(i / 4) % 2 * 1.2 - (i % 8 >= 4 ? 0 : 0));
+  for (let i = 0; i < 14; i++) cylindre(quai, lam({ color: ["#4A4E40", "#5A4E3A"][i % 2] }), 0.32, 0.32, 0.9, -9 - (i % 5) * 0.7, 2.05, -8 - Math.floor(i / 5) * 0.7, 12);
+  for (let z = -60; z < 60; z += 15) { cylindre(quai, fonce, 0.06, 0.08, 4.5, -6.5, 3.85, z, 6); boite(quai, fonce, 0.5, 0.25, 0.25, -6.3, 6.1, z); }
+  // the other landing ships moored behind ours
+  for (let k = 1; k <= 2; k++) { const b = navire(quai); b.n.position.set(4 + k * 7.5, 0, -6 * k); b.n.scale.setScalar(1); }
+}
 const planche = boite(quai, lam({ color: "#5E5444" }), 4.2, 0.08, 0.9, -1.0, 2.0, -6); planche.rotation.z = 0.2;
-
+// seagulls over the harbour (small V shapes flapping)
+const MOUETTES = Array.from({ length: 9 }, (_, i) => { const g = new THREE.Group(); const m = lam({ color: "#E6E6E0" }); for (const s of [-1, 1]) { const a = boite(g, m, 0.6, 0.03, 0.18, s * 0.3, 0, 0); a.name = s > 0 ? "d" : "g"; } quai.add(g); return g; });
 
 // ---------------------------------------------------------------- the cast (all invented): French commandos, June 1944
 const acteurs = new THREE.Group(); st.plateau.add(acteurs);
@@ -212,36 +366,47 @@ function bouche(id, t) {
 }
 function seuls(liste) { for (const q of TOUS) if (!liste.includes(q)) q.objet.visible = false; }
 
-function decor(g, { ciel, cle, contre, fond = "#050506", fog = [9, 30] }) {
-  for (const x of [tente, mer]) x.visible = x === g;
+function decor(g, { ciel, cle, contre, fond = "#050506", fog = [9, 30], dome: d = null }) {
+  for (const x of [tente, mer, camp]) x.visible = x === g;
   st.ciel.intensity = ciel; st.key.intensity = cle; st.contre.intensity = contre;
   st.scene.background = new THREE.Color(fond); st.scene.fog.color.set(fond); st.scene.fog.near = fog[0]; st.scene.fog.far = fog[1];
+  dome.visible = !!d; if (d) dome.material.map = CIELS[d];
 }
 function roles(t, liste) { const actifs = []; for (const [q, def] of liste || []) if (def) { jouer(q, t, def); actifs.push(q); } seuls(actifs); }
 function miseTente(t, o = {}) {
   decor(tente, { ciel: 0.8, cle: 0.3, contre: 0.3, fog: [8, 20] });
   st.ciel.color.set("#E2DCC8"); st.ciel.groundColor.set("#3A3428"); st.key.position.set(0, 4, 6); st.key.target.position.set(0, 0, 0);
-  jourTente.intensity = 4 * (o.lum ?? 1);
+  jourTente.intensity = 4 * (o.lum ?? 1); lampeTente.intensity = 2.5 * (o.lum ?? 1); ampouleTente.emissiveIntensity = o.lum ?? 1;
   sacs(false);
   roles(t, o.roles);
 }
-/** Outside: o.moment "port" (afternoon), "nuit", "aube", "plage" (7:30, the beach ahead). */
+function miseCamp(t, o = {}) {
+  decor(camp, { ciel: 1.1, cle: 0.9, contre: 0.4, fond: "#C8CAC2", fog: [20, 160], dome: "camp" });
+  st.ciel.color.set("#E6E4DA"); st.ciel.groundColor.set("#4A5038"); st.key.position.set(30, 25, -40); st.key.target.position.set(0, 0, 0); st.key.color.set("#FFF0D8");
+  sacs(false);
+  roles(t, o.roles);
+}
+/** Outside on the water: o.moment "port" (afternoon), "nuit", "aube", "plage" (7:30, the beach ahead). */
 function miseMer(t, o = {}) {
   const m = o.moment || "port", nuit = m === "nuit";
-  const ciel = { port: ["#A8B0B4", 1.2, 0.7, [30, 420]], nuit: ["#10161E", 0.6, 0.18, [20, 260]], aube: ["#8E969C", 0.95, 0.35, [60, 1500]], plage: ["#9AA2A6", 1.05, 0.5, [30, 420]] }[m];
-  decor(mer, { ciel: ciel[1], cle: ciel[2], contre: 0.4, fond: ciel[0], fog: ciel[3] });
-  st.ciel.color.set(nuit ? "#7A8AA0" : "#D8DCDC"); st.ciel.groundColor.set("#2E3438"); st.key.position.set(-30, 40, 20); st.key.target.position.set(0, 0, 0); st.key.color.set("#E2E6E8");
-  texMer.offset.set((t * 0.004) % 1, (t * 0.012) % 1);
+  const R = { port: { fond: "#C6CCCA", ciel: 1.15, cle: 0.8, fog: [60, 900], eau: "#4A5A60", amp: 0.12 }, nuit: { fond: "#1A2430", ciel: 0.55, cle: 0.35, fog: [30, 700], eau: "#1E2A34", amp: 0.55 },
+    aube: { fond: "#B8A898", ciel: 0.95, cle: 0.55, fog: [80, 1600], eau: "#5A6268", amp: 0.32 }, plage: { fond: "#C8CAC4", ciel: 1.05, cle: 0.75, fog: [60, 900], eau: "#56666A", amp: 0.22 } }[m];
+  decor(mer, { ciel: R.ciel, cle: R.cle, contre: 0.4, fond: R.fond, fog: R.fog, dome: m });
+  st.ciel.color.set(nuit ? "#8090A8" : m === "aube" ? "#F0D8C0" : "#DDE0E0"); st.ciel.groundColor.set("#2E3438");
+  st.key.position.set(nuit ? 60 : m === "aube" ? 0 : -40, nuit ? 50 : m === "aube" ? 18 : 45, nuit ? -200 : m === "aube" ? -300 : 30); st.key.target.position.set(0, 0, 0);
+  st.key.color.set(nuit ? "#B8C8E0" : m === "aube" ? "#FFD8B0" : "#F2F0E8");
+  VAGUES.animer(t, R.amp, R.eau);
+  sillage.m.visible = m === "nuit" || m === "aube"; sillage.t.offset.y = (-t * 0.12) % 1;
   quai.visible = m === "port"; cote.visible = m === "aube"; plage.visible = m === "plage"; plage.position.z = 30;
   FLOTTE.visible = m !== "plage";
+  MOUETTES.forEach((g, i) => { const a = t * 0.25 + i * 0.7; g.position.set(-4 + 18 * Math.cos(a), 14 + 3 * Math.sin(i + t * 0.5), -20 + 14 * Math.sin(a)); g.rotation.y = -a; const b = 0.5 * Math.sin(t * 7 + i); g.children.forEach(c => (c.rotation.z = c.name === "d" ? b : -b)); });
   LCI.n.position.set(m === "port" ? 4 : 0, 0, 0);
   const roulis = m === "port" ? 0 : (nuit ? 0.014 : 0.008);
   LCI.n.rotation.set(roulis * Math.sin(t * 0.9), 0, roulis * 1.4 * Math.sin(t * 0.6 + 1));
-  LCI.passerelles.forEach((p, i) => (p.rotation.x = lerp(Math.PI, -0.08, o.passerelles || 0)));   // stowed back along the deck, then swung down over the bow
+  LCI.passerelles.forEach(p => (p.rotation.x = lerp(Math.PI, -0.08, o.passerelles || 0)));   // stowed back along the deck, then swung down over the bow
   sacs(true);
   roles(t, o.roles);
 }
-
 
 // ---------------------------------------------------------------- camera: Lucien's eyes (shots joined by a short dissolve)
 const tampon = Object.assign(document.createElement("canvas"), { width: W, height: H });
@@ -345,6 +510,11 @@ function carte(t, o = {}) {
   }
 }
 
+function brumeMatin(t) {   // low morning mist over the field (soft white bands, slow)
+  ctx.save();
+  for (let i = 0; i < 7; i++) { const y = 900 + i * 70, g = ctx.createLinearGradient(0, y - 90, 0, y + 90); g.addColorStop(0, "rgba(232,232,224,0)"); g.addColorStop(0.5, `rgba(232,232,224,${0.16 - i * 0.015})`); g.addColorStop(1, "rgba(232,232,224,0)"); ctx.fillStyle = g; ctx.fillRect(-40 + 30 * Math.sin(t * 0.2 + i), y - 90, W + 80, 180); }
+  ctx.restore();
+}
 // ---------------------------------------------------------------- 5 June, 6:00: the tent
 const OEIL_LIT = { pos: [LIT.x + 0.05, 0.85, LIT.z - 0.6], cible: [LIT.x + 0.3, 3.0, LIT.z + 0.6], fov: 62 };
 const VERS_ENTREE = { pos: [LIT.x + 0.15, 0.9, LIT.z - 0.6], cible: [0, 1.3, 4.8], fov: 62 };
@@ -409,8 +579,10 @@ scene("reveil", {
       [rene, { ...RENE_LIT, parle: bouche("rene1", t) + bouche("rene_baguette", t), expr: t > t4 ? ["joie", 0.8] : ["doute", 0.3], regard: [0.1, 0] }],
       ...copains.slice(0, 4).map((q, i) => [q, { x: (i % 2 ? 1.2 : -1.2), z: -1.8 - Math.floor(i / 2) * 1.8, y: 0.07, ry: (i % 2 ? -1 : 1) * Math.PI / 2, pose: "assis", phase: i * 1.7 }]),
     ] });
+    const tt = mot("reveil", "tente", 3) - 0.35;
     filmer(t, [
-      P(-1, glisse(VERS_ENTREE, { ...VERS_ENTREE, cible: [0, 1.5, 4.8] }), mise),
+      P(-1, glisse({ pos: [-14, 1.7, 14], cible: [0, 2.5, -30], fov: 56 }, { pos: [-12, 1.7, 11], cible: [2, 2.4, -30], fov: 54 }), t => miseCamp(t, { roles: copains.slice(4, 8).map((q, i) => [q, { x: 4 + i * 0.9 - (t - S("reveil")) * 0.6, z: 3 - i * 1.4, ry: -Math.PI / 2, pose: "marche", phase: t * 2 + i }]) }), { apres: t => brumeMatin(t) }),
+      P(tt, glisse(VERS_ENTREE, { ...VERS_ENTREE, cible: [0, 1.5, 4.8] }), mise),
       P(t1 - 0.15, glisse({ pos: [LIT.x + 0.3, 1.1, 0.0], cible: [0, 1.65, 3.2], fov: 50 }, { pos: [LIT.x + 0.35, 1.1, 0.0], cible: [0, 1.65, 3.2], fov: 46 }), mise),
       P(t2 - 0.15, glisse(ASSIS, { ...ASSIS, fov: 34 }), mise),
     ], E("jean_rire"));
@@ -427,7 +599,7 @@ scene("sac", {
     const t0 = S("sac"), tl = S("lettre"), tw = mot("lettre", "écris", 4) - 0.4;
     const mise = t => miseTente(t, { roles: [[rene, { ...RENE_LIT, pose: "assis", regard: [0, 0.3], phase: 3 }], ...copains.slice(0, 2).map((q, i) => [q, { x: (i % 2 ? 1.2 : -1.2), z: -1.8, y: 0.07, ry: (i % 2 ? -1 : 1) * Math.PI / 2, pose: "assis", phase: i }])] });
     filmer(t, [
-      P(-1, glisse({ pos: [-1.25, 1.1, 0.1], cible: [-1.15, 0.75, 1.2], fov: 58 }, { pos: [-1.25, 1.1, 0.1], cible: [-1.1, 0.78, 1.2], fov: 56 }), mise, { mains: t => ({ quoi: "sac", t }) }),
+      P(-1, glisse({ pos: [-1.2, 1.2, 0.35], cible: [-1.55, 0.55, 1.5], fov: 56 }, { pos: [-1.25, 1.15, 0.5], cible: [-1.55, 0.6, 1.55], fov: 52 }), mise, { mains: () => ({ quoi: "vide" }) }),
       P(mot("sac", "béret", 18) - 0.6, glisse({ pos: [-1.25, 1.1, 0.1], cible: [1.2, 1.5, 0.25], fov: 40 }), mise),
       P(tl - 0.1, glisse({ pos: [-1.25, 1.1, 0.1], cible: [-1.0, 0.45, 0.8], fov: 56 }), mise, { mains: () => ({ quoi: "vide" }) }),
     ], E("lettre"));
@@ -457,7 +629,7 @@ scene("port", {
     const t0 = S("port"), t2 = S("rene2"), ts = S("sergent_port");
     const file = t => copains.map((q, i) => { const d = Math.max(0, (t - t0) * 1.1 - i * 0.9); const z = 7 - d; return [q, z > -5.6 ? { x: -4.3, y: QUAI_Y, z, ry: Math.PI, pose: "marche", phase: t * 2 + i } : { x: -4.3 + Math.min(4.5, (-5.6 - z)) * 0.95, y: QUAI_Y + Math.min(0.8, (-5.6 - z) * 0.18), z: -6, ry: Math.PI / 2, pose: "marche", phase: t * 2 + i }]; });
     const mise = t => miseMer(t, { moment: "port", roles: [
-      [rene, { x: -5.6, y: QUAI_Y, z: 4.2, ry: 0.5, pose: "debout", parle: bouche("rene2", t), expr: ["joie", 0.8 * va(t, t2, 0.4)], regard: [0.4, -0.2] }],
+      [rene, { x: -5.6, y: QUAI_Y, z: 4.2, ry: -0.55, pose: "debout", parle: bouche("rene2", t), expr: ["joie", 0.8 * va(t, t2, 0.4)], regard: [0.4, -0.2] }],
       [sergent, { x: -3.8, y: QUAI_Y, z: -3.6, ry: 0.4, pose: ["debout", "pointer", va(t, ts, 0.4) * (1 - va(t, E("sergent_port") - 0.5, 0.4))], parle: bouche("sergent_port", t) }],
       ...file(t),
     ] });
