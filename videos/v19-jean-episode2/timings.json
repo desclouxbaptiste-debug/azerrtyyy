@@ -1,0 +1,2483 @@
+{
+ "duration": 152.089,
+ "speed": 1.0,
+ "reveals": [
+  9.26
+ ],
+ "segments": [
+  {
+   "id": "hook",
+   "start": 0.5,
+   "sentences": [
+    {
+     "text": "Je m'appelle Jean.",
+     "spoken": "Je m'appelle Jean.",
+     "start": 0.5,
+     "end": 1.62,
+     "words": [
+      {
+       "w": "Je",
+       "s": 0.5,
+       "e": 0.66
+      },
+      {
+       "w": "m'appelle",
+       "s": 0.66,
+       "e": 0.98
+      },
+      {
+       "w": "Jean.",
+       "s": 0.98,
+       "e": 1.62
+      }
+     ]
+    },
+    {
+     "text": "Le six juin 1944, avec cent soixante-seize autres commandos français, j'ai posé le pied en Normandie.",
+     "spoken": "Le six juin mille neuf cent quarante-quatre, avec cent soixante-seize autres commandos français, j'ai posé le pied en Normandie.",
+     "start": 1.62,
+     "end": 8.66,
+     "words": [
+      {
+       "w": "Le",
+       "s": 1.62,
+       "e": 1.78
+      },
+      {
+       "w": "six",
+       "s": 1.78,
+       "e": 2.1
+      },
+      {
+       "w": "juin",
+       "s": 2.1,
+       "e": 2.42
+      },
+      {
+       "w": "1944,",
+       "s": 2.42,
+       "e": 3.62
+      },
+      {
+       "w": "avec",
+       "s": 3.62,
+       "e": 3.86
+      },
+      {
+       "w": "cent",
+       "s": 3.86,
+       "e": 3.91
+      },
+      {
+       "w": "soixante-seize",
+       "s": 3.88,
+       "e": 4.74
+      },
+      {
+       "w": "autres",
+       "s": 4.74,
+       "e": 5.06
+      },
+      {
+       "w": "commandos",
+       "s": 5.06,
+       "e": 5.62
+      },
+      {
+       "w": "français,",
+       "s": 5.62,
+       "e": 6.18
+      },
+      {
+       "w": "j'ai",
+       "s": 6.18,
+       "e": 6.42
+      },
+      {
+       "w": "posé",
+       "s": 6.42,
+       "e": 6.74
+      },
+      {
+       "w": "le",
+       "s": 6.74,
+       "e": 6.82
+      },
+      {
+       "w": "pied",
+       "s": 6.82,
+       "e": 7.06
+      },
+      {
+       "w": "en",
+       "s": 7.06,
+       "e": 7.22
+      },
+      {
+       "w": "Normandie.",
+       "s": 7.22,
+       "e": 8.66
+      }
+     ]
+    },
+    {
+     "text": "Voici la suite de mon histoire.",
+     "spoken": "Voici la suite de mon histoire.",
+     "start": 9.26,
+     "end": 11.04,
+     "words": [
+      {
+       "w": "Voici",
+       "s": 9.26,
+       "e": 9.74
+      },
+      {
+       "w": "la",
+       "s": 9.74,
+       "e": 9.9
+      },
+      {
+       "w": "suite",
+       "s": 9.9,
+       "e": 10.22
+      },
+      {
+       "w": "de",
+       "s": 10.22,
+       "e": 10.3
+      },
+      {
+       "w": "mon",
+       "s": 10.3,
+       "e": 10.54
+      },
+      {
+       "w": "histoire.",
+       "s": 10.54,
+       "e": 11.04
+      }
+     ]
+    }
+   ],
+   "end": 12.426
+  },
+  {
+   "id": "plage",
+   "start": 12.426,
+   "sentences": [
+    {
+     "text": "Ce jour-là a été très dur.",
+     "spoken": "Ce jour-là a été très dur.",
+     "start": 12.426,
+     "end": 14.266,
+     "words": [
+      {
+       "w": "Ce",
+       "s": 12.426,
+       "e": 12.666
+      },
+      {
+       "w": "jour-là",
+       "s": 12.666,
+       "e": 13.066
+      },
+      {
+       "w": "a",
+       "s": 13.066,
+       "e": 13.226
+      },
+      {
+       "w": "été",
+       "s": 13.226,
+       "e": 13.466
+      },
+      {
+       "w": "très",
+       "s": 13.466,
+       "e": 13.626
+      },
+      {
+       "w": "dur.",
+       "s": 13.626,
+       "e": 14.266
+      }
+     ]
+    },
+    {
+     "text": "Il y a eu des blessés, et des copains qui ne sont pas revenus.",
+     "spoken": "Il y a eu des blessés, et des copains qui ne sont pas revenus.",
+     "start": 14.266,
+     "end": 18.186,
+     "words": [
+      {
+       "w": "Il",
+       "s": 14.266,
+       "e": 14.426
+      },
+      {
+       "w": "y",
+       "s": 14.426,
+       "e": 14.586
+      },
+      {
+       "w": "a",
+       "s": 14.586,
+       "e": 14.666
+      },
+      {
+       "w": "eu",
+       "s": 14.666,
+       "e": 14.826
+      },
+      {
+       "w": "des",
+       "s": 14.826,
+       "e": 14.986
+      },
+      {
+       "w": "blessés,",
+       "s": 14.986,
+       "e": 15.626
+      },
+      {
+       "w": "et",
+       "s": 15.626,
+       "e": 15.786
+      },
+      {
+       "w": "des",
+       "s": 15.786,
+       "e": 15.946
+      },
+      {
+       "w": "copains",
+       "s": 15.946,
+       "e": 16.346
+      },
+      {
+       "w": "qui",
+       "s": 16.346,
+       "e": 16.506
+      },
+      {
+       "w": "ne",
+       "s": 16.506,
+       "e": 16.666
+      },
+      {
+       "w": "sont",
+       "s": 16.666,
+       "e": 16.826
+      },
+      {
+       "w": "pas",
+       "s": 16.826,
+       "e": 16.906
+      },
+      {
+       "w": "revenus.",
+       "s": 16.906,
+       "e": 18.186
+      }
+     ]
+    },
+    {
+     "text": "Le soir, la plage devient enfin silencieuse.",
+     "spoken": "Le soir, la plage devient enfin silencieuse.",
+     "start": 18.186,
+     "end": 21.006,
+     "words": [
+      {
+       "w": "Le",
+       "s": 18.186,
+       "e": 18.506
+      },
+      {
+       "w": "soir,",
+       "s": 18.506,
+       "e": 19.066
+      },
+      {
+       "w": "la",
+       "s": 19.066,
+       "e": 19.306
+      },
+      {
+       "w": "plage",
+       "s": 19.306,
+       "e": 19.786
+      },
+      {
+       "w": "devient",
+       "s": 19.786,
+       "e": 20.186
+      },
+      {
+       "w": "enfin",
+       "s": 20.186,
+       "e": 20.506
+      },
+      {
+       "w": "silencieuse.",
+       "s": 20.506,
+       "e": 21.006
+      }
+     ]
+    }
+   ],
+   "end": 22.621
+  },
+  {
+   "id": "village",
+   "start": 22.621,
+   "sentences": [
+    {
+     "text": "Le lendemain, on traverse un petit village normand.",
+     "spoken": "Le lendemain, on traverse un petit village normand.",
+     "start": 22.621,
+     "end": 25.341,
+     "words": [
+      {
+       "w": "Le",
+       "s": 22.621,
+       "e": 22.781
+      },
+      {
+       "w": "lendemain,",
+       "s": 22.781,
+       "e": 23.421
+      },
+      {
+       "w": "on",
+       "s": 23.421,
+       "e": 23.581
+      },
+      {
+       "w": "traverse",
+       "s": 23.581,
+       "e": 23.981
+      },
+      {
+       "w": "un",
+       "s": 23.981,
+       "e": 24.061
+      },
+      {
+       "w": "petit",
+       "s": 24.061,
+       "e": 24.301
+      },
+      {
+       "w": "village",
+       "s": 24.301,
+       "e": 24.701
+      },
+      {
+       "w": "normand.",
+       "s": 24.701,
+       "e": 25.341
+      }
+     ]
+    },
+    {
+     "text": "Les habitants sortent de leurs maisons, un peu inquiets.",
+     "spoken": "Les habitants sortent de leurs maisons, un peu inquiets.",
+     "start": 25.341,
+     "end": 28.221,
+     "words": [
+      {
+       "w": "Les",
+       "s": 25.341,
+       "e": 25.501
+      },
+      {
+       "w": "habitants",
+       "s": 25.501,
+       "e": 25.981
+      },
+      {
+       "w": "sortent",
+       "s": 25.981,
+       "e": 26.381
+      },
+      {
+       "w": "de",
+       "s": 26.381,
+       "e": 26.495
+      },
+      {
+       "w": "leurs",
+       "s": 26.495,
+       "e": 26.781
+      },
+      {
+       "w": "maisons,",
+       "s": 26.781,
+       "e": 27.181
+      },
+      {
+       "w": "un",
+       "s": 27.181,
+       "e": 27.341
+      },
+      {
+       "w": "peu",
+       "s": 27.341,
+       "e": 27.501
+      },
+      {
+       "w": "inquiets.",
+       "s": 27.501,
+       "e": 28.221
+      }
+     ]
+    },
+    {
+     "text": "Ils ne savent pas encore qui nous sommes.",
+     "spoken": "Ils ne savent pas encore qui nous sommes.",
+     "start": 28.221,
+     "end": 29.929,
+     "words": [
+      {
+       "w": "Ils",
+       "s": 28.221,
+       "e": 28.461
+      },
+      {
+       "w": "ne",
+       "s": 28.461,
+       "e": 28.541
+      },
+      {
+       "w": "savent",
+       "s": 28.541,
+       "e": 28.861
+      },
+      {
+       "w": "pas",
+       "s": 28.861,
+       "e": 28.941
+      },
+      {
+       "w": "encore",
+       "s": 28.941,
+       "e": 29.181
+      },
+      {
+       "w": "qui",
+       "s": 29.181,
+       "e": 29.421
+      },
+      {
+       "w": "nous",
+       "s": 29.421,
+       "e": 29.581
+      },
+      {
+       "w": "sommes.",
+       "s": 29.581,
+       "e": 29.929
+      }
+     ]
+    }
+   ],
+   "end": 30.479
+  },
+  {
+   "id": "vieille1",
+   "start": 30.479,
+   "sentences": [
+    {
+     "text": "Vous...",
+     "spoken": "Vous...",
+     "start": 30.479,
+     "end": 30.639,
+     "words": [
+      {
+       "w": "Vous...",
+       "s": 30.479,
+       "e": 30.639
+      }
+     ]
+    },
+    {
+     "text": "vous parlez français ?",
+     "spoken": "vous parlez français ?",
+     "start": 30.639,
+     "end": 32.579,
+     "words": [
+      {
+       "w": "vous",
+       "s": 30.639,
+       "e": 31.599
+      },
+      {
+       "w": "parlez",
+       "s": 31.599,
+       "e": 32.079
+      },
+      {
+       "w": "français?",
+       "s": 32.079,
+       "e": 32.579
+      }
+     ]
+    }
+   ],
+   "par": "vieille",
+   "end": 33.093
+  },
+  {
+   "id": "jean1",
+   "start": 33.093,
+   "sentences": [
+    {
+     "text": "Oui, madame.",
+     "spoken": "Oui, madame.",
+     "start": 33.093,
+     "end": 33.973,
+     "words": [
+      {
+       "w": "Oui,",
+       "s": 33.093,
+       "e": 33.413
+      },
+      {
+       "w": "madame.",
+       "s": 33.413,
+       "e": 33.973
+      }
+     ]
+    },
+    {
+     "text": "Nous sommes des soldats français.",
+     "spoken": "Nous sommes des soldats français.",
+     "start": 33.973,
+     "end": 35.653,
+     "words": [
+      {
+       "w": "Nous",
+       "s": 33.973,
+       "e": 34.213
+      },
+      {
+       "w": "sommes",
+       "s": 34.213,
+       "e": 34.373
+      },
+      {
+       "w": "des",
+       "s": 34.373,
+       "e": 34.533
+      },
+      {
+       "w": "soldats",
+       "s": 34.533,
+       "e": 35.013
+      },
+      {
+       "w": "français.",
+       "s": 35.013,
+       "e": 35.653
+      }
+     ]
+    },
+    {
+     "text": "Nous sommes revenus.",
+     "spoken": "Nous sommes revenus.",
+     "start": 35.653,
+     "end": 36.553,
+     "words": [
+      {
+       "w": "Nous",
+       "s": 35.653,
+       "e": 35.813
+      },
+      {
+       "w": "sommes",
+       "s": 35.813,
+       "e": 36.053
+      },
+      {
+       "w": "revenus.",
+       "s": 36.053,
+       "e": 36.553
+      }
+     ]
+    }
+   ],
+   "par": "jean",
+   "end": 36.927
+  },
+  {
+   "id": "vieille2",
+   "start": 36.927,
+   "sentences": [
+    {
+     "text": "Mon Dieu...",
+     "spoken": "Mon Dieu...",
+     "start": 37.157,
+     "end": 38.287,
+     "words": [
+      {
+       "w": "Mon",
+       "s": 37.157,
+       "e": 37.407
+      },
+      {
+       "w": "Dieu...",
+       "s": 37.407,
+       "e": 38.287
+      }
+     ]
+    },
+    {
+     "text": "Ça fait quatre ans qu'on vous attend.",
+     "spoken": "Ça fait quatre ans qu'on vous attend.",
+     "start": 38.287,
+     "end": 40.413,
+     "words": [
+      {
+       "w": "Ça",
+       "s": 38.287,
+       "e": 38.607
+      },
+      {
+       "w": "fait",
+       "s": 38.607,
+       "e": 38.847
+      },
+      {
+       "w": "quatre",
+       "s": 38.847,
+       "e": 39.167
+      },
+      {
+       "w": "ans",
+       "s": 39.167,
+       "e": 39.407
+      },
+      {
+       "w": "qu'on",
+       "s": 39.407,
+       "e": 39.727
+      },
+      {
+       "w": "vous",
+       "s": 39.727,
+       "e": 39.967
+      },
+      {
+       "w": "attend.",
+       "s": 39.967,
+       "e": 40.413
+      }
+     ]
+    }
+   ],
+   "par": "vieille",
+   "end": 41.563
+  },
+  {
+   "id": "boulangerie",
+   "start": 41.563,
+   "sentences": [
+    {
+     "text": "Devant la boulangerie, une femme nous tend du pain, encore chaud.",
+     "spoken": "Devant la boulangerie, une femme nous tend du pain, encore chaud.",
+     "start": 41.563,
+     "end": 44.857,
+     "words": [
+      {
+       "w": "Devant",
+       "s": 41.563,
+       "e": 41.883
+      },
+      {
+       "w": "la",
+       "s": 41.883,
+       "e": 41.963
+      },
+      {
+       "w": "boulangerie,",
+       "s": 41.963,
+       "e": 42.763
+      },
+      {
+       "w": "une",
+       "s": 42.763,
+       "e": 42.843
+      },
+      {
+       "w": "femme",
+       "s": 42.843,
+       "e": 43.083
+      },
+      {
+       "w": "nous",
+       "s": 43.083,
+       "e": 43.323
+      },
+      {
+       "w": "tend",
+       "s": 43.323,
+       "e": 43.643
+      },
+      {
+       "w": "du",
+       "s": 43.643,
+       "e": 43.803
+      },
+      {
+       "w": "pain,",
+       "s": 43.803,
+       "e": 44.203
+      },
+      {
+       "w": "encore",
+       "s": 44.203,
+       "e": 44.443
+      },
+      {
+       "w": "chaud.",
+       "s": 44.443,
+       "e": 44.857
+      }
+     ]
+    }
+   ],
+   "end": 45.407
+  },
+  {
+   "id": "boulangere",
+   "start": 45.407,
+   "sentences": [
+    {
+     "text": "Tenez, les garçons.",
+     "spoken": "Tenez, les garçons.",
+     "start": 45.407,
+     "end": 46.687,
+     "words": [
+      {
+       "w": "Tenez,",
+       "s": 45.407,
+       "e": 45.887
+      },
+      {
+       "w": "les",
+       "s": 45.887,
+       "e": 46.047
+      },
+      {
+       "w": "garçons.",
+       "s": 46.047,
+       "e": 46.687
+      }
+     ]
+    },
+    {
+     "text": "Ce n'est pas grand-chose, mais c'est de bon cœur.",
+     "spoken": "Ce n'est pas grand-chose, mais c'est de bon cœur.",
+     "start": 46.687,
+     "end": 49.266,
+     "words": [
+      {
+       "w": "Ce",
+       "s": 46.687,
+       "e": 46.847
+      },
+      {
+       "w": "n'est",
+       "s": 46.847,
+       "e": 47.087
+      },
+      {
+       "w": "pas",
+       "s": 47.087,
+       "e": 47.247
+      },
+      {
+       "w": "grand-chose,",
+       "s": 47.247,
+       "e": 47.887
+      },
+      {
+       "w": "mais",
+       "s": 47.887,
+       "e": 48.127
+      },
+      {
+       "w": "c'est",
+       "s": 48.127,
+       "e": 48.367
+      },
+      {
+       "w": "de",
+       "s": 48.367,
+       "e": 48.527
+      },
+      {
+       "w": "bon",
+       "s": 48.527,
+       "e": 48.847
+      },
+      {
+       "w": "cœur.",
+       "s": 48.847,
+       "e": 49.266
+      }
+     ]
+    }
+   ],
+   "par": "boulangere",
+   "end": 49.615
+  },
+  {
+   "id": "rene1",
+   "start": 49.615,
+   "sentences": [
+    {
+     "text": "Jean !",
+     "spoken": "Jean !",
+     "start": 50.095,
+     "end": 50.895,
+     "words": [
+      {
+       "w": "Jean!",
+       "s": 50.095,
+       "e": 50.895
+      }
+     ]
+    },
+    {
+     "text": "Tu te souviens ?",
+     "spoken": "Tu te souviens ?",
+     "start": 50.895,
+     "end": 51.935,
+     "words": [
+      {
+       "w": "Tu",
+       "s": 50.895,
+       "e": 51.135
+      },
+      {
+       "w": "te",
+       "s": 51.135,
+       "e": 51.295
+      },
+      {
+       "w": "souviens?",
+       "s": 51.295,
+       "e": 51.935
+      }
+     ]
+    },
+    {
+     "text": "Une vraie baguette...",
+     "spoken": "Une vraie baguette...",
+     "start": 51.935,
+     "end": 53.375,
+     "words": [
+      {
+       "w": "Une",
+       "s": 51.935,
+       "e": 52.175
+      },
+      {
+       "w": "vraie",
+       "s": 52.175,
+       "e": 52.495
+      },
+      {
+       "w": "baguette...",
+       "s": 52.495,
+       "e": 53.375
+      }
+     ]
+    },
+    {
+     "text": "en France !",
+     "spoken": "en France !",
+     "start": 53.375,
+     "end": 54.035,
+     "words": [
+      {
+       "w": "en",
+       "s": 53.375,
+       "e": 53.535
+      },
+      {
+       "w": "France!",
+       "s": 53.535,
+       "e": 54.035
+      }
+     ]
+    }
+   ],
+   "par": "rene",
+   "end": 54.997
+  },
+  {
+   "id": "lettre",
+   "start": 54.997,
+   "sentences": [
+    {
+     "text": "Je lui confie la lettre écrite pour ma mère.",
+     "spoken": "Je lui confie la lettre écrite pour ma mère.",
+     "start": 54.997,
+     "end": 57.157,
+     "words": [
+      {
+       "w": "Je",
+       "s": 54.997,
+       "e": 55.157
+      },
+      {
+       "w": "lui",
+       "s": 55.157,
+       "e": 55.317
+      },
+      {
+       "w": "confie",
+       "s": 55.317,
+       "e": 55.717
+      },
+      {
+       "w": "la",
+       "s": 55.717,
+       "e": 55.797
+      },
+      {
+       "w": "lettre",
+       "s": 55.797,
+       "e": 56.037
+      },
+      {
+       "w": "écrite",
+       "s": 56.037,
+       "e": 56.437
+      },
+      {
+       "w": "pour",
+       "s": 56.437,
+       "e": 56.517
+      },
+      {
+       "w": "ma",
+       "s": 56.517,
+       "e": 56.677
+      },
+      {
+       "w": "mère.",
+       "s": 56.677,
+       "e": 57.157
+      }
+     ]
+    },
+    {
+     "text": "Elle me promet de la poster, dès que la poste fonctionnera à nouveau.",
+     "spoken": "Elle me promet de la poster, dès que la poste fonctionnera à nouveau.",
+     "start": 57.157,
+     "end": 60.391,
+     "words": [
+      {
+       "w": "Elle",
+       "s": 57.157,
+       "e": 57.317
+      },
+      {
+       "w": "me",
+       "s": 57.317,
+       "e": 57.477
+      },
+      {
+       "w": "promet",
+       "s": 57.477,
+       "e": 57.797
+      },
+      {
+       "w": "de",
+       "s": 57.797,
+       "e": 57.957
+      },
+      {
+       "w": "la",
+       "s": 57.957,
+       "e": 58.117
+      },
+      {
+       "w": "poster,",
+       "s": 58.117,
+       "e": 58.597
+      },
+      {
+       "w": "dès",
+       "s": 58.597,
+       "e": 58.837
+      },
+      {
+       "w": "que",
+       "s": 58.837,
+       "e": 58.997
+      },
+      {
+       "w": "la",
+       "s": 58.997,
+       "e": 59.077
+      },
+      {
+       "w": "poste",
+       "s": 59.077,
+       "e": 59.397
+      },
+      {
+       "w": "fonctionnera",
+       "s": 59.397,
+       "e": 59.957
+      },
+      {
+       "w": "à",
+       "s": 59.957,
+       "e": 60.037
+      },
+      {
+       "w": "nouveau.",
+       "s": 60.037,
+       "e": 60.391
+      }
+     ]
+    }
+   ],
+   "end": 61.741
+  },
+  {
+   "id": "bocage",
+   "start": 61.741,
+   "sentences": [
+    {
+     "text": "Ensuite, pendant presque trois mois, nous restons en Normandie.",
+     "spoken": "Ensuite, pendant presque trois mois, nous restons en Normandie.",
+     "start": 61.741,
+     "end": 65.261,
+     "words": [
+      {
+       "w": "Ensuite,",
+       "s": 61.741,
+       "e": 62.381
+      },
+      {
+       "w": "pendant",
+       "s": 62.381,
+       "e": 62.781
+      },
+      {
+       "w": "presque",
+       "s": 62.781,
+       "e": 63.101
+      },
+      {
+       "w": "trois",
+       "s": 63.101,
+       "e": 63.421
+      },
+      {
+       "w": "mois,",
+       "s": 63.421,
+       "e": 63.821
+      },
+      {
+       "w": "nous",
+       "s": 63.821,
+       "e": 63.981
+      },
+      {
+       "w": "restons",
+       "s": 63.981,
+       "e": 64.381
+      },
+      {
+       "w": "en",
+       "s": 64.381,
+       "e": 64.461
+      },
+      {
+       "w": "Normandie.",
+       "s": 64.461,
+       "e": 65.261
+      }
+     ]
+    },
+    {
+     "text": "On creuse des trous dans la terre, au milieu des haies et des pommiers.",
+     "spoken": "On creuse des trous dans la terre, au milieu des haies et des pommiers.",
+     "start": 65.261,
+     "end": 68.701,
+     "words": [
+      {
+       "w": "On",
+       "s": 65.261,
+       "e": 65.421
+      },
+      {
+       "w": "creuse",
+       "s": 65.421,
+       "e": 65.821
+      },
+      {
+       "w": "des",
+       "s": 65.821,
+       "e": 65.981
+      },
+      {
+       "w": "trous",
+       "s": 65.981,
+       "e": 66.301
+      },
+      {
+       "w": "dans",
+       "s": 66.301,
+       "e": 66.461
+      },
+      {
+       "w": "la",
+       "s": 66.461,
+       "e": 66.541
+      },
+      {
+       "w": "terre,",
+       "s": 66.541,
+       "e": 66.861
+      },
+      {
+       "w": "au",
+       "s": 66.861,
+       "e": 67.021
+      },
+      {
+       "w": "milieu",
+       "s": 67.021,
+       "e": 67.261
+      },
+      {
+       "w": "des",
+       "s": 67.261,
+       "e": 67.421
+      },
+      {
+       "w": "haies",
+       "s": 67.421,
+       "e": 67.901
+      },
+      {
+       "w": "et",
+       "s": 67.901,
+       "e": 67.981
+      },
+      {
+       "w": "des",
+       "s": 67.981,
+       "e": 68.061
+      },
+      {
+       "w": "pommiers.",
+       "s": 68.061,
+       "e": 68.701
+      }
+     ]
+    },
+    {
+     "text": "Ces champs entourés de haies, on les appelle le bocage.",
+     "spoken": "Ces champs entourés de haies, on les appelle le bocage.",
+     "start": 68.701,
+     "end": 71.601,
+     "words": [
+      {
+       "w": "Ces",
+       "s": 68.701,
+       "e": 68.941
+      },
+      {
+       "w": "champs",
+       "s": 68.941,
+       "e": 69.341
+      },
+      {
+       "w": "entourés",
+       "s": 69.341,
+       "e": 69.741
+      },
+      {
+       "w": "de",
+       "s": 69.741,
+       "e": 69.901
+      },
+      {
+       "w": "haies,",
+       "s": 69.901,
+       "e": 70.301
+      },
+      {
+       "w": "on",
+       "s": 70.301,
+       "e": 70.461
+      },
+      {
+       "w": "les",
+       "s": 70.461,
+       "e": 70.621
+      },
+      {
+       "w": "appelle",
+       "s": 70.621,
+       "e": 70.941
+      },
+      {
+       "w": "le",
+       "s": 70.941,
+       "e": 71.101
+      },
+      {
+       "w": "bocage.",
+       "s": 71.101,
+       "e": 71.601
+      }
+     ]
+    }
+   ],
+   "end": 72.708
+  },
+  {
+   "id": "attente",
+   "start": 72.708,
+   "sentences": [
+    {
+     "text": "C'est une guerre où l'on attend beaucoup, un peu comme dans les tranchées de quatorze-dix-huit.",
+     "spoken": "C'est une guerre où l'on attend beaucoup, un peu comme dans les tranchées de quatorze-dix-huit.",
+     "start": 73.418,
+     "end": 76.868,
+     "words": [
+      {
+       "w": "C'est",
+       "s": 73.418,
+       "e": 73.474
+      },
+      {
+       "w": "une",
+       "s": 73.474,
+       "e": 73.524
+      },
+      {
+       "w": "guerre",
+       "s": 73.515,
+       "e": 73.599
+      },
+      {
+       "w": "où",
+       "s": 73.599,
+       "e": 73.649
+      },
+      {
+       "w": "l'on",
+       "s": 73.626,
+       "e": 73.676
+      },
+      {
+       "w": "attend",
+       "s": 73.668,
+       "e": 74.068
+      },
+      {
+       "w": "beaucoup,",
+       "s": 74.068,
+       "e": 74.548
+      },
+      {
+       "w": "un",
+       "s": 74.548,
+       "e": 74.708
+      },
+      {
+       "w": "peu",
+       "s": 74.708,
+       "e": 74.868
+      },
+      {
+       "w": "comme",
+       "s": 74.868,
+       "e": 75.028
+      },
+      {
+       "w": "dans",
+       "s": 75.028,
+       "e": 75.108
+      },
+      {
+       "w": "les",
+       "s": 75.108,
+       "e": 75.268
+      },
+      {
+       "w": "tranchées",
+       "s": 75.268,
+       "e": 75.748
+      },
+      {
+       "w": "de",
+       "s": 75.748,
+       "e": 75.888
+      },
+      {
+       "w": "quatorze-dix-huit.",
+       "s": 75.888,
+       "e": 76.868
+      }
+     ]
+    },
+    {
+     "text": "La pluie, la boue, la fatigue.",
+     "spoken": "La pluie, la boue, la fatigue.",
+     "start": 76.868,
+     "end": 79.668,
+     "words": [
+      {
+       "w": "La",
+       "s": 76.868,
+       "e": 77.108
+      },
+      {
+       "w": "pluie,",
+       "s": 77.108,
+       "e": 77.668
+      },
+      {
+       "w": "la",
+       "s": 77.668,
+       "e": 77.908
+      },
+      {
+       "w": "boue,",
+       "s": 77.908,
+       "e": 78.548
+      },
+      {
+       "w": "la",
+       "s": 78.548,
+       "e": 78.788
+      },
+      {
+       "w": "fatigue.",
+       "s": 78.788,
+       "e": 79.668
+      }
+     ]
+    },
+    {
+     "text": "Et toujours, l'espoir.",
+     "spoken": "Et toujours, l'espoir.",
+     "start": 79.668,
+     "end": 81.128,
+     "words": [
+      {
+       "w": "Et",
+       "s": 79.668,
+       "e": 79.908
+      },
+      {
+       "w": "toujours,",
+       "s": 79.908,
+       "e": 80.628
+      },
+      {
+       "w": "l'espoir.",
+       "s": 80.628,
+       "e": 81.128
+      }
+     ]
+    }
+   ],
+   "end": 82.166
+  },
+  {
+   "id": "sergent1",
+   "start": 82.166,
+   "sentences": [
+    {
+     "text": "Tenez bon, les gars.",
+     "spoken": "Tenez bon, les gars.",
+     "start": 82.166,
+     "end": 83.286,
+     "words": [
+      {
+       "w": "Tenez",
+       "s": 82.166,
+       "e": 82.566
+      },
+      {
+       "w": "bon,",
+       "s": 82.566,
+       "e": 82.806
+      },
+      {
+       "w": "les",
+       "s": 82.806,
+       "e": 82.966
+      },
+      {
+       "w": "gars.",
+       "s": 82.966,
+       "e": 83.286
+      }
+     ]
+    },
+    {
+     "text": "Chaque jour ici, c'est un jour de plus vers la fin de la guerre.",
+     "spoken": "Chaque jour ici, c'est un jour de plus vers la fin de la guerre.",
+     "start": 83.286,
+     "end": 86.557,
+     "words": [
+      {
+       "w": "Chaque",
+       "s": 83.286,
+       "e": 83.766
+      },
+      {
+       "w": "jour",
+       "s": 83.766,
+       "e": 84.086
+      },
+      {
+       "w": "ici,",
+       "s": 84.086,
+       "e": 84.486
+      },
+      {
+       "w": "c'est",
+       "s": 84.486,
+       "e": 84.726
+      },
+      {
+       "w": "un",
+       "s": 84.726,
+       "e": 84.886
+      },
+      {
+       "w": "jour",
+       "s": 84.886,
+       "e": 85.126
+      },
+      {
+       "w": "de",
+       "s": 85.126,
+       "e": 85.206
+      },
+      {
+       "w": "plus",
+       "s": 85.206,
+       "e": 85.526
+      },
+      {
+       "w": "vers",
+       "s": 85.526,
+       "e": 85.686
+      },
+      {
+       "w": "la",
+       "s": 85.686,
+       "e": 85.766
+      },
+      {
+       "w": "fin",
+       "s": 85.766,
+       "e": 85.926
+      },
+      {
+       "w": "de",
+       "s": 85.926,
+       "e": 86.006
+      },
+      {
+       "w": "la",
+       "s": 86.006,
+       "e": 86.086
+      },
+      {
+       "w": "guerre.",
+       "s": 86.086,
+       "e": 86.557
+      }
+     ]
+    }
+   ],
+   "par": "sergent",
+   "end": 87.906
+  },
+  {
+   "id": "radio",
+   "start": 87.906,
+   "sentences": [
+    {
+     "text": "Le vingt-cinq août, un soir, dans une grange, un copain allume la radio.",
+     "spoken": "Le vingt-cinq août, un soir, dans une grange, un copain allume la radio.",
+     "start": 87.906,
+     "end": 92.146,
+     "words": [
+      {
+       "w": "Le",
+       "s": 87.906,
+       "e": 88.066
+      },
+      {
+       "w": "vingt-cinq",
+       "s": 88.066,
+       "e": 88.546
+      },
+      {
+       "w": "août,",
+       "s": 88.546,
+       "e": 88.946
+      },
+      {
+       "w": "un",
+       "s": 88.946,
+       "e": 89.106
+      },
+      {
+       "w": "soir,",
+       "s": 89.106,
+       "e": 89.586
+      },
+      {
+       "w": "dans",
+       "s": 89.586,
+       "e": 89.746
+      },
+      {
+       "w": "une",
+       "s": 89.746,
+       "e": 89.906
+      },
+      {
+       "w": "grange,",
+       "s": 89.906,
+       "e": 90.626
+      },
+      {
+       "w": "un",
+       "s": 90.626,
+       "e": 90.706
+      },
+      {
+       "w": "copain",
+       "s": 90.706,
+       "e": 91.106
+      },
+      {
+       "w": "allume",
+       "s": 91.106,
+       "e": 91.586
+      },
+      {
+       "w": "la",
+       "s": 91.586,
+       "e": 91.666
+      },
+      {
+       "w": "radio.",
+       "s": 91.666,
+       "e": 92.146
+      }
+     ]
+    },
+    {
+     "text": "Et on entend la nouvelle : Paris est libéré.",
+     "spoken": "Et on entend la nouvelle : Paris est libéré.",
+     "start": 92.146,
+     "end": 94.778,
+     "words": [
+      {
+       "w": "Et",
+       "s": 92.146,
+       "e": 92.306
+      },
+      {
+       "w": "on",
+       "s": 92.306,
+       "e": 92.466
+      },
+      {
+       "w": "entend",
+       "s": 92.466,
+       "e": 92.786
+      },
+      {
+       "w": "la",
+       "s": 92.786,
+       "e": 92.866
+      },
+      {
+       "w": "nouvelle:",
+       "s": 92.866,
+       "e": 93.586
+      },
+      {
+       "w": "Paris",
+       "s": 93.586,
+       "e": 93.986
+      },
+      {
+       "w": "est",
+       "s": 93.986,
+       "e": 94.278
+      },
+      {
+       "w": "libéré.",
+       "s": 94.278,
+       "e": 94.778
+      }
+     ]
+    }
+   ],
+   "end": 95.412
+  },
+  {
+   "id": "rene2",
+   "start": 95.412,
+   "sentences": [
+    {
+     "text": "Tu entends ça, Jean ?",
+     "spoken": "Tu entends ça, Jean ?",
+     "start": 95.412,
+     "end": 96.772,
+     "words": [
+      {
+       "w": "Tu",
+       "s": 95.412,
+       "e": 95.652
+      },
+      {
+       "w": "entends",
+       "s": 95.652,
+       "e": 95.892
+      },
+      {
+       "w": "ça,",
+       "s": 95.892,
+       "e": 96.132
+      },
+      {
+       "w": "Jean?",
+       "s": 96.132,
+       "e": 96.772
+      }
+     ]
+    },
+    {
+     "text": "Paris !",
+     "spoken": "Paris !",
+     "start": 96.772,
+     "end": 97.412,
+     "words": [
+      {
+       "w": "Paris!",
+       "s": 96.772,
+       "e": 97.412
+      }
+     ]
+    },
+    {
+     "text": "Paris est libre !",
+     "spoken": "Paris est libre !",
+     "start": 97.412,
+     "end": 98.472,
+     "words": [
+      {
+       "w": "Paris",
+       "s": 97.412,
+       "e": 97.812
+      },
+      {
+       "w": "est",
+       "s": 97.812,
+       "e": 97.972
+      },
+      {
+       "w": "libre!",
+       "s": 97.972,
+       "e": 98.472
+      }
+     ]
+    }
+   ],
+   "par": "rene",
+   "end": 98.917
+  },
+  {
+   "id": "jean2",
+   "start": 98.917,
+   "sentences": [
+    {
+     "text": "Alors c'est vrai...",
+     "spoken": "Alors c'est vrai...",
+     "start": 98.917,
+     "end": 100.277,
+     "words": [
+      {
+       "w": "Alors",
+       "s": 98.917,
+       "e": 99.317
+      },
+      {
+       "w": "c'est",
+       "s": 99.317,
+       "e": 99.557
+      },
+      {
+       "w": "vrai...",
+       "s": 99.557,
+       "e": 100.277
+      }
+     ]
+    },
+    {
+     "text": "La France se réveille.",
+     "spoken": "La France se réveille.",
+     "start": 100.277,
+     "end": 101.657,
+     "words": [
+      {
+       "w": "La",
+       "s": 100.277,
+       "e": 100.517
+      },
+      {
+       "w": "France",
+       "s": 100.517,
+       "e": 100.997
+      },
+      {
+       "w": "se",
+       "s": 100.997,
+       "e": 101.157
+      },
+      {
+       "w": "réveille.",
+       "s": 101.157,
+       "e": 101.657
+      }
+     ]
+    }
+   ],
+   "par": "jean",
+   "end": 103.096
+  },
+  {
+   "id": "permission",
+   "start": 103.096,
+   "sentences": [
+    {
+     "text": "Début septembre, avant de repartir en Angleterre, j'obtiens deux jours pour aller voir ma mère.",
+     "spoken": "Début septembre, avant de repartir en Angleterre, j'obtiens deux jours pour aller voir ma mère.",
+     "start": 103.096,
+     "end": 108.136,
+     "words": [
+      {
+       "w": "Début",
+       "s": 103.096,
+       "e": 103.496
+      },
+      {
+       "w": "septembre,",
+       "s": 103.496,
+       "e": 104.136
+      },
+      {
+       "w": "avant",
+       "s": 104.136,
+       "e": 104.376
+      },
+      {
+       "w": "de",
+       "s": 104.376,
+       "e": 104.536
+      },
+      {
+       "w": "repartir",
+       "s": 104.536,
+       "e": 104.936
+      },
+      {
+       "w": "en",
+       "s": 104.936,
+       "e": 105.096
+      },
+      {
+       "w": "Angleterre,",
+       "s": 105.096,
+       "e": 105.816
+      },
+      {
+       "w": "j'obtiens",
+       "s": 105.816,
+       "e": 106.456
+      },
+      {
+       "w": "deux",
+       "s": 106.456,
+       "e": 106.696
+      },
+      {
+       "w": "jours",
+       "s": 106.696,
+       "e": 106.856
+      },
+      {
+       "w": "pour",
+       "s": 106.856,
+       "e": 107.016
+      },
+      {
+       "w": "aller",
+       "s": 107.016,
+       "e": 107.256
+      },
+      {
+       "w": "voir",
+       "s": 107.256,
+       "e": 107.416
+      },
+      {
+       "w": "ma",
+       "s": 107.416,
+       "e": 107.576
+      },
+      {
+       "w": "mère.",
+       "s": 107.576,
+       "e": 108.136
+      }
+     ]
+    },
+    {
+     "text": "Mon village, en Bretagne, est libéré depuis quelques semaines.",
+     "spoken": "Mon village, en Bretagne, est libéré depuis quelques semaines.",
+     "start": 108.136,
+     "end": 111.255,
+     "words": [
+      {
+       "w": "Mon",
+       "s": 108.136,
+       "e": 108.376
+      },
+      {
+       "w": "village,",
+       "s": 108.376,
+       "e": 108.856
+      },
+      {
+       "w": "en",
+       "s": 108.856,
+       "e": 109.016
+      },
+      {
+       "w": "Bretagne,",
+       "s": 109.016,
+       "e": 109.656
+      },
+      {
+       "w": "est",
+       "s": 109.656,
+       "e": 109.816
+      },
+      {
+       "w": "libéré",
+       "s": 109.816,
+       "e": 110.296
+      },
+      {
+       "w": "depuis",
+       "s": 110.296,
+       "e": 110.616
+      },
+      {
+       "w": "quelques",
+       "s": 110.616,
+       "e": 110.856
+      },
+      {
+       "w": "semaines.",
+       "s": 110.856,
+       "e": 111.255
+      }
+     ]
+    }
+   ],
+   "end": 112.006
+  },
+  {
+   "id": "retour",
+   "start": 112.006,
+   "sentences": [
+    {
+     "text": "Le port.",
+     "spoken": "Le port.",
+     "start": 112.006,
+     "end": 113.046,
+     "words": [
+      {
+       "w": "Le",
+       "s": 112.006,
+       "e": 112.326
+      },
+      {
+       "w": "port.",
+       "s": 112.326,
+       "e": 113.046
+      }
+     ]
+    },
+    {
+     "text": "Les maisons de granit.",
+     "spoken": "Les maisons de granit.",
+     "start": 113.046,
+     "end": 114.566,
+     "words": [
+      {
+       "w": "Les",
+       "s": 113.046,
+       "e": 113.286
+      },
+      {
+       "w": "maisons",
+       "s": 113.286,
+       "e": 113.606
+      },
+      {
+       "w": "de",
+       "s": 113.606,
+       "e": 113.766
+      },
+      {
+       "w": "granit.",
+       "s": 113.766,
+       "e": 114.566
+      }
+     ]
+    },
+    {
+     "text": "Le chemin de la maison.",
+     "spoken": "Le chemin de la maison.",
+     "start": 114.566,
+     "end": 116.486,
+     "words": [
+      {
+       "w": "Le",
+       "s": 114.566,
+       "e": 114.726
+      },
+      {
+       "w": "chemin",
+       "s": 114.726,
+       "e": 115.126
+      },
+      {
+       "w": "de",
+       "s": 115.126,
+       "e": 115.286
+      },
+      {
+       "w": "la",
+       "s": 115.286,
+       "e": 115.446
+      },
+      {
+       "w": "maison.",
+       "s": 115.446,
+       "e": 116.486
+      }
+     ]
+    },
+    {
+     "text": "Rien n'a changé.",
+     "spoken": "Rien n'a changé.",
+     "start": 116.486,
+     "end": 117.926,
+     "words": [
+      {
+       "w": "Rien",
+       "s": 116.486,
+       "e": 116.886
+      },
+      {
+       "w": "n'a",
+       "s": 116.886,
+       "e": 117.206
+      },
+      {
+       "w": "changé.",
+       "s": 117.206,
+       "e": 117.926
+      }
+     ]
+    },
+    {
+     "text": "Et pourtant, tout a changé.",
+     "spoken": "Et pourtant, tout a changé.",
+     "start": 117.926,
+     "end": 120.092,
+     "words": [
+      {
+       "w": "Et",
+       "s": 117.926,
+       "e": 118.166
+      },
+      {
+       "w": "pourtant,",
+       "s": 118.166,
+       "e": 118.966
+      },
+      {
+       "w": "tout",
+       "s": 118.966,
+       "e": 119.446
+      },
+      {
+       "w": "a",
+       "s": 119.446,
+       "e": 119.606
+      },
+      {
+       "w": "changé.",
+       "s": 119.606,
+       "e": 120.092
+      }
+     ]
+    }
+   ],
+   "end": 121.041
+  },
+  {
+   "id": "mere1",
+   "start": 121.041,
+   "sentences": [
+    {
+     "text": "Jean ?",
+     "spoken": "Jean ?",
+     "start": 121.521,
+     "end": 122.401,
+     "words": [
+      {
+       "w": "Jean?",
+       "s": 121.521,
+       "e": 122.401
+      }
+     ]
+    },
+    {
+     "text": "Mon Jean !",
+     "spoken": "Mon Jean !",
+     "start": 122.401,
+     "end": 123.441,
+     "words": [
+      {
+       "w": "Mon",
+       "s": 122.401,
+       "e": 122.721
+      },
+      {
+       "w": "Jean!",
+       "s": 122.721,
+       "e": 123.441
+      }
+     ]
+    },
+    {
+     "text": "C'est toi ?",
+     "spoken": "C'est toi ?",
+     "start": 123.441,
+     "end": 124.261,
+     "words": [
+      {
+       "w": "C'est",
+       "s": 123.441,
+       "e": 123.761
+      },
+      {
+       "w": "toi?",
+       "s": 123.761,
+       "e": 124.261
+      }
+     ]
+    }
+   ],
+   "par": "mere",
+   "end": 124.625
+  },
+  {
+   "id": "mere2",
+   "start": 124.625,
+   "sentences": [
+    {
+     "text": "Ta lettre est arrivée hier.",
+     "spoken": "Ta lettre est arrivée hier.",
+     "start": 125.905,
+     "end": 127.905,
+     "words": [
+      {
+       "w": "Ta",
+       "s": 125.905,
+       "e": 126.225
+      },
+      {
+       "w": "lettre",
+       "s": 126.225,
+       "e": 126.625
+      },
+      {
+       "w": "est",
+       "s": 126.625,
+       "e": 126.785
+      },
+      {
+       "w": "arrivée",
+       "s": 126.785,
+       "e": 127.265
+      },
+      {
+       "w": "hier.",
+       "s": 127.265,
+       "e": 127.905
+      }
+     ]
+    },
+    {
+     "text": "Je l'ai lue et relue, toute la nuit.",
+     "spoken": "Je l'ai lue et relue, toute la nuit.",
+     "start": 127.905,
+     "end": 130.471,
+     "words": [
+      {
+       "w": "Je",
+       "s": 127.905,
+       "e": 128.145
+      },
+      {
+       "w": "l'ai",
+       "s": 128.145,
+       "e": 128.465
+      },
+      {
+       "w": "lue",
+       "s": 128.465,
+       "e": 128.785
+      },
+      {
+       "w": "et",
+       "s": 128.785,
+       "e": 128.945
+      },
+      {
+       "w": "relue,",
+       "s": 128.945,
+       "e": 129.665
+      },
+      {
+       "w": "toute",
+       "s": 129.665,
+       "e": 129.905
+      },
+      {
+       "w": "la",
+       "s": 129.905,
+       "e": 130.065
+      },
+      {
+       "w": "nuit.",
+       "s": 130.065,
+       "e": 130.471
+      }
+     ]
+    }
+   ],
+   "par": "mere",
+   "end": 130.82
+  },
+  {
+   "id": "jean3",
+   "start": 130.82,
+   "sentences": [
+    {
+     "text": "Je m'étais promis de la poster en France, maman.",
+     "spoken": "Je m'étais promis de la poster en France, maman.",
+     "start": 130.82,
+     "end": 133.46,
+     "words": [
+      {
+       "w": "Je",
+       "s": 130.82,
+       "e": 130.98
+      },
+      {
+       "w": "m'étais",
+       "s": 130.98,
+       "e": 131.38
+      },
+      {
+       "w": "promis",
+       "s": 131.38,
+       "e": 131.7
+      },
+      {
+       "w": "de",
+       "s": 131.7,
+       "e": 131.78
+      },
+      {
+       "w": "la",
+       "s": 131.78,
+       "e": 131.94
+      },
+      {
+       "w": "poster",
+       "s": 131.94,
+       "e": 132.34
+      },
+      {
+       "w": "en",
+       "s": 132.34,
+       "e": 132.5
+      },
+      {
+       "w": "France,",
+       "s": 132.5,
+       "e": 132.82
+      },
+      {
+       "w": "maman.",
+       "s": 132.82,
+       "e": 133.46
+      }
+     ]
+    },
+    {
+     "text": "Et me voilà.",
+     "spoken": "Et me voilà.",
+     "start": 133.46,
+     "end": 134.36,
+     "words": [
+      {
+       "w": "Et",
+       "s": 133.46,
+       "e": 133.7
+      },
+      {
+       "w": "me",
+       "s": 133.7,
+       "e": 133.86
+      },
+      {
+       "w": "voilà.",
+       "s": 133.86,
+       "e": 134.36
+      }
+     ]
+    }
+   ],
+   "par": "jean",
+   "end": 135.941
+  },
+  {
+   "id": "fin",
+   "start": 135.941,
+   "sentences": [
+    {
+     "text": "Pour moi, la guerre n'est pas encore finie.",
+     "spoken": "Pour moi, la guerre n'est pas encore finie.",
+     "start": 135.941,
+     "end": 138.341,
+     "words": [
+      {
+       "w": "Pour",
+       "s": 135.941,
+       "e": 136.181
+      },
+      {
+       "w": "moi,",
+       "s": 136.181,
+       "e": 136.581
+      },
+      {
+       "w": "la",
+       "s": 136.581,
+       "e": 136.741
+      },
+      {
+       "w": "guerre",
+       "s": 136.741,
+       "e": 137.061
+      },
+      {
+       "w": "n'est",
+       "s": 137.061,
+       "e": 137.301
+      },
+      {
+       "w": "pas",
+       "s": 137.301,
+       "e": 137.461
+      },
+      {
+       "w": "encore",
+       "s": 137.461,
+       "e": 137.781
+      },
+      {
+       "w": "finie.",
+       "s": 137.781,
+       "e": 138.341
+      }
+     ]
+    },
+    {
+     "text": "Mais ce jour-là, pour la première fois depuis quatre ans, je suis rentré à la maison.",
+     "spoken": "Mais ce jour-là, pour la première fois depuis quatre ans, je suis rentré à la maison.",
+     "start": 138.341,
+     "end": 144.661,
+     "words": [
+      {
+       "w": "Mais",
+       "s": 138.341,
+       "e": 138.581
+      },
+      {
+       "w": "ce",
+       "s": 138.581,
+       "e": 138.741
+      },
+      {
+       "w": "jour-là,",
+       "s": 138.741,
+       "e": 139.461
+      },
+      {
+       "w": "pour",
+       "s": 139.461,
+       "e": 139.621
+      },
+      {
+       "w": "la",
+       "s": 139.621,
+       "e": 139.781
+      },
+      {
+       "w": "première",
+       "s": 139.781,
+       "e": 140.021
+      },
+      {
+       "w": "fois",
+       "s": 140.021,
+       "e": 140.261
+      },
+      {
+       "w": "depuis",
+       "s": 140.261,
+       "e": 140.581
+      },
+      {
+       "w": "quatre",
+       "s": 140.581,
+       "e": 140.901
+      },
+      {
+       "w": "ans,",
+       "s": 140.901,
+       "e": 141.221
+      },
+      {
+       "w": "je",
+       "s": 141.221,
+       "e": 141.381
+      },
+      {
+       "w": "suis",
+       "s": 141.381,
+       "e": 141.621
+      },
+      {
+       "w": "rentré",
+       "s": 141.621,
+       "e": 142.021
+      },
+      {
+       "w": "à",
+       "s": 142.021,
+       "e": 142.181
+      },
+      {
+       "w": "la",
+       "s": 142.181,
+       "e": 142.261
+      },
+      {
+       "w": "maison.",
+       "s": 142.261,
+       "e": 144.661
+      }
+     ]
+    },
+    {
+     "text": "Et toi...",
+     "spoken": "Et toi...",
+     "start": 146.261,
+     "end": 147.301,
+     "words": [
+      {
+       "w": "Et",
+       "s": 146.261,
+       "e": 146.581
+      },
+      {
+       "w": "toi...",
+       "s": 146.581,
+       "e": 147.301
+      }
+     ]
+    },
+    {
+     "text": "tu veux connaître la suite ?",
+     "spoken": "tu veux connaître la suite ?",
+     "start": 147.301,
+     "end": 148.74,
+     "words": [
+      {
+       "w": "tu",
+       "s": 147.301,
+       "e": 147.541
+      },
+      {
+       "w": "veux",
+       "s": 147.541,
+       "e": 147.781
+      },
+      {
+       "w": "connaître",
+       "s": 147.781,
+       "e": 148.101
+      },
+      {
+       "w": "la",
+       "s": 148.101,
+       "e": 148.261
+      },
+      {
+       "w": "suite?",
+       "s": 148.261,
+       "e": 148.74
+      }
+     ]
+    }
+   ],
+   "end": 152.09
+  }
+ ]
+}
