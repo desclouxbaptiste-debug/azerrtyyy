@@ -3,7 +3,7 @@
 // The videos/ directory is served over a local HTTP server so scenes can fetch() their timings and voice files.
 import { createRequire } from "node:module";
 import { spawn, spawnSync, execFileSync } from "node:child_process";
-import { writeFileSync, mkdirSync, rmSync, renameSync } from "node:fs";
+import { existsSync, writeFileSync, mkdirSync, rmSync, renameSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import http from "node:http";
 import { basename, dirname, extname, join, resolve, sep } from "node:path";
@@ -59,6 +59,8 @@ if (stills) {
   process.exit(0);
 }
 
+const resume = process.argv.includes("--resume");
+if (!(resume && existsSync(join(out, "audio.wav")))) {
 const cues = { duration: tl.DURATION, music: tl.MUSIC, events: await page.evaluate(() => window.SFX) };
 if (tl.VOICE) cues.voice = { ...tl.VOICE, path: join(dir, tl.VOICE.path) };
 writeFileSync(join(out, "sfx.json"), JSON.stringify(cues, null, 1));
@@ -71,32 +73,40 @@ if (tl.LOUDNESS) {
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", wav, "-af", `${ln}:measured_I=${m.input_i}:measured_TP=${m.input_tp}:measured_LRA=${m.input_lra}:measured_thresh=${m.input_thresh}:offset=${m.target_offset}:linear=true`, "-ar", String(EXP.audio?.rate || 44100), tmp]);
   renameSync(tmp, wav);
 }
+}
 if (process.argv.includes("--audio-only")) { await browser.close(); server.close(); process.exit(0); }
 
-// each worker renders a contiguous range of frames into its own video-only segment
+// frames are rendered in fixed chunks (10 s each) that workers take from a shared queue; a finished chunk is
+// renamed from .part to .mp4, so a run cut short (container restart) resumes with --resume and redoes only what is missing
 const total = Math.round(tl.DURATION * tl.FPS);
 const workers = Math.max(1, Number(arg("--workers", 1)));
-const per = Math.ceil(total / workers);
-async function renderRange(w, pg) {
-  const seg = join(out, `seg_${w}.mp4`);
+const CH = tl.FPS * 10, nChunks = Math.ceil(total / CH);
+const chunkPath = k => join(out, `chunk_${String(k).padStart(3, "0")}.mp4`);
+if (!resume) for (let k = 0; k < nChunks; k++) if (existsSync(chunkPath(k))) rmSync(chunkPath(k));
+const queue = Array.from({ length: nChunks }, (_, k) => k).filter(k => !existsSync(chunkPath(k)));
+console.log(`${name}: ${nChunks - queue.length}/${nChunks} chunks already done`);
+async function renderChunk(k, pg, w) {
+  const part = chunkPath(k) + ".part";
   const ff = spawn("ffmpeg", ["-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", String(tl.FPS), "-c:v", "mjpeg", "-i", "-",
     ...(EXP.rec709 ? ["-vf", "scale=in_range=full:in_color_matrix=bt601:out_range=tv:out_color_matrix=bt709,format=yuv420p,setsar=1",
       "-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709", "-color_range", "tv"] : []),
     "-c:v", "libx264", "-preset", "slow", "-crf", String(EXP.crf || 19), ...(EXP.crf ? [] : ["-maxrate", "6M", "-bufsize", "12M"]),
-    "-pix_fmt", "yuv420p", "-profile:v", "high", seg], { stdio: ["pipe", "inherit", "inherit"] });
-  const from = w * per, to = Math.min(total, from + per);
+    "-pix_fmt", "yuv420p", "-profile:v", "high", "-f", "mp4", part], { stdio: ["pipe", "inherit", "inherit"] });
+  const from = k * CH, to = Math.min(total, from + CH);
   for (let i = from; i < to; i++) {
     const data = await grab(pg, i / tl.FPS);
     if (!ff.stdin.write(Buffer.from(data.split(",")[1], "base64"))) await new Promise(r => ff.stdin.once("drain", r));
-    if ((i - from) % 150 === 0) console.log(`${name}[${w}]: frame ${i}/${total}`);
   }
   ff.stdin.end();
-  await new Promise(r => ff.on("close", r));
-  return seg;
+  const code = await new Promise(r => ff.on("close", r));
+  if (code !== 0) throw new Error(`ffmpeg failed on chunk ${k}`);
+  renameSync(part, chunkPath(k));
+  console.log(`${name}[${w}]: chunk ${k + 1}/${nChunks} done (frames ${from}-${to - 1})`);
 }
-const pages = [page, ...(await Promise.all(Array.from({ length: workers - 1 }, openPage)))];
-const segs = await Promise.all(pages.map((pg, w) => renderRange(w, pg)));
+const pages = [page, ...(await Promise.all(Array.from({ length: Math.min(workers, Math.max(1, queue.length)) - 1 }, openPage)))];
+await Promise.all(pages.map(async (pg, w) => { while (queue.length) await renderChunk(queue.shift(), pg, w); }));
 await browser.close(); server.close();
+const segs = Array.from({ length: nChunks }, (_, k) => chunkPath(k));
 
 const list = join(out, "segments.txt");
 writeFileSync(list, segs.map(s => `file '${s}'`).join("\n"));
