@@ -886,7 +886,7 @@ scene("plage", {
   },
   texte(t) {
     const t0 = S("plage"), ts = mot("plage", "soir", 10) - 0.5;
-    texte("UNE JOURNÉE TRÈS DURE", CX, 420, ajuste("UNE JOURNÉE TRÈS DURE", 76), t, t0 + 0.1, { fin: ts - 0.3 });
+    texte("UNE JOURNÉE TRÈS DURE", CX, 420, ajuste("UNE JOURNÉE TRÈS DURE", 76), t, t0 + 0.1, { fin: mot("plage", "blessés", 7) - 0.6 });
     texte("LE SOIR,", CX, 400, 84, t, ts, { alpha: 0.85 });
     texte("LA PLAGE SE TAIT", CX, 500, ajuste("LA PLAGE SE TAIT", 80), t, ts + 0.4);
     texte("DES BLESSÉS", CX, 420, ajuste("DES BLESSÉS", 100), t, mot("plage", "blessés", 7) - 0.4, { fin: ts - 0.3 });
