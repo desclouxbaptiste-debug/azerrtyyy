@@ -114,5 +114,5 @@ const file = join(out, `${name}.mp4`);
 execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", list, "-i", join(out, "audio.wav"),
   "-c:v", "copy", "-c:a", "aac", "-b:a", EXP.audio?.bitrate || "192k", ...(EXP.audio?.rate ? ["-ar", String(EXP.audio.rate)] : []),
   "-shortest", "-movflags", "+faststart", file], { stdio: "inherit" });
-segs.forEach(s => rmSync(s)); rmSync(list);
+if (!process.argv.includes("--keep")) segs.forEach(s => rmSync(s)); rmSync(list);   // --keep: leave the chunks, to redo only some with --resume
 console.log("done ->", file);

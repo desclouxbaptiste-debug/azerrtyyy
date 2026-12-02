@@ -997,7 +997,7 @@ scene("contexte", {
     texte("LA FRANCE EST OCCUPÉE", CX, 1300, ajuste("LA FRANCE EST OCCUPÉE", 62), t, to, { fin: ta - 0.2 });
     texte("DEPUIS 4 ANS", CX, 1385, 60, t, to + 0.3, { fin: ta - 0.2, alpha: 0.85 });
     const [ex, ey] = V.p([-1.9, 51.25]), [fx, fy] = V.p([-0.3, 48.45]);
-    texte("ANGLETERRE", ex, ey, ajuste("ANGLETERRE", 60, 420), t, ta);
+    texte("ANGLETERRE", ex, ey, ajuste("ANGLETERRE", 60, 420), t, ta, { fin: tk - 0.2 });
     texte("FRANCE", fx, fy, 64, t, t0 + 0.4);
     texte("LES COMMANDOS", CX, 400, ajuste("LES COMMANDOS", 96), t, tk, { couleur: VERT });
     texte("DU COMMANDANT KIEFFER", CX, 500, ajuste("DU COMMANDANT KIEFFER", 56), t, tk + 0.4, { alpha: 0.85 });
