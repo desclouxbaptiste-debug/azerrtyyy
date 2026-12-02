@@ -1,0 +1,232 @@
+{
+ "engine": "fichiers",
+ "dossier_fichiers": "voix_el",
+ "speed": 1.0,
+ "chunk": "segment",
+ "lead": 0.5,
+ "gap_segment": 0.35,
+ "moods": {
+  "reveal_tempo": 1.0,
+  "slow_tempo": 1.0,
+  "whisper_tempo": 1.0,
+  "long_pause": 1.6,
+  "reveal_pause": 0.6
+ },
+ "post": {
+  "semitones": 0,
+  "warmth": 0.5,
+  "presence": 0.5,
+  "threshold": 0.2,
+  "ratio": 1.6,
+  "makeup": 1.0
+ },
+ "voix": {
+  "jean": {},
+  "rene": {},
+  "sergent": {},
+  "allemand": {},
+  "mere": {}
+ },
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Je m'appelle Jean. J'ai vingt-deux ans. Et demain matin... <r>je vais rentrer chez moi. Par la mer.",
+   "el": "[softly] Je m'appelle Jean. J'ai vingt-deux ans. Et demain matin... [pause] je vais rentrer chez moi. Par la mer.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 1.0
+  },
+  {
+   "id": "juin1940",
+   "text": "Juin {1940|mille neuf cent quarante}. J'ai dix-huit ans, je vis en Bretagne avec ma mère. Un matin, des camions entrent dans le port. Des soldats allemands, en uniforme gris. Ils occupent la mairie, l'école... et même des maisons.",
+   "el": "",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 0.3
+  },
+  {
+   "id": "papiers",
+   "text": "Papiere, bitte.",
+   "el": "",
+   "voix_el": "8VMsrQmYg4s8FpI8THTw",
+   "par": "allemand"
+  },
+  {
+   "id": "maman1940",
+   "text": "Jean... ne dis rien.",
+   "el": "",
+   "voix_el": "Uzw1MMvdK6ceBzGkH2Lq",
+   "par": "mere",
+   "apres": 0.6
+  },
+  {
+   "id": "fuite",
+   "text": "Quelques jours plus tard, je pars en cachette sur un bateau de pêche, avec deux amis. Direction l'Angleterre, pour rejoindre ceux qui veulent libérer la France. Sur le quai, ma mère pleure. Depuis, je ne l'ai jamais revue.",
+   "el": "",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 1.0
+  },
+  {
+   "id": "contexte",
+   "text": "Nous sommes le {5|cinq} juin {1944|mille neuf cent quarante-quatre}. Depuis quatre ans, la France est occupée par l'armée allemande. Moi, je suis en Angleterre. Je fais partie des commandos français du commandant Kieffer. Nous sommes cent soixante-dix-sept.",
+   "el": "[calm] Nous sommes le cinq juin mille neuf cent quarante-quatre. Depuis quatre ans, la France est occupée par l'armée allemande. Moi, je suis en Angleterre. Je fais partie des commandos français du commandant Kieffer. Nous sommes cent soixante-dix-sept.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 0.6
+  },
+  {
+   "id": "debarquement",
+   "text": "Demain, des milliers de bateaux vont traverser la Manche, la mer qui sépare l'Angleterre de la France. Ils vont débarquer sur les plages de Normandie. On appelle ça le Débarquement.",
+   "el": "Demain, des milliers de bateaux vont traverser la Manche, la mer qui sépare l'Angleterre de la France. Ils vont débarquer sur les plages de Normandie. On appelle ça... le Débarquement.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 0.5
+  },
+  {
+   "id": "reveil",
+   "text": "Six heures du matin. Dans la tente, personne n'a vraiment dormi.",
+   "el": "Six heures du matin. [softly] Dans la tente, personne n'a vraiment dormi.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 0.2
+  },
+  {
+   "id": "sergent1",
+   "text": "Debout, les gars ! Ce soir, on embarque. Vérifiez bien vos sacs, et ne laissez rien traîner.",
+   "el": "[firmly] Debout, les gars ! Ce soir, on embarque. Vérifiez bien vos sacs, et ne laissez rien traîner.",
+   "voix_el": "3BZLNrQEzQVYs6kPOW4S",
+   "par": "sergent"
+  },
+  {
+   "id": "rene1",
+   "text": "Jean... tu as réussi à dormir, toi ?",
+   "el": "[tired] Jean... tu as réussi à dormir, toi ?",
+   "voix_el": "XfZrgNZ4gYaZ7nOrzWtG",
+   "par": "rene"
+  },
+  {
+   "id": "jean1",
+   "text": "Pas beaucoup, René. Je pensais à ma mère. Ça fait quatre ans que je ne l'ai pas vue.",
+   "el": "[softly] Pas beaucoup, René. Je pensais à ma mère. Ça fait quatre ans que je ne l'ai pas vue.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "par": "jean",
+   "apres": 0.2
+  },
+  {
+   "id": "rene_baguette",
+   "text": "Moi, en France, la première chose que je fais... c'est manger une vraie baguette, toute chaude !",
+   "el": "[laughs softly] Moi, en France, la première chose que je fais... c'est manger une vraie baguette, toute chaude !",
+   "voix_el": "XfZrgNZ4gYaZ7nOrzWtG",
+   "par": "rene"
+  },
+  {
+   "id": "jean_rire",
+   "text": "Et moi, je cours embrasser ma mère. Avant même de manger.",
+   "el": "[laughs] Et moi, je cours embrasser ma mère. Avant même de manger.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "par": "jean",
+   "apres": 0.6
+  },
+  {
+   "id": "briefing",
+   "text": "Un officier nous montre une maquette de la plage. Les Allemands nous attendent depuis des années : des bunkers en béton, des barbelés, et des mines cachées dans le sable.",
+   "el": "",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV"
+  },
+  {
+   "id": "sergent_dur",
+   "text": "Écoutez-moi bien. Sur la plage, on ne s'arrête jamais. Même si un copain tombe à côté de vous. Compris ?",
+   "el": "",
+   "voix_el": "3BZLNrQEzQVYs6kPOW4S",
+   "par": "sergent"
+  },
+  {
+   "id": "lettre2",
+   "text": "Avant de partir, j'écris à ma mère. Une lettre, au cas où je ne reviendrais pas. Je la garde contre mon cœur.",
+   "el": "",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV"
+  },
+  {
+   "id": "port",
+   "text": "L'après-midi, nous montons à bord de deux bateaux. Autour de nous, il y a des navires à perte de vue. Je n'en ai jamais vu autant.",
+   "el": "L'après-midi, nous montons à bord de deux bateaux. Autour de nous, il y a des navires à perte de vue. [amazed] Je n'en ai jamais vu autant.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 0.2
+  },
+  {
+   "id": "rene2",
+   "text": "Tu as vu ça, Jean ? On dirait que toute l'Angleterre part avec nous !",
+   "el": "[amazed] Tu as vu ça, Jean ? On dirait que toute l'Angleterre part avec nous !",
+   "voix_el": "XfZrgNZ4gYaZ7nOrzWtG",
+   "par": "rene",
+   "apres": 0.2
+  },
+  {
+   "id": "nuit",
+   "text": "La nuit, on traverse la Manche. La mer est agitée, le bateau bouge sans arrêt. Beaucoup d'entre nous ont le mal de mer.",
+   "el": "La nuit, on traverse la Manche. La mer est agitée, le bateau bouge sans arrêt. Beaucoup d'entre nous ont le mal de mer.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 0.2
+  },
+  {
+   "id": "silence_nuit",
+   "text": "Personne ne parle beaucoup. Certains écrivent, d'autres prient, d'autres regardent la mer, sans rien dire.",
+   "el": "[softly] Personne ne parle beaucoup. Certains écrivent, d'autres prient, d'autres regardent la mer, sans rien dire.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 0.4
+  },
+  {
+   "id": "rene3",
+   "text": "Jean... tu crois qu'on va vraiment la revoir, la France ?",
+   "el": "[nervous] [whispers] Jean... tu crois qu'on va vraiment la revoir, la France ?",
+   "voix_el": "XfZrgNZ4gYaZ7nOrzWtG",
+   "par": "rene"
+  },
+  {
+   "id": "jean2",
+   "text": "Elle est juste là, René. Derrière la nuit.",
+   "el": "[whispers] Elle est juste là, René. Derrière la nuit.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "par": "jean",
+   "apres": 1.0
+  },
+  {
+   "id": "aube",
+   "text": "Six juin, au petit matin. Le ciel devient gris. Et au loin, apparaît une longue ligne sombre : la côte de Normandie.",
+   "el": "Six juin, au petit matin. Le ciel devient gris. Et au loin, apparaît une longue ligne sombre... la côte de Normandie.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 0.3
+  },
+  {
+   "id": "rene4",
+   "text": "Regarde, Jean... C'est chez nous.",
+   "el": "[emotional] [softly] Regarde, Jean... C'est chez nous.",
+   "voix_el": "XfZrgNZ4gYaZ7nOrzWtG",
+   "par": "rene",
+   "apres": 0.3
+  },
+  {
+   "id": "cote",
+   "text": "Sur la côte, on voit les bunkers allemands. Autour de nous, des obus tombent dans la mer. L'eau jaillit très haut. Le bateau tremble. Et mon cœur aussi.",
+   "el": "",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV"
+  },
+  {
+   "id": "sergent_aube",
+   "text": "Préparez-vous, les gars. On arrive.",
+   "el": "[calm] Préparez-vous, les gars. On arrive.",
+   "voix_el": "3BZLNrQEzQVYs6kPOW4S",
+   "par": "sergent",
+   "apres": 1.0
+  },
+  {
+   "id": "assaut",
+   "text": "Sept heures et demie. Les passerelles s'abaissent. L'eau glacée jusqu'à la taille. Le bruit est terrible. À côté de moi, un camarade tombe. Je voudrais l'aider... mais je dois avancer.",
+   "el": "",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 0.8
+  },
+  {
+   "id": "fin",
+   "text": "Ce matin-là, cent soixante-dix-sept commandos français ont débarqué. Le soir, un sur quatre était tué ou blessé. <l>Moi, j'étais vivant. Et toi... tu veux savoir ce qui m'est arrivé ensuite ?",
+   "el": "",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 3.0
+  }
+ ]
+}

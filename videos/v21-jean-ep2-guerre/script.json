@@ -1,0 +1,249 @@
+{
+ "engine": "fichiers",
+ "dossier_fichiers": "voix_el",
+ "speed": 1.0,
+ "chunk": "segment",
+ "lead": 0.5,
+ "gap_segment": 0.35,
+ "moods": {
+  "reveal_tempo": 1.0,
+  "slow_tempo": 1.0,
+  "whisper_tempo": 1.0,
+  "long_pause": 1.6,
+  "reveal_pause": 0.6
+ },
+ "post": {
+  "semitones": 0,
+  "warmth": 0.5,
+  "presence": 0.5,
+  "threshold": 0.2,
+  "ratio": 1.6,
+  "makeup": 1.0
+ },
+ "voix": {
+  "jean": {},
+  "rene": {},
+  "sergent": {},
+  "vieille": {},
+  "boulangere": {},
+  "mere": {},
+  "jeune": {}
+ },
+ "segments": [
+  {
+   "id": "hook",
+   "text": "Je m'appelle Jean. Le six juin {1944|mille neuf cent quarante-quatre}, avec cent soixante-seize autres commandos français, j'ai posé le pied en Normandie. <r>Voici la suite de mon histoire.",
+   "el": "Je m'appelle Jean. Le six juin mille neuf cent quarante-quatre, avec cent soixante-seize autres commandos français, j'ai posé le pied en Normandie. [pause] Voici la suite de mon histoire.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 1.0
+  },
+  {
+   "id": "plage",
+   "text": "Ce jour-là a été très dur. Il y a eu des blessés, et des copains qui ne sont pas revenus. Le soir, la plage devient enfin silencieuse.",
+   "el": "[softly] Ce jour-là a été très dur. Il y a eu des blessés, et des copains qui ne sont pas revenus. [pause] Le soir, la plage devient enfin silencieuse.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 1.0
+  },
+  {
+   "id": "prisonniers",
+   "text": "Sur la plage, des prisonniers allemands passent devant nous, les mains sur la tête. Certains sont très jeunes. Ils ont peur, eux aussi.",
+   "el": "",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV"
+  },
+  {
+   "id": "wasser",
+   "text": "Wasser... bitte...",
+   "el": "",
+   "voix_el": "hiRIE2rUsBxDiYaYgOk2",
+   "par": "jeune"
+  },
+  {
+   "id": "tiens",
+   "text": "Tiens. Bois.",
+   "el": "",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "par": "jean",
+   "apres": 1.2
+  },
+  {
+   "id": "village",
+   "text": "Le lendemain, on traverse un petit village normand. Les habitants sortent de leurs maisons, un peu inquiets. Ils ne savent pas encore qui nous sommes.",
+   "el": "Le lendemain, on traverse un petit village normand. Les habitants sortent de leurs maisons, un peu inquiets. Ils ne savent pas encore qui nous sommes.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 0.2
+  },
+  {
+   "id": "ruines",
+   "text": "Autour de nous, beaucoup de maisons ont été détruites par les bombes. Des familles ont tout perdu : leur maison, et parfois ceux qu'elles aimaient.",
+   "el": "",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV"
+  },
+  {
+   "id": "vieille1",
+   "text": "Vous... vous parlez français ?",
+   "el": "[surprised] [trembling voice] Vous... vous parlez français ?",
+   "voix_el": "EMuO6fFLrXKOryHzij6K",
+   "par": "vieille"
+  },
+  {
+   "id": "jean1",
+   "text": "Oui, madame. Nous sommes des soldats français. Nous sommes revenus.",
+   "el": "[softly] Oui, madame. Nous sommes des soldats français. Nous sommes revenus.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "par": "jean"
+  },
+  {
+   "id": "vieille2",
+   "text": "Mon Dieu... Ça fait quatre ans qu'on vous attend.",
+   "el": "[emotional] Mon Dieu... Ça fait quatre ans qu'on vous attend.",
+   "voix_el": "EMuO6fFLrXKOryHzij6K",
+   "par": "vieille",
+   "apres": 0.8
+  },
+  {
+   "id": "boulangerie",
+   "text": "Devant la boulangerie, une femme nous tend du pain, encore chaud.",
+   "el": "Devant la boulangerie, une femme nous tend du pain, encore chaud.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 0.2
+  },
+  {
+   "id": "boulangere",
+   "text": "Tenez, les garçons. Ce n'est pas grand-chose, mais c'est de bon cœur.",
+   "el": "[warmly] Tenez, les garçons. Ce n'est pas grand-chose, mais c'est de bon cœur.",
+   "voix_el": "fZqXsKfNFT8JoMtNqQck",
+   "par": "boulangere"
+  },
+  {
+   "id": "rene1",
+   "text": "Jean ! Tu te souviens ? Une vraie baguette... en France !",
+   "el": "[laughs] Jean ! Tu te souviens ? Une vraie baguette... en France !",
+   "voix_el": "XfZrgNZ4gYaZ7nOrzWtG",
+   "par": "rene",
+   "apres": 0.5
+  },
+  {
+   "id": "lettre",
+   "text": "Je lui confie la lettre écrite pour ma mère. Elle me promet de la poster, dès que la poste fonctionnera à nouveau.",
+   "el": "Je lui confie la lettre écrite pour ma mère. Elle me promet de la poster, dès que la poste fonctionnera à nouveau.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 1.0
+  },
+  {
+   "id": "bocage",
+   "text": "Ensuite, pendant presque trois mois, nous restons en Normandie. On creuse des trous dans la terre, au milieu des haies et des pommiers. Ces champs entourés de haies, on les appelle le bocage.",
+   "el": "Ensuite, pendant presque trois mois, nous restons en Normandie. On creuse des trous dans la terre, au milieu des haies et des pommiers. Ces champs entourés de haies, on les appelle le bocage.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 0.4
+  },
+  {
+   "id": "attente",
+   "text": "C'est une guerre où l'on attend beaucoup, un peu comme dans les tranchées de quatorze-dix-huit. La pluie, la boue, la fatigue. Et toujours, l'espoir.",
+   "el": "C'est une guerre où l'on attend beaucoup, un peu comme dans les tranchées de quatorze-dix-huit. La pluie, la boue, la fatigue. [softly] Et toujours, l'espoir.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 0.3
+  },
+  {
+   "id": "haie",
+   "text": "De l'autre côté des haies, tout près, il y a les soldats allemands. La nuit, on les entend parler. Le jour, il ne faut jamais lever la tête.",
+   "el": "",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 0.5
+  },
+  {
+   "id": "rene_blesse",
+   "text": "Un matin de juillet, un obus tombe près de notre trou. René est blessé à la jambe. Les brancardiers l'emportent, sous la pluie.",
+   "el": "",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV"
+  },
+  {
+   "id": "rene_adieu",
+   "text": "Ça va aller, Jean... Garde-moi une baguette.",
+   "el": "",
+   "voix_el": "XfZrgNZ4gYaZ7nOrzWtG",
+   "par": "rene",
+   "apres": 0.8
+  },
+  {
+   "id": "sergent1",
+   "text": "Tenez bon, les gars. Chaque jour ici, c'est un jour de plus vers la fin de la guerre.",
+   "el": "[calm] Tenez bon, les gars. Chaque jour ici, c'est un jour de plus vers la fin de la guerre.",
+   "voix_el": "3BZLNrQEzQVYs6kPOW4S",
+   "par": "sergent",
+   "apres": 1.0
+  },
+  {
+   "id": "radio",
+   "text": "Le vingt-cinq août, un soir, dans une grange, un copain allume la radio. Et on entend la nouvelle : Paris est libéré.",
+   "el": "Le vingt-cinq août, un soir, dans une grange, un copain allume la radio. Et on entend la nouvelle... [excited] Paris est libéré.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 0.2
+  },
+  {
+   "id": "sergent_paris",
+   "text": "Tu entends ça, Jean ? Paris est libre !",
+   "el": "",
+   "voix_el": "3BZLNrQEzQVYs6kPOW4S",
+   "par": "sergent"
+  },
+  {
+   "id": "jean2",
+   "text": "Alors c'est vrai... La France se réveille.",
+   "el": "[emotional] [softly] Alors c'est vrai... La France se réveille.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "par": "jean",
+   "apres": 1.0
+  },
+  {
+   "id": "jean_rene",
+   "text": "René... j'aurais tellement voulu que tu sois là.",
+   "el": "",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "par": "jean",
+   "apres": 0.6
+  },
+  {
+   "id": "permission",
+   "text": "Début septembre, avant de repartir en Angleterre, j'obtiens deux jours pour aller voir ma mère. Mon village, en Bretagne, est libéré depuis quelques semaines.",
+   "el": "Début septembre, avant de repartir en Angleterre, j'obtiens deux jours pour aller voir ma mère. Mon village, en Bretagne, est libéré depuis quelques semaines.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 0.4
+  },
+  {
+   "id": "retour",
+   "text": "Le port. Les maisons de granit. Le chemin de la maison. Rien n'a changé. Et pourtant, tout a changé.",
+   "el": "[softly] Le port. Les maisons de granit. Le chemin de la maison. [pause] Rien n'a changé. Et pourtant... tout a changé.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 0.6
+  },
+  {
+   "id": "mere1",
+   "text": "Jean ? Mon Jean ! C'est toi ?",
+   "el": "[gasps] [emotional] Jean ? Mon Jean ! C'est toi ?",
+   "voix_el": "Uzw1MMvdK6ceBzGkH2Lq",
+   "par": "mere"
+  },
+  {
+   "id": "mere2",
+   "text": "Ta lettre est arrivée hier. Je l'ai lue et relue, toute la nuit.",
+   "el": "[crying] [softly] Ta lettre est arrivée hier. Je l'ai lue et relue, toute la nuit.",
+   "voix_el": "Uzw1MMvdK6ceBzGkH2Lq",
+   "par": "mere"
+  },
+  {
+   "id": "jean3",
+   "text": "Je m'étais promis de la poster en France, maman. Et me voilà.",
+   "el": "[emotional] Je m'étais promis de la poster en France, maman. Et me voilà.",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "par": "jean",
+   "apres": 1.2
+  },
+  {
+   "id": "fin",
+   "text": "Pour moi, la guerre n'est pas encore finie. Mais ce jour-là, pour la première fois depuis quatre ans, je suis rentré à la maison. <l>Et toi... tu veux connaître la suite ?",
+   "el": "Pour moi, la guerre n'est pas encore finie. Mais ce jour-là, pour la première fois depuis quatre ans, je suis rentré à la maison. [long pause] Et toi... tu veux connaître la suite ?",
+   "voix_el": "RAFNgKBJ8SavtpwF6uUV",
+   "apres": 3.0
+  }
+ ]
+}

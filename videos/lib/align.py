@@ -70,8 +70,8 @@ def align(models, audio, sr, display_spoken):
                 start[i] = rec[b + k][1]
     # interpolate the words the recogniser did not return, proportionally to their length
     known = [(i, t) for i, t in enumerate(start) if t is not None]
-    if not known:
-        known = [(0, 0.0)]
+    if not known:   # nothing recognised (a very short line): spread the words over the clip
+        known = [(0, 0.0)]; start[0] = 0.0
     weight = [max(1, len(re.sub(r"\W", "", s))) for _, s in display_spoken]
     anchors = [(-1, max(0.0, known[0][1] - 0.25))] + known + [(len(start), dur)]
     for (i0, t0), (i1, t1) in zip(anchors, anchors[1:]):
