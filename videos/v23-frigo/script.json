@@ -1,0 +1,76 @@
+{
+ "engine": "fichiers",
+ "dossier_fichiers": "voix_el",
+ "speed": 1.0,
+ "chunk": "segment",
+ "lead": 0.4,
+ "gap_segment": 0.12,
+ "moods": {
+  "reveal_tempo": 1.0,
+  "slow_tempo": 1.0,
+  "whisper_tempo": 1.0,
+  "long_pause": 1.6,
+  "reveal_pause": 0.6
+ },
+ "post": {
+  "semitones": 0,
+  "warmth": 0.5,
+  "presence": 0.5,
+  "threshold": 0.2,
+  "ratio": 1.6,
+  "makeup": 1.0
+ },
+ "voix": {
+  "zak": {}
+ },
+ "segments": [
+  {
+   "id": "frigo",
+   "text": "Ce matin... mon frigo s'est réveillé. Il m'a regardé. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 1.5
+  },
+  {
+   "id": "couru",
+   "text": "J'ai couru. Lui aussi. Un frigo. Qui court. Huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 1.0
+  },
+  {
+   "id": "canape",
+   "text": "Derrière lui, le canapé. Et derrière le canapé... ma maison. Toute entière. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 1.6
+  },
+  {
+   "id": "pigeon",
+   "text": "Au coin de la rue, un pigeon m'a dit : tourne à gauche, frère. Moi, j'ai tourné à droite. Huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 1.4
+  },
+  {
+   "id": "lune",
+   "text": "Là, la lune est descendue pour regarder. Avec du pop-corn. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 1.6
+  },
+  {
+   "id": "maire",
+   "text": "Le maire est arrivé en trottinette. Il a crié : c'est un marathon officiel ! Huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 1.2
+  },
+  {
+   "id": "gagne",
+   "text": "Et à la fin... c'est le pigeon qui a gagné. Huss... huss...",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 2.0
+  },
+  {
+   "id": "yaourt",
+   "text": "Et le frigo ? Il voulait juste me rendre mon yaourt.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 3.0
+  }
+ ]
+}
