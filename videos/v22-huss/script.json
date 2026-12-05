@@ -1,0 +1,72 @@
+{
+ "engine": "fichiers",
+ "dossier_fichiers": "voix_el",
+ "speed": 1.0,
+ "chunk": "segment",
+ "lead": 0.4,
+ "gap_segment": 0.12,
+ "moods": {
+  "reveal_tempo": 1.0,
+  "slow_tempo": 1.0,
+  "whisper_tempo": 1.0,
+  "long_pause": 1.6,
+  "reveal_pause": 0.6
+ },
+ "post": {
+  "semitones": 0,
+  "warmth": 0.5,
+  "presence": 0.5,
+  "threshold": 0.2,
+  "ratio": 1.6,
+  "makeup": 1.0
+ },
+ "voix": {
+  "zak": {},
+  "pote": {}
+ },
+ "segments": [
+  {
+   "id": "ville",
+   "text": "Ce soir... toute la ville est en soirée. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
+  },
+  {
+   "id": "potes",
+   "text": "Mes potes ? En soirée. Huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
+  },
+  {
+   "id": "frere",
+   "text": "Mon grand frère ? En soirée. Huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
+  },
+  {
+   "id": "boulangere",
+   "text": "Même la boulangère... en soirée. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
+  },
+  {
+   "id": "moi",
+   "text": "Et moi ? Moi, je cours. Tout seul. Sous la lune. Huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
+  },
+  {
+   "id": "demain",
+   "text": "Parce que demain... c'est moi le plus rapide. Huss... huss...",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
+  },
+  {
+   "id": "attends",
+   "text": "Attends... vous faites quoi, là ?!",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 0.5
+  },
+  {
+   "id": "footing",
+   "text": "Bah... la soirée, c'est un footing, frérot. Huss... huss... huss.",
+   "voix_el": "3Tp5mYhT9wrfnry9pzvV",
+   "par": "pote",
+   "apres": 3.2
+  }
+ ]
+}
