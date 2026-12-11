@@ -3,3 +3,5 @@ tests/
 **/__pycache__/
 .pytest_cache/
 .venv/
+.env
+lancer.bat
