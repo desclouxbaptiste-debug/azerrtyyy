@@ -1,0 +1,380 @@
+{
+ "engine": "fichiers",
+ "dossier_fichiers": "voix_el",
+ "speed": 1.0,
+ "chunk": "segment",
+ "lead": 0.4,
+ "gap_segment": 0.06,
+ "moods": {
+  "reveal_tempo": 1.0,
+  "slow_tempo": 1.0,
+  "whisper_tempo": 1.0,
+  "long_pause": 1.6,
+  "reveal_pause": 0.6
+ },
+ "post": {
+  "semitones": 0,
+  "warmth": 0.5,
+  "presence": 0.5,
+  "threshold": 0.2,
+  "ratio": 1.6,
+  "makeup": 1.0
+ },
+ "voix": {
+  "zak": {},
+  "sock2": {},
+  "sock": {},
+  "pigeon": {},
+  "baleine": {},
+  "pizza1": {},
+  "pizza2": {},
+  "pizza3": {},
+  "lune": {},
+  "pizzas": {},
+  "frigo": {}
+ },
+ "segments": [
+  {
+   "id": "partie",
+   "text": "Ce matin... ma chaussette gauche est partie. Sans moi. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 0.12
+  },
+  {
+   "id": "a1",
+   "text": "Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "sock2",
+   "apres": 0.12
+  },
+  {
+   "id": "a2",
+   "text": "Huss Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "sock",
+   "apres": 0.12
+  },
+  {
+   "id": "a3",
+   "text": "Huss Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "sock2",
+   "apres": 0.12
+  },
+  {
+   "id": "a4",
+   "text": "Huss Huss Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "sock",
+   "apres": 0.12
+  },
+  {
+   "id": "a5",
+   "text": "Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "sock2",
+   "apres": 0.12
+  },
+  {
+   "id": "h1",
+   "text": "Hé ! Reviens ! T'es une chaussette !",
+   "voix_el": "x",
+   "apres": 0.12
+  },
+  {
+   "id": "suivie",
+   "text": "Je l'ai suivie. Elle courait plus vite que moi. Une chaussette. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 0.12
+  },
+  {
+   "id": "b1",
+   "text": "Huss Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "sock",
+   "apres": 0.12
+  },
+  {
+   "id": "b2",
+   "text": "Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "pigeon",
+   "apres": 0.12
+  },
+  {
+   "id": "b3",
+   "text": "Huss Huss.",
+   "voix_el": "x",
+   "par": "sock",
+   "apres": 0.12
+  },
+  {
+   "id": "b4",
+   "text": "Huss Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "pigeon",
+   "apres": 0.12
+  },
+  {
+   "id": "bus",
+   "text": "Elle est montée dans un bus... conduit par une baleine. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 0.12
+  },
+  {
+   "id": "c1",
+   "text": "Huss Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "baleine",
+   "apres": 0.12
+  },
+  {
+   "id": "c2",
+   "text": "Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "sock",
+   "apres": 0.12
+  },
+  {
+   "id": "c3",
+   "text": "Huss Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "baleine",
+   "apres": 0.12
+  },
+  {
+   "id": "c4",
+   "text": "Huss Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "baleine",
+   "apres": 0.12
+  },
+  {
+   "id": "envole",
+   "text": "Et là, le bus s'est envolé. Normal. C'était mardi. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 0.12
+  },
+  {
+   "id": "h2",
+   "text": "Un bus... qui vole. D'accord.",
+   "voix_el": "x",
+   "apres": 0.12
+  },
+  {
+   "id": "d1",
+   "text": "Huss Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "baleine",
+   "apres": 0.12
+  },
+  {
+   "id": "d2",
+   "text": "Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "sock",
+   "apres": 0.12
+  },
+  {
+   "id": "d3",
+   "text": "Huss Huss.",
+   "voix_el": "x",
+   "par": "baleine",
+   "apres": 0.12
+  },
+  {
+   "id": "d4",
+   "text": "Huss Huss.",
+   "voix_el": "x",
+   "par": "sock",
+   "apres": 0.12
+  },
+  {
+   "id": "pizzas",
+   "text": "Dans le ciel, des pizzas faisaient la queue pour aller sur la lune. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 0.12
+  },
+  {
+   "id": "e1",
+   "text": "Huss Huss Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "pizza1",
+   "apres": 0.12
+  },
+  {
+   "id": "e2",
+   "text": "Huss Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "sock",
+   "apres": 0.12
+  },
+  {
+   "id": "e3",
+   "text": "Huss Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "pizza2",
+   "apres": 0.12
+  },
+  {
+   "id": "e4",
+   "text": "Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "pizza3",
+   "apres": 0.12
+  },
+  {
+   "id": "complet",
+   "text": "La lune a dit : désolée, c'est complet. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 0.12
+  },
+  {
+   "id": "f1",
+   "text": "Huss Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "sock",
+   "apres": 0.12
+  },
+  {
+   "id": "f2",
+   "text": "Huss Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "lune",
+   "apres": 0.12
+  },
+  {
+   "id": "f3",
+   "text": "Huss Huss.",
+   "voix_el": "x",
+   "par": "pizzas",
+   "apres": 0.12
+  },
+  {
+   "id": "f4",
+   "text": "Huss Huss Huss Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "baleine",
+   "apres": 0.12
+  },
+  {
+   "id": "baignoire",
+   "text": "Alors la baleine a fait demi-tour... et elle a atterri dans ma baignoire. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 0.12
+  },
+  {
+   "id": "h3",
+   "text": "Pourquoi la baleine est dans ma salle de bain ?!",
+   "voix_el": "x",
+   "apres": 0.12
+  },
+  {
+   "id": "g1",
+   "text": "Huss Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "baleine",
+   "apres": 0.12
+  },
+  {
+   "id": "g2",
+   "text": "Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "sock",
+   "apres": 0.12
+  },
+  {
+   "id": "g3",
+   "text": "Huss Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "baleine",
+   "apres": 0.12
+  },
+  {
+   "id": "lentement",
+   "text": "Ma chaussette m'a regardé. Elle m'a dit : tu cours trop lentement, frère. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 0.12
+  },
+  {
+   "id": "h4",
+   "text": "Je cours pas lentement ! J'ai qu'un chausson !",
+   "voix_el": "x",
+   "apres": 0.12
+  },
+  {
+   "id": "i1",
+   "text": "Huss Huss Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "sock",
+   "apres": 0.12
+  },
+  {
+   "id": "frigo",
+   "text": "Depuis, je m'entraîne tous les matins. Avec mon frigo. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 0.12
+  },
+  {
+   "id": "h5",
+   "text": "Le frigo, t'es prêt ? On y va.",
+   "voix_el": "x",
+   "apres": 0.12
+  },
+  {
+   "id": "j1",
+   "text": "Huss Huss.",
+   "voix_el": "x",
+   "par": "frigo",
+   "apres": 0.12
+  },
+  {
+   "id": "j2",
+   "text": "Huss Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "sock",
+   "apres": 0.12
+  },
+  {
+   "id": "j3",
+   "text": "Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "frigo",
+   "apres": 0.12
+  },
+  {
+   "id": "plan",
+   "text": "Et ma chaussette droite... elle prépare un plan.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 0.12
+  },
+  {
+   "id": "k1",
+   "text": "Huss Huss Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "sock2",
+   "apres": 0.12
+  },
+  {
+   "id": "k2",
+   "text": "Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "sock2",
+   "apres": 0.12
+  },
+  {
+   "id": "k3",
+   "text": "Huss Huss Huss.",
+   "voix_el": "x",
+   "par": "sock2",
+   "apres": 0.12
+  },
+  {
+   "id": "k4",
+   "text": "Huss Huss.",
+   "voix_el": "x",
+   "par": "sock2",
+   "apres": 2.8
+  }
+ ]
+}
