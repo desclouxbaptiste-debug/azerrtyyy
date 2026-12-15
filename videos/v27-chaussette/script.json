@@ -1,0 +1,88 @@
+{
+ "engine": "fichiers",
+ "dossier_fichiers": "voix_el",
+ "speed": 1.0,
+ "chunk": "segment",
+ "lead": 0.4,
+ "gap_segment": 0.08,
+ "moods": {
+  "reveal_tempo": 1.0,
+  "slow_tempo": 1.0,
+  "whisper_tempo": 1.0,
+  "long_pause": 1.6,
+  "reveal_pause": 0.6
+ },
+ "post": {
+  "semitones": 0,
+  "warmth": 0.5,
+  "presence": 0.5,
+  "threshold": 0.2,
+  "ratio": 1.6,
+  "makeup": 1.0
+ },
+ "voix": {
+  "zak": {}
+ },
+ "segments": [
+  {
+   "id": "partie",
+   "text": "Ce matin... ma chaussette gauche est partie. Sans moi. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 0.15
+  },
+  {
+   "id": "suivie",
+   "text": "Je l'ai suivie. Elle courait plus vite que moi. Une chaussette. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 0.15
+  },
+  {
+   "id": "bus",
+   "text": "Elle est montée dans un bus... conduit par une baleine. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 0.15
+  },
+  {
+   "id": "envole",
+   "text": "Et là, le bus s'est envolé. Normal. C'était mardi. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 0.15
+  },
+  {
+   "id": "pizzas",
+   "text": "Dans le ciel, des pizzas faisaient la queue pour aller sur la lune. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 0.15
+  },
+  {
+   "id": "complet",
+   "text": "La lune a dit : désolée, c'est complet. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 0.15
+  },
+  {
+   "id": "baignoire",
+   "text": "Alors la baleine a fait demi-tour... et elle a atterri dans ma baignoire. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 0.15
+  },
+  {
+   "id": "lentement",
+   "text": "Ma chaussette m'a regardé. Elle m'a dit : tu cours trop lentement, frère. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 0.15
+  },
+  {
+   "id": "frigo",
+   "text": "Depuis, je m'entraîne tous les matins. Avec mon frigo. Huss... huss... huss.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 0.15
+  },
+  {
+   "id": "plan",
+   "text": "Et ma chaussette droite... elle prépare un plan.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT",
+   "apres": 2.6
+  }
+ ]
+}
