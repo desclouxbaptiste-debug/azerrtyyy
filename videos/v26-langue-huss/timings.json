@@ -1,0 +1,759 @@
+{
+ "duration": 73.531,
+ "speed": 1.0,
+ "reveals": [],
+ "segments": [
+  {
+   "id": "intro",
+   "start": 0.4,
+   "sentences": [
+    {
+     "text": "Ce matin...",
+     "spoken": "Ce matin...",
+     "start": 0.4,
+     "end": 1.36,
+     "words": [
+      {
+       "w": "Ce",
+       "s": 0.4,
+       "e": 0.72
+      },
+      {
+       "w": "matin...",
+       "s": 0.72,
+       "e": 1.36
+      }
+     ]
+    },
+    {
+     "text": "toute la ville parlait une nouvelle langue.",
+     "spoken": "toute la ville parlait une nouvelle langue.",
+     "start": 1.36,
+     "end": 3.349,
+     "words": [
+      {
+       "w": "toute",
+       "s": 1.36,
+       "e": 1.76
+      },
+      {
+       "w": "la",
+       "s": 1.76,
+       "e": 1.92
+      },
+      {
+       "w": "ville",
+       "s": 1.92,
+       "e": 2.16
+      },
+      {
+       "w": "parlait",
+       "s": 2.16,
+       "e": 2.56
+      },
+      {
+       "w": "une",
+       "s": 2.56,
+       "e": 2.72
+      },
+      {
+       "w": "nouvelle",
+       "s": 2.72,
+       "e": 2.96
+      },
+      {
+       "w": "langue.",
+       "s": 2.96,
+       "e": 3.349
+      }
+     ]
+    }
+   ],
+   "end": 4.469
+  },
+  {
+   "id": "foule0",
+   "start": 4.469,
+   "sentences": [
+    {
+     "text": "Huss huss huss huss.",
+     "spoken": "Huss huss huss huss.",
+     "start": 4.469,
+     "end": 7.328,
+     "words": [
+      {
+       "w": "Huss",
+       "s": 4.469,
+       "e": 5.255
+      },
+      {
+       "w": "huss",
+       "s": 5.255,
+       "e": 6.042
+      },
+      {
+       "w": "huss",
+       "s": 6.042,
+       "e": 6.828
+      },
+      {
+       "w": "huss.",
+       "s": 6.828,
+       "e": 7.328
+      }
+     ]
+    }
+   ],
+   "par": "foule",
+   "end": 9.735
+  },
+  {
+   "id": "boul1",
+   "start": 9.735,
+   "sentences": [
+    {
+     "text": "Huss huss.",
+     "spoken": "Huss huss.",
+     "start": 9.735,
+     "end": 10.159,
+     "words": [
+      {
+       "w": "Huss",
+       "s": 9.735,
+       "e": 9.947
+      },
+      {
+       "w": "huss.",
+       "s": 9.947,
+       "e": 10.159
+      }
+     ]
+    }
+   ],
+   "par": "boul",
+   "end": 11.178
+  },
+  {
+   "id": "baguette",
+   "start": 11.178,
+   "sentences": [
+    {
+     "text": "Euh...",
+     "spoken": "Euh...",
+     "start": 11.568,
+     "end": 11.818,
+     "words": [
+      {
+       "w": "Euh...",
+       "s": 11.568,
+       "e": 11.818
+      }
+     ]
+    },
+    {
+     "text": "une baguette, s'il vous plaît ?",
+     "spoken": "une baguette, s'il vous plaît ?",
+     "start": 11.818,
+     "end": 13.027,
+     "words": [
+      {
+       "w": "une",
+       "s": 11.818,
+       "e": 12.058
+      },
+      {
+       "w": "baguette,",
+       "s": 12.058,
+       "e": 12.538
+      },
+      {
+       "w": "s'il",
+       "s": 12.538,
+       "e": 12.698
+      },
+      {
+       "w": "vous",
+       "s": 12.698,
+       "e": 12.778
+      },
+      {
+       "w": "plaît?",
+       "s": 12.778,
+       "e": 13.027
+      }
+     ]
+    }
+   ],
+   "end": 13.847
+  },
+  {
+   "id": "boul2",
+   "start": 13.847,
+   "sentences": [
+    {
+     "text": "Huss huss huss !",
+     "spoken": "Huss huss huss !",
+     "start": 13.847,
+     "end": 15.574,
+     "words": [
+      {
+       "w": "Huss",
+       "s": 13.847,
+       "e": 14.46
+      },
+      {
+       "w": "huss",
+       "s": 14.46,
+       "e": 15.074
+      },
+      {
+       "w": "huss!",
+       "s": 15.074,
+       "e": 15.574
+      }
+     ]
+    }
+   ],
+   "par": "boul",
+   "end": 16.907
+  },
+  {
+   "id": "troisquoi",
+   "start": 16.907,
+   "sentences": [
+    {
+     "text": "Trois quoi ?!",
+     "spoken": "Trois quoi ?!",
+     "start": 16.907,
+     "end": 17.657,
+     "words": [
+      {
+       "w": "Trois",
+       "s": 16.907,
+       "e": 17.227
+      },
+      {
+       "w": "quoi?!",
+       "s": 17.227,
+       "e": 17.657
+      }
+     ]
+    }
+   ],
+   "end": 18.977
+  },
+  {
+   "id": "pigeon1",
+   "start": 18.977,
+   "sentences": [
+    {
+     "text": "Huss huss.",
+     "spoken": "Huss huss.",
+     "start": 18.977,
+     "end": 19.328,
+     "words": [
+      {
+       "w": "Huss",
+       "s": 18.977,
+       "e": 19.152
+      },
+      {
+       "w": "huss.",
+       "s": 19.152,
+       "e": 19.328
+      }
+     ]
+    }
+   ],
+   "par": "pigeon",
+   "end": 21.648
+  },
+  {
+   "id": "frigo",
+   "start": 21.648,
+   "sentences": [
+    {
+     "text": "Huss...",
+     "spoken": "Huss...",
+     "start": 21.648,
+     "end": 21.983,
+     "words": [
+      {
+       "w": "Huss...",
+       "s": 21.648,
+       "e": 21.983
+      }
+     ]
+    },
+    {
+     "text": "huss.",
+     "spoken": "huss.",
+     "start": 21.983,
+     "end": 22.318,
+     "words": [
+      {
+       "w": "huss.",
+       "s": 21.983,
+       "e": 22.318
+      }
+     ]
+    }
+   ],
+   "par": "frigo",
+   "end": 23.538
+  },
+  {
+   "id": "encore",
+   "start": 23.538,
+   "sentences": [
+    {
+     "text": "Oh non...",
+     "spoken": "Oh non...",
+     "start": 23.538,
+     "end": 24.338,
+     "words": [
+      {
+       "w": "Oh",
+       "s": 23.538,
+       "e": 23.858
+      },
+      {
+       "w": "non...",
+       "s": 23.858,
+       "e": 24.338
+      }
+     ]
+    },
+    {
+     "text": "pas encore toi !",
+     "spoken": "pas encore toi !",
+     "start": 24.338,
+     "end": 25.318,
+     "words": [
+      {
+       "w": "pas",
+       "s": 24.338,
+       "e": 24.578
+      },
+      {
+       "w": "encore",
+       "s": 24.578,
+       "e": 24.818
+      },
+      {
+       "w": "toi!",
+       "s": 24.818,
+       "e": 25.318
+      }
+     ]
+    }
+   ],
+   "end": 27.638
+  },
+  {
+   "id": "sock",
+   "start": 27.638,
+   "sentences": [
+    {
+     "text": "Huss huss huss huss huss huss !",
+     "spoken": "Huss huss huss huss huss huss !",
+     "start": 27.638,
+     "end": 30.782,
+     "words": [
+      {
+       "w": "Huss",
+       "s": 27.638,
+       "e": 28.167
+      },
+      {
+       "w": "huss",
+       "s": 28.167,
+       "e": 28.696
+      },
+      {
+       "w": "huss",
+       "s": 28.696,
+       "e": 29.224
+      },
+      {
+       "w": "huss",
+       "s": 29.224,
+       "e": 29.753
+      },
+      {
+       "w": "huss",
+       "s": 29.753,
+       "e": 30.282
+      },
+      {
+       "w": "huss!",
+       "s": 30.282,
+       "e": 30.782
+      }
+     ]
+    }
+   ],
+   "par": "sock",
+   "end": 32.031
+  },
+  {
+   "id": "sock2",
+   "start": 32.031,
+   "sentences": [
+    {
+     "text": "Huss.",
+     "spoken": "Huss.",
+     "start": 32.031,
+     "end": 32.125,
+     "words": [
+      {
+       "w": "Huss.",
+       "s": 32.031,
+       "e": 32.125
+      }
+     ]
+    }
+   ],
+   "par": "sock2",
+   "end": 35.045
+  },
+  {
+   "id": "maire",
+   "start": 35.045,
+   "sentences": [
+    {
+     "text": "Huss huss huss !",
+     "spoken": "Huss huss huss !",
+     "start": 35.045,
+     "end": 37.219,
+     "words": [
+      {
+       "w": "Huss",
+       "s": 35.045,
+       "e": 35.882
+      },
+      {
+       "w": "huss",
+       "s": 35.882,
+       "e": 36.719
+      },
+      {
+       "w": "huss!",
+       "s": 36.719,
+       "e": 37.219
+      }
+     ]
+    }
+   ],
+   "par": "maire",
+   "end": 40.476
+  },
+  {
+   "id": "vote",
+   "start": 40.476,
+   "sentences": [
+    {
+     "text": "Huss huss huss huss huss !",
+     "spoken": "Huss huss huss huss huss !",
+     "start": 40.476,
+     "end": 43.718,
+     "words": [
+      {
+       "w": "Huss",
+       "s": 40.476,
+       "e": 41.161
+      },
+      {
+       "w": "huss",
+       "s": 41.161,
+       "e": 41.847
+      },
+      {
+       "w": "huss",
+       "s": 41.847,
+       "e": 42.532
+      },
+      {
+       "w": "huss",
+       "s": 42.532,
+       "e": 43.218
+      },
+      {
+       "w": "huss!",
+       "s": 43.218,
+       "e": 43.718
+      }
+     ]
+    }
+   ],
+   "par": "foule",
+   "end": 46.423
+  },
+  {
+   "id": "baleine",
+   "start": 46.423,
+   "sentences": [
+    {
+     "text": "Huss.",
+     "spoken": "Huss.",
+     "start": 46.423,
+     "end": 46.537,
+     "words": [
+      {
+       "w": "Huss.",
+       "s": 46.423,
+       "e": 46.537
+      }
+     ]
+    }
+   ],
+   "par": "baleine",
+   "end": 47.857
+  },
+  {
+   "id": "pizzas",
+   "start": 47.857,
+   "sentences": [
+    {
+     "text": "Huss huss huss !",
+     "spoken": "Huss huss huss !",
+     "start": 47.857,
+     "end": 49.379,
+     "words": [
+      {
+       "w": "Huss",
+       "s": 47.857,
+       "e": 48.368
+      },
+      {
+       "w": "huss",
+       "s": 48.368,
+       "e": 48.879
+      },
+      {
+       "w": "huss!",
+       "s": 48.879,
+       "e": 49.379
+      }
+     ]
+    }
+   ],
+   "par": "pizzas",
+   "end": 51.31
+  },
+  {
+   "id": "rien",
+   "start": 51.31,
+   "sentences": [
+    {
+     "text": "Moi, je comprends rien !",
+     "spoken": "Moi, je comprends rien !",
+     "start": 51.31,
+     "end": 52.54,
+     "words": [
+      {
+       "w": "Moi,",
+       "s": 51.31,
+       "e": 51.63
+      },
+      {
+       "w": "je",
+       "s": 51.63,
+       "e": 51.79
+      },
+      {
+       "w": "comprends",
+       "s": 51.79,
+       "e": 52.19
+      },
+      {
+       "w": "rien!",
+       "s": 52.19,
+       "e": 52.54
+      }
+     ]
+    }
+   ],
+   "end": 54.46
+  },
+  {
+   "id": "pigeon2",
+   "start": 54.46,
+   "sentences": [
+    {
+     "text": "Huss huss.",
+     "spoken": "Huss huss.",
+     "start": 54.46,
+     "end": 54.795,
+     "words": [
+      {
+       "w": "Huss",
+       "s": 54.46,
+       "e": 54.628
+      },
+      {
+       "w": "huss.",
+       "s": 54.628,
+       "e": 54.795
+      }
+     ]
+    }
+   ],
+   "par": "pigeon",
+   "end": 56.116
+  },
+  {
+   "id": "toutca",
+   "start": 56.116,
+   "sentences": [
+    {
+     "text": "Tout ?",
+     "spoken": "Tout ?",
+     "start": 56.196,
+     "end": 56.676,
+     "words": [
+      {
+       "w": "Tout?",
+       "s": 56.196,
+       "e": 56.676
+      }
+     ]
+    },
+    {
+     "text": "Même ça ?",
+     "spoken": "Même ça ?",
+     "start": 56.676,
+     "end": 57.253,
+     "words": [
+      {
+       "w": "Même",
+       "s": 56.676,
+       "e": 56.916
+      },
+      {
+       "w": "ça?",
+       "s": 56.916,
+       "e": 57.253
+      }
+     ]
+    }
+   ],
+   "end": 58.273
+  },
+  {
+   "id": "pigeon3",
+   "start": 58.273,
+   "sentences": [
+    {
+     "text": "Huss.",
+     "spoken": "Huss.",
+     "start": 58.273,
+     "end": 58.371,
+     "words": [
+      {
+       "w": "Huss.",
+       "s": 58.273,
+       "e": 58.371
+      }
+     ]
+    }
+   ],
+   "par": "pigeon",
+   "end": 60.491
+  },
+  {
+   "id": "essai",
+   "start": 60.491,
+   "sentences": [
+    {
+     "text": "Huss...",
+     "spoken": "Huss...",
+     "start": 60.491,
+     "end": 61.258,
+     "words": [
+      {
+       "w": "Huss...",
+       "s": 60.491,
+       "e": 61.258
+      }
+     ]
+    },
+    {
+     "text": "huss...",
+     "spoken": "huss...",
+     "start": 61.258,
+     "end": 62.024,
+     "words": [
+      {
+       "w": "huss...",
+       "s": 61.258,
+       "e": 62.024
+      }
+     ]
+    },
+    {
+     "text": "huss ?",
+     "spoken": "huss ?",
+     "start": 62.024,
+     "end": 62.524,
+     "words": [
+      {
+       "w": "huss?",
+       "s": 62.024,
+       "e": 62.524
+      }
+     ]
+    }
+   ],
+   "end": 67.911
+  },
+  {
+   "id": "commande",
+   "start": 67.911,
+   "sentences": [
+    {
+     "text": "Attends...",
+     "spoken": "Attends...",
+     "start": 67.911,
+     "end": 68.311,
+     "words": [
+      {
+       "w": "Attends...",
+       "s": 67.911,
+       "e": 68.311
+      }
+     ]
+    },
+    {
+     "text": "j'ai commandé quoi, là ?",
+     "spoken": "j'ai commandé quoi, là ?",
+     "start": 68.311,
+     "end": 69.611,
+     "words": [
+      {
+       "w": "j'ai",
+       "s": 68.311,
+       "e": 68.631
+      },
+      {
+       "w": "commandé",
+       "s": 68.631,
+       "e": 69.111
+      },
+      {
+       "w": "quoi,",
+       "s": 69.111,
+       "e": 69.351
+      },
+      {
+       "w": "là?",
+       "s": 69.351,
+       "e": 69.611
+      }
+     ]
+    }
+   ],
+   "end": 73.531
+  }
+ ]
+}

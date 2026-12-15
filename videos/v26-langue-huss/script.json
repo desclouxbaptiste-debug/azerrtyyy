@@ -1,0 +1,176 @@
+{
+ "engine": "fichiers",
+ "dossier_fichiers": "voix_el",
+ "speed": 1.0,
+ "chunk": "segment",
+ "lead": 0.4,
+ "gap_segment": 0.12,
+ "moods": {
+  "reveal_tempo": 1.0,
+  "slow_tempo": 1.0,
+  "whisper_tempo": 1.0,
+  "long_pause": 1.6,
+  "reveal_pause": 0.6
+ },
+ "post": {
+  "semitones": 0,
+  "warmth": 0.5,
+  "presence": 0.5,
+  "threshold": 0.2,
+  "ratio": 1.6,
+  "makeup": 1.0
+ },
+ "voix": {
+  "zak": {},
+  "foule": {},
+  "boul": {},
+  "pigeon": {},
+  "frigo": {},
+  "sock": {},
+  "sock2": {},
+  "maire": {},
+  "baleine": {},
+  "pizzas": {}
+ },
+ "segments": [
+  {
+   "id": "intro",
+   "text": "Ce matin... toute la ville parlait une nouvelle langue.",
+   "voix_el": "x",
+   "apres": 1.0
+  },
+  {
+   "id": "foule0",
+   "text": "Huss huss huss huss.",
+   "voix_el": "x",
+   "apres": 2.0,
+   "par": "foule"
+  },
+  {
+   "id": "boul1",
+   "text": "Huss huss.",
+   "voix_el": "x",
+   "apres": 0.9,
+   "par": "boul"
+  },
+  {
+   "id": "baguette",
+   "text": "Euh... une baguette, s'il vous plaît ?",
+   "voix_el": "x",
+   "apres": 0.7
+  },
+  {
+   "id": "boul2",
+   "text": "Huss huss huss !",
+   "voix_el": "x",
+   "apres": 1.1,
+   "par": "boul"
+  },
+  {
+   "id": "troisquoi",
+   "text": "Trois quoi ?!",
+   "voix_el": "x",
+   "apres": 1.2
+  },
+  {
+   "id": "pigeon1",
+   "text": "Huss huss.",
+   "voix_el": "x",
+   "apres": 2.2,
+   "par": "pigeon"
+  },
+  {
+   "id": "frigo",
+   "text": "Huss... huss.",
+   "voix_el": "x",
+   "apres": 1.1,
+   "par": "frigo"
+  },
+  {
+   "id": "encore",
+   "text": "Oh non... pas encore toi !",
+   "voix_el": "x",
+   "apres": 2.2
+  },
+  {
+   "id": "sock",
+   "text": "Huss huss huss huss huss huss !",
+   "voix_el": "x",
+   "apres": 1.1,
+   "par": "sock"
+  },
+  {
+   "id": "sock2",
+   "text": "Huss.",
+   "voix_el": "x",
+   "apres": 2.8,
+   "par": "sock2"
+  },
+  {
+   "id": "maire",
+   "text": "Huss huss huss !",
+   "voix_el": "x",
+   "apres": 2.8,
+   "par": "maire"
+  },
+  {
+   "id": "vote",
+   "text": "Huss huss huss huss huss !",
+   "voix_el": "x",
+   "apres": 2.4,
+   "par": "foule"
+  },
+  {
+   "id": "baleine",
+   "text": "Huss.",
+   "voix_el": "x",
+   "apres": 1.2,
+   "par": "baleine"
+  },
+  {
+   "id": "pizzas",
+   "text": "Huss huss huss !",
+   "voix_el": "x",
+   "apres": 1.8,
+   "par": "pizzas"
+  },
+  {
+   "id": "rien",
+   "text": "Moi, je comprends rien !",
+   "voix_el": "x",
+   "apres": 1.8
+  },
+  {
+   "id": "pigeon2",
+   "text": "Huss huss.",
+   "voix_el": "x",
+   "apres": 1.2,
+   "par": "pigeon"
+  },
+  {
+   "id": "toutca",
+   "text": "Tout ? Même ça ?",
+   "voix_el": "x",
+   "apres": 0.9
+  },
+  {
+   "id": "pigeon3",
+   "text": "Huss.",
+   "voix_el": "x",
+   "apres": 2.0,
+   "par": "pigeon"
+  },
+  {
+   "id": "essai",
+   "text": "Huss... huss... huss ?",
+   "voix_el": "x",
+   "apres": 5.0
+  },
+  {
+   "id": "commande",
+   "text": "Attends... j'ai commandé quoi, là ?",
+   "voix_el": "x",
+   "apres": 3.8
+  }
+ ]
+}
