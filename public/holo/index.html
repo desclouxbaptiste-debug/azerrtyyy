@@ -111,8 +111,8 @@
   <label class="check"><input id="set-bloom" type="checkbox"> Halo lumineux</label>
   <h3>Voix</h3>
   <label class="check"><input id="set-talk" type="checkbox"> Réponses à voix haute</label>
-  <label class="check"><input id="set-wake" type="checkbox"> N'obéir qu'après le mot d'appel</label>
-  <label class="field">Mot d'appel
+  <label class="check"><input id="set-wake" type="checkbox"> Attendre « <span class="wake-word">OK Jarvis</span> » avant d'obéir</label>
+  <label class="field">Mot d'appel (après « OK »)
     <input id="set-wakeword" type="text" maxlength="24" spellcheck="false" autocomplete="off">
   </label>
   <label class="field">Voix des réponses
@@ -123,7 +123,7 @@
 
 <div class="panel voice-help" id="voice-help" hidden>
   <h2>Commandes vocales</h2>
-  <p class="lead">Parle normalement, en français. Commence par «&nbsp;<b class="wake-word">Jarvis</b>&nbsp;» (obligatoire si tu l'as choisi dans les réglages) et enchaîne si tu veux : «&nbsp;crée un cube et mets-le en rouge&nbsp;».</p>
+  <p class="lead">Dis «&nbsp;<b class="wake-word">OK Jarvis</b>&nbsp;» : un bip et l'anneau qui s'allume montrent qu'il t'écoute. Donne ta commande dans la foulée, ou d'une traite : «&nbsp;OK Jarvis, crée un cube et mets-le en rouge&nbsp;». Il reste à l'écoute quelques secondes après chaque réponse ; «&nbsp;merci&nbsp;» ou «&nbsp;c'est tout&nbsp;» le remet en veille.</p>
   <dl class="cmds">
     <dt>Créer</dt><dd>«&nbsp;crée un cube&nbsp;» · «&nbsp;ajoute trois sphères&nbsp;» · «&nbsp;une pyramide&nbsp;»</dd>
     <dt>Déplacer</dt><dd>«&nbsp;à gauche&nbsp;» · «&nbsp;monte-le&nbsp;» · «&nbsp;rapproche-le&nbsp;» · «&nbsp;un peu plus loin&nbsp;» · «&nbsp;au centre&nbsp;»</dd>
@@ -134,10 +134,10 @@
     <dt>Objets</dt><dd>«&nbsp;sélectionne le cube&nbsp;» · «&nbsp;suivant&nbsp;» · «&nbsp;duplique&nbsp;» · «&nbsp;supprime la sphère&nbsp;» · «&nbsp;annule&nbsp;»</dd>
     <dt>Vue</dt><dd>«&nbsp;zoome&nbsp;» · «&nbsp;dézoome&nbsp;» · «&nbsp;tourne la vue à gauche&nbsp;» · «&nbsp;recentre&nbsp;»</dd>
     <dt>Atelier</dt><dd>«&nbsp;active l'aimant&nbsp;» · «&nbsp;réinitialise&nbsp;» · «&nbsp;coupe la caméra&nbsp;» · «&nbsp;combien d'objets ?&nbsp;»</dd>
-    <dt>Voix</dt><dd>«&nbsp;tais-toi&nbsp;» · «&nbsp;parle&nbsp;» · «&nbsp;arrête d'écouter&nbsp;»</dd>
+    <dt>Voix</dt><dd>«&nbsp;merci&nbsp;» · «&nbsp;c'est tout&nbsp;» (veille) · «&nbsp;tais-toi&nbsp;» · «&nbsp;parle&nbsp;» · «&nbsp;arrête d'écouter&nbsp;» (micro coupé)</dd>
   </dl>
   <p class="note">Sans cible nommée, la commande vise l'objet que ta main pointe, sinon l'objet sélectionné, sinon le dernier créé.</p>
-  <p class="note">La transcription passe par le service vocal de ton navigateur (chez Chrome, les serveurs de Google). Elle marche dans Chrome, Edge et Safari, pas dans Firefox. Touche V : micro.</p>
+  <p class="note">La transcription passe par le service vocal de ton navigateur (chez Chrome, les serveurs de Google). Elle marche dans Chrome, Edge et Safari, pas dans Firefox. En veille, le micro reste ouvert : le navigateur transcrit ce qu'il entend pour repérer «&nbsp;OK Jarvis&nbsp;», et l'atelier ignore le reste sans l'afficher. Bouton Voix ou touche V : couper ou rallumer le micro.</p>
   <button type="button" id="btn-close-voice-help" data-hand>Fermer</button>
 </div>
 
@@ -147,6 +147,7 @@
     <h2>Atelier holographique</h2>
     <p>Attrape, déplace, agrandis et fais tourner des structures 3D avec tes mains, devant ta caméra.</p>
     <p class="small">L'image de la caméra reste sur ton appareil : le suivi des mains tourne dans ton navigateur, rien n'est envoyé.</p>
+    <label class="start-voice" id="start-voice-row"><input id="start-voice" type="checkbox" checked><span>Commandes vocales : dire « <b class="wake-word">OK Jarvis</b> » réveille l'atelier.<small>Le micro reste ouvert en veille ; le son passe par le service vocal du navigateur (Google pour Chrome).</small></span></label>
     <div class="row">
       <button type="button" id="btn-start" class="primary">Activer la caméra</button>
       <button type="button" id="btn-mouse">Continuer à la souris</button>

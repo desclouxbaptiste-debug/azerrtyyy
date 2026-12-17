@@ -111,20 +111,24 @@ function levenshtein(a, b) {
   return d[b.length];
 }
 
-// Retire le mot d'appel en tête de phrase (« Jarvis », « ok Jarvis »…),
-// avec une tolérance pour les transcriptions approximatives (« Jervis »).
+// Trouve le mot d'appel (« OK Jarvis », « Jarvis ») et rend ce qui suit.
+// En tête de phrase, une petite erreur de transcription passe (« Jervis ») ;
+// juste après « ok » ou « hey », un peu plus (« ok Djarviss ») ; ailleurs dans
+// la phrase, il faut le mot exact, pour que « mon jardin » ne réveille rien.
+const WAKE_PREFIX = /^(ok|okay|hey)$/;
 export function stripWake(t, wake) {
   const w = norm(wake || "");
   if (!w) return { addressed: false, rest: t };
   const words = t.split(" ");
-  let start = 0;
-  if (/^(ok|okay|hey|he|eh|dis|alors)$/.test(words[0])) start = 1;
   const nw = w.split(" ").length;
-  for (const span of [nw, nw + 1]) {
-    const head = words.slice(start, start + span).join(" ");
-    const tol = w.length >= 6 ? 2 : 1;
-    if (head && levenshtein(head, w) <= tol) {
-      return { addressed: true, rest: words.slice(start + span).join(" ").trim() };
+  for (let i = 0; i < words.length; i++) {
+    const prefixed = i > 0 && WAKE_PREFIX.test(words[i - 1]);
+    const tol = prefixed ? (w.length >= 6 ? 2 : 1) : i === 0 || (i === 1 && /^(euh|alors|dis)$/.test(words[0])) ? (w.length >= 5 ? 1 : 0) : 0;
+    for (const span of [nw, nw + 1]) {
+      const head = words.slice(i, i + span).join(" ");
+      if (head && levenshtein(head, w) <= tol) {
+        return { addressed: true, rest: words.slice(i + span).join(" ").trim() };
+      }
     }
   }
   return { addressed: false, rest: t };
@@ -139,7 +143,8 @@ export function parse(text, { wake = "jarvis" } = {}) {
   let body = rest.replace(POLITE, " ").replace(/\s+/g, " ").trim();
   // « Bonjour, crée un cube » : la salutation ne masque pas la commande.
   if (GREETING.test(body) && body.replace(GREETING, "").trim()) body = body.replace(GREETING, "").trim();
-  if (!body) return { addressed, commands: addressed ? [{ type: "presence" }] : [] };
+  // « OK Jarvis » tout seul : il se réveille et attend la commande.
+  if (!body) return { addressed, commands: addressed ? [{ type: "wake" }] : [] };
   const parts = body.split(/\b(?:et puis|et ensuite|puis|ensuite|et apres|et)\b/).map((p) => p.trim()).filter(Boolean);
   const commands = parts.map(parsePart);
   if (commands.every((c) => c.type === "unknown")) return { addressed, commands: [{ type: "unknown", text: body }] };
@@ -151,6 +156,7 @@ export function parsePart(t) {
   if (/^(aide|les commandes|quelles commandes|liste des commandes|que sais tu faire|qu est ce que tu sais faire|qu est ce que je peux dire|que puis je dire|quoi dire)\b/.test(t)) return { type: "help" };
   if (/^(bonjour|salut|hello|coucou|bonsoir)\b/.test(t)) return { type: "hello" };
   if (/^merci\b/.test(t)) return { type: "thanks" };
+  if (/^(c est tout|ce sera tout|c est bon|laisse tomber|rien|repos|en veille|mets toi en veille|dors)$/.test(t)) return { type: "sleep" };
   if (/\b(tu es la|tu m entends|tu m ecoutes|t es la)\b/.test(t)) return { type: "presence" };
   if (/\bcombien\b.*\b(objets?|formes?|structures?)\b/.test(t)) return { type: "count" };
 

@@ -39,10 +39,10 @@ import { createJarvis } from "./jarvis.js";
     bloom: true,
     snap: false,
     help: true,
-    voice: false,
+    micOn: null, // null : jamais choisi ; false : coupé exprès
+    okJarvis: true, // n'obéir qu'après « OK Jarvis »
     talk: true,
     wake: "Jarvis",
-    requireWake: false,
     voiceName: "",
   };
   const DEFAULT_SCENE = [
@@ -52,6 +52,8 @@ import { createJarvis } from "./jarvis.js";
   ];
 
   const settings = { ...DEFAULT_SETTINGS, ...store.get("holo.settings.v1", {}) };
+  delete settings.voice; // anciens réglages de la voix
+  delete settings.requireWake;
   Object.defineProperty(settings, "smooth", { get: () => 2.5 - 2.2 * settings.stab, enumerable: false });
 
   const gl = $("gl");
@@ -335,8 +337,20 @@ import { createJarvis } from "./jarvis.js";
     toast("Caméra coupée");
   }
 
-  startBtn.addEventListener("click", startCamera);
+  // Case « OK Jarvis » de l'écran d'accueil : le micro démarre au même clic.
+  function startVoiceFromCard() {
+    if ($("start-voice").checked) {
+      jarvis?.start();
+    } else {
+      jarvis?.stop();
+    }
+  }
+  startBtn.addEventListener("click", () => {
+    startVoiceFromCard();
+    startCamera();
+  });
   $("btn-mouse").addEventListener("click", () => {
+    startVoiceFromCard();
     startEl.hidden = true;
     toast("Mode souris : glisse les objets");
   });
@@ -425,7 +439,7 @@ import { createJarvis } from "./jarvis.js";
     $("btn-help").setAttribute("aria-pressed", String(settings.help));
     $("guide").hidden = !settings.help;
     $("set-talk").checked = settings.talk;
-    $("set-wake").checked = settings.requireWake;
+    $("set-wake").checked = settings.okJarvis;
     updateView();
     store.set("holo.settings.v1", { ...settings });
   }
@@ -818,6 +832,8 @@ import { createJarvis } from "./jarvis.js";
     startCamera,
     stopCamera,
   });
+  $("start-voice").checked = settings.micOn !== false;
+  $("start-voice-row").hidden = !jarvis.supported;
   requestAnimationFrame(frame);
 
   // Caméra déjà autorisée lors d'une visite précédente : on la rallume tout de suite.

@@ -3,12 +3,13 @@
 // à l'écran et à voix haute.
 import * as THREE from "three";
 import { VoiceEngine } from "./voice.js";
-import { parse } from "./voice-commands.js";
+import { parse, stripWake, norm } from "./voice-commands.js";
 import { SHAPES } from "./shapes.js";
 
 const SPIN_SPEED = 0.9; // rad/s
 const MOVE_STEP = 1.6;
-const AWAKE_MS = 9000;
+const AWAKE_MS = 8000; // fenêtre d'écoute après « OK Jarvis »
+const AFTER_REPLY_MS = 6000; // … prolongée après chaque réponse
 const Y = new THREE.Vector3(0, 1, 0);
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const ease = (k) => 1 - (1 - k) ** 3;
@@ -42,6 +43,9 @@ export function createJarvis(app) {
   let awakeUntil = 0;
   let hideTimer = 0;
   let lastFrame = performance.now();
+  let audio = null;
+  let lastChime = 0;
+  let goSleep = false;
   const tweens = new Map();
   let viewTween = null;
   const log = [];
@@ -51,12 +55,18 @@ export function createJarvis(app) {
       state = s;
       stateMsg = m;
       if (s === "error" && !engine.wanted) {
-        settings.voice = false;
+        settings.micOn = false;
         app.persist();
       }
       render();
     },
     onInterim(text) {
+      // En veille, on n'affiche rien de ce qui se dit… sauf « OK Jarvis »,
+      // qui réveille tout de suite, avant même la fin de la phrase.
+      if (asleep()) {
+        if (!stripWake(norm(text), settings.wake || "Jarvis").addressed) return;
+        wakeUp();
+      }
       heardEl.textContent = text;
       heardEl.classList.add("interim");
     },
@@ -68,9 +78,68 @@ export function createJarvis(app) {
     },
     onSpeak(text, on) {
       speaking = on;
+      // Après une réponse, il reste à l'écoute quelques secondes.
+      const now = performance.now();
+      if (!on && goSleep) {
+        // « merci », « c'est tout » : la réponse dite, retour en veille.
+        goSleep = false;
+        awakeUntil = Math.min(awakeUntil, now + 1200);
+      } else if (!on && awakeUntil > now) {
+        awakeUntil = Math.max(awakeUntil, now + AFTER_REPLY_MS);
+      }
       render();
     },
   });
+
+  // ---------- veille et réveil ----------
+  const wakeLabel = () => `OK ${settings.wake || "Jarvis"}`;
+  const asleep = () => settings.okJarvis && performance.now() > awakeUntil;
+  function wakeUp() {
+    const was = asleep();
+    awakeUntil = performance.now() + AWAKE_MS;
+    if (was) chime();
+    render();
+  }
+  function sleep() {
+    awakeUntil = 0;
+    heardEl.textContent = "";
+    replyEl.textContent = "";
+    render();
+  }
+
+  // Petit bip montant au réveil (le son n'est permis qu'après un premier
+  // clic ou une touche dans la page).
+  function unlockAudio() {
+    try {
+      audio ??= new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === "suspended") audio.resume();
+    } catch {
+      audio = null;
+    }
+  }
+  addEventListener("pointerdown", unlockAudio, true);
+  addEventListener("keydown", unlockAudio, true);
+  function chime() {
+    const now = performance.now();
+    if (now - lastChime < 1500 || !audio || audio.state !== "running") return;
+    lastChime = now;
+    const t = audio.currentTime;
+    for (const [f, d] of [
+      [880, 0],
+      [1320, 0.09],
+    ]) {
+      const o = audio.createOscillator();
+      const g = audio.createGain();
+      o.type = "sine";
+      o.frequency.setValueAtTime(f, t + d);
+      g.gain.setValueAtTime(0.0001, t + d);
+      g.gain.exponentialRampToValueAtTime(0.12, t + d + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.16);
+      o.connect(g).connect(audio.destination);
+      o.start(t + d);
+      o.stop(t + d + 0.18);
+    }
+  }
 
   // ---------- état affiché ----------
   function render() {
@@ -84,6 +153,7 @@ export function createJarvis(app) {
     }
     panel.hidden = false;
     panel.dataset.state = speaking ? "speaking" : state;
+    panel.classList.toggle("asleep", state === "listening" && !speaking && asleep());
     if (state === "error") {
       stateEl.textContent = stateMsg;
       if (!active) {
@@ -97,10 +167,10 @@ export function createJarvis(app) {
       stateEl.textContent = "Activation du micro… autorise-le si le navigateur le demande";
     } else if (speaking) {
       stateEl.textContent = "Jarvis répond…";
-    } else if (settings.requireWake && performance.now() > awakeUntil) {
-      stateEl.textContent = `Dis « ${settings.wake || "Jarvis"} » puis ta commande`;
+    } else if (asleep()) {
+      stateEl.textContent = `En veille · dis « ${wakeLabel()} »`;
     } else {
-      stateEl.textContent = "Je t'écoute";
+      stateEl.textContent = "Je t'écoute…";
     }
   }
 
@@ -129,7 +199,7 @@ export function createJarvis(app) {
       c.arc(m, m, S * 0.34, a, a + 0.9 + lv * 0.9);
       c.stroke();
     }
-    const awake = !settings.requireWake || now < awakeUntil;
+    const awake = !asleep();
     const r = S * (0.1 + 0.12 * lv) * (live && awake ? 1 : 0.7);
     const g = c.createRadialGradient(m, m, 0, m, m, r * 1.8);
     g.addColorStop(0, `rgba(${col},0.95)`);
@@ -211,10 +281,7 @@ export function createJarvis(app) {
         app.save();
       }
     }
-    if (state === "listening" && settings.requireWake && awakeUntil && now > awakeUntil) {
-      awakeUntil = 0;
-      render();
-    }
+    if (awakeUntil && now > awakeUntil && !speaking) sleep();
     drawRing(now);
   }
 
@@ -305,9 +372,16 @@ export function createJarvis(app) {
       case "hello":
         return say(new Date().getHours() >= 18 ? "Bonsoir. Que construisons-nous ?" : "Bonjour. Que construisons-nous ?");
       case "thanks":
+        ctx.sleepAfter = true;
         return say("Avec plaisir.");
       case "presence":
-        return say("Oui ? Je t'écoute.");
+        return say("Oui, je suis là.");
+      case "wake":
+        ctx.woke = true;
+        return undefined;
+      case "sleep":
+        ctx.sleepAfter = true;
+        return say("Je me mets en veille.");
       case "count": {
         const n = holo.objects.filter((o) => !o.dying).length;
         return say(n ? `Il y a ${n} objet${n > 1 ? "s" : ""} dans la scène.` : "La scène est vide.");
@@ -502,50 +576,54 @@ export function createJarvis(app) {
   }
 
   function handle(alts) {
-    const now = performance.now();
     // Le navigateur propose plusieurs transcriptions : on garde la première
-    // qui donne une commande comprise (adressée à Jarvis si c'est exigé).
+    // qui donne une commande comprise (adressée à Jarvis s'il est en veille).
     const options = alts.map((text) => {
       const r = parse(text, { wake: settings.wake || "Jarvis" });
       return { text, r, ok: r.commands.length > 0 && r.commands[0].type !== "unknown" };
     });
     if (!options.length) return null;
+    const sleeping = asleep();
     const anyAddressed = options.some((o) => o.r.addressed);
-    const pick = options.find((o) => o.ok && (o.r.addressed || !settings.requireWake || now < awakeUntil)) ?? options.find((o) => o.ok) ?? options[0];
+    const pick = options.find((o) => o.ok && (o.r.addressed || !sleeping)) ?? options.find((o) => o.ok) ?? options[0];
     const { text } = pick;
     const r = { ...pick.r, addressed: pick.r.addressed || anyAddressed };
-    const awake = r.addressed || now < awakeUntil;
     heardEl.classList.remove("interim");
-    if (settings.requireWake && !awake) {
-      heardEl.textContent = `« ${text} »`;
-      heardEl.classList.add("ignored");
-      replyEl.textContent = "";
+    // En veille, tout ce qui n'est pas adressé à Jarvis est ignoré sans bruit.
+    if (sleeping && !r.addressed) {
+      heardEl.textContent = "";
       log.push({ text, ignored: true });
+      if (log.length > 40) log.shift();
       return { text, ignored: true };
     }
-    heardEl.classList.remove("ignored");
-    heardEl.textContent = `« ${text} »`;
-    if (r.addressed) awakeUntil = now + AWAKE_MS;
-    const ctx = { group: [], replies: [], mutated: false, stopAfter: false, unknown: null };
+    if (r.addressed) wakeUp();
+    goSleep = false;
+    const ctx = { group: [], replies: [], mutated: false, stopAfter: false, sleepAfter: false, woke: false, unknown: null };
     for (const cmd of r.commands) run(cmd, ctx);
     if (ctx.mutated) app.save();
+    if (ctx.woke) chime();
+    heardEl.textContent = ctx.woke && r.commands.length === 1 ? "" : `« ${text} »`;
     if (ctx.unknown && !ctx.replies.length) {
-      if (awake) {
+      // Une phrase incomprise n'a droit à une réponse parlée que si elle
+      // commence par « Jarvis » : les conversations autour restent tranquilles.
+      if (r.addressed) {
         ctx.replies.push("Je n'ai pas compris. Dis « aide » pour la liste des commandes.");
       } else {
         replyEl.textContent = "Pas compris.";
         replyEl.classList.add("dim");
         log.push({ text, commands: r.commands, reply: null });
+        render();
         return { text, commands: r.commands, reply: null };
       }
     }
-    if (ctx.replies.length && settings.requireWake) awakeUntil = performance.now() + AWAKE_MS;
+    if (ctx.replies.length && !asleep()) awakeUntil = Math.max(awakeUntil, performance.now() + AFTER_REPLY_MS);
     const reply = ctx.replies.join(" ");
     replyEl.classList.remove("dim");
     replyEl.textContent = reply;
+    goSleep = ctx.sleepAfter && settings.okJarvis;
     engine.speak(reply, { enabled: settings.talk && Boolean(reply), voice: settings.voiceName });
     if (ctx.stopAfter) {
-      settings.voice = false;
+      settings.micOn = false;
       app.persist();
       engine.stop();
       app.toast("Micro coupé");
@@ -558,18 +636,20 @@ export function createJarvis(app) {
 
   // ---------- interface ----------
   function start() {
-    settings.voice = true;
+    unlockAudio();
+    settings.micOn = true;
     app.persist();
     heardEl.textContent = "";
     replyEl.textContent = "";
+    awakeUntil = 0;
     if (!engine.start()) {
-      settings.voice = false;
+      settings.micOn = false;
       app.persist();
     }
     render();
   }
   function stop() {
-    settings.voice = false;
+    settings.micOn = false;
     app.persist();
     engine.stop();
   }
@@ -596,13 +676,13 @@ export function createJarvis(app) {
 
   for (const [id, key] of [
     ["set-talk", "talk"],
-    ["set-wake", "requireWake"],
+    ["set-wake", "okJarvis"],
   ]) {
     const el = $(id);
     el.checked = settings[key];
     el.addEventListener("change", () => {
       settings[key] = el.checked;
-      if (key === "requireWake") awakeUntil = 0;
+      if (key === "okJarvis") awakeUntil = 0;
       app.persist();
       syncWake();
       render();
@@ -617,21 +697,17 @@ export function createJarvis(app) {
     render();
   });
   function syncWake() {
-    for (const el of document.querySelectorAll(".wake-word")) el.textContent = settings.wake || "Jarvis";
+    for (const el of document.querySelectorAll(".wake-word")) el.textContent = wakeLabel();
+    btn.title = VoiceEngine.supported ? `Micro : dis « ${wakeLabel()} » pour donner un ordre (touche V)` : "Commande vocale indisponible dans ce navigateur (essaie Chrome, Edge ou Safari)";
   }
   syncWake();
 
-  if (!VoiceEngine.supported) btn.title = "Commande vocale indisponible dans ce navigateur (essaie Chrome, Edge ou Safari)";
-
-  // Voix déjà activée lors de la visite précédente et micro autorisé : on reprend l'écoute.
-  if (settings.voice && VoiceEngine.supported) {
+  // Micro déjà autorisé (et pas coupé exprès la dernière fois) : Jarvis
+  // se met tout de suite en veille, prêt à entendre « OK Jarvis ».
+  if (settings.micOn !== false && VoiceEngine.supported) {
     navigator.permissions
       ?.query({ name: "microphone" })
-      .then((p) => {
-        if (p.state === "granted") return start();
-        settings.voice = false;
-        return app.persist();
-      })
+      .then((p) => p.state === "granted" && !engine.wanted && start())
       .catch(() => {});
   }
   render();
@@ -641,7 +717,8 @@ export function createJarvis(app) {
     toggle,
     start,
     stop,
+    supported: VoiceEngine.supported,
     say: (text) => handle([text]),
-    state: () => ({ state, speaking, wanted: engine.wanted, awake: performance.now() < awakeUntil, log: log.slice(-10), tweens: tweens.size }),
+    state: () => ({ state, speaking, wanted: engine.wanted, awake: !asleep(), log: log.slice(-10), tweens: tweens.size }),
   };
 }

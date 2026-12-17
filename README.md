@@ -94,12 +94,17 @@ seuil de pincement avec jauge en direct, fond caméra, profondeur, halo.
 **Aimant** : positions sur une grille de 0,25 et angles par pas de 15°. La
 scène est gardée dans le navigateur.
 
-### Commande vocale « Jarvis »
+### Commande vocale « OK Jarvis »
 
-Bouton **Voix** (ou touche V) : l'atelier écoute en continu, en français, et
-répond à voix haute. On parle normalement, on peut enchaîner (« crée un cube et
-mets-le en rouge ») et commencer par « Jarvis ». Le bouton liste à droite du
-panneau vocal ouvre toutes les commandes.
+Le micro s'allume avec la case « OK Jarvis » de l'écran d'accueil, puis tout
+seul aux visites suivantes (une fois le micro autorisé). L'atelier reste en
+**veille** : il n'obéit et n'affiche rien tant qu'on ne dit pas « OK Jarvis ».
+Au réveil, un bip et l'anneau qui s'allume ; on donne la commande dans la
+foulée, ou d'une traite (« OK Jarvis, crée un cube et mets-le en rouge »). Il
+reste à l'écoute quelques secondes après chaque réponse, puis se rendort ;
+« merci » ou « c'est tout » le rendorment tout de suite. Bouton **Voix** ou
+touche V : couper ou rallumer le micro. Le bouton liste du panneau vocal ouvre
+toutes les commandes.
 
 | Exemple | Effet |
 | --- | --- |
@@ -116,13 +121,13 @@ panneau vocal ouvre toutes les commandes.
 Sans cible nommée, une commande vise l'objet que la main pointe, sinon l'objet
 sélectionné, sinon le dernier créé ; « les » vise tout ce que la phrase vient de
 créer. Une phrase entière s'annule d'un coup. **Réglages** : réponses à voix
-haute, mot d'appel obligatoire (et lequel), voix des réponses. Avec le mot
-d'appel obligatoire, « Jarvis » seul ouvre une fenêtre de quelques secondes
-pour parler sans le répéter.
+haute, attendre « OK Jarvis » (sinon il obéit à tout ce qu'il entend), mot
+d'appel, voix des réponses.
 
 La reconnaissance vocale est celle du navigateur (Web Speech API) : Chrome,
-Edge et Safari, pas Firefox. Chez Chrome, le son part vers les serveurs de
-Google pour être transcrit ; le suivi des mains, lui, reste sur l'appareil.
+Edge et Safari, pas Firefox. En veille le micro reste ouvert, et chez Chrome
+le son part vers les serveurs de Google pour être transcrit ; le suivi des
+mains, lui, reste sur l'appareil.
 Code : `jarvis.js` (exécution), `voice-commands.js` (compréhension des
 phrases), `voice.js` (micro et synthèse vocale).
 
