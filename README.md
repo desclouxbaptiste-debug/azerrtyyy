@@ -63,6 +63,130 @@ Déployez sur [Vercel](https://vercel.com/new) ou tout hébergeur Node.js compat
 Pensez à exécuter `prisma migrate deploy` contre votre base de données de production avant le
 premier déploiement.
 
+## L'atelier holographique (`/holo`)
+
+Des structures 3D holographiques que l'on attrape, déplace, agrandit et fait
+tourner avec les mains, devant la caméra de l'ordinateur. Le suivi des mains
+(MediaPipe) tourne dans le navigateur : l'image de la caméra ne quitte pas
+l'appareil.
+
+- `npm run dev` puis <http://localhost:3000/holo>, ou n'importe quel serveur
+  statique sur `public/holo/` (la caméra exige `https://` ou `localhost`).
+- Code : `public/holo/` (HTML et modules JavaScript, sans étape de build ;
+  three.js et MediaPipe viennent de jsDelivr, le modèle de la main de Google).
+
+| Geste | Effet |
+| --- | --- |
+| Pincer (pouce contre index) sur un objet | l'attraper : il suit la main |
+| En pinçant, avancer / reculer la main | l'éloigner / le rapprocher |
+| Pincer avec les deux mains | écarter = agrandir, tourner comme un volant = rotation |
+| Poing fermé sur un objet | le faire pivoter (déplacer la main, tourner le poignet) |
+| Poing dans le vide | faire tourner toute la scène |
+| Deux mains pincées dans le vide | zoomer et tourner la vue |
+| V maintenu / pouce vers le bas maintenu | dupliquer / supprimer l'objet visé |
+| Pincer une forme de la palette, ou un bouton | créer la forme déjà en main, appuyer |
+| Lâcher un objet sur la corbeille | le supprimer |
+
+Sans caméra : glisser = déplacer, clic droit ou Maj = tourner, molette =
+taille (profondeur pendant la prise), Suppr, Ctrl+Z, deux doigts sur un écran
+tactile. **Réglages** : zone de geste, stabilisation (filtre « One Euro »),
+seuil de pincement avec jauge en direct, fond caméra, profondeur avec la main,
+halo, repères au sol. **Aimant** : positions sur une grille de 0,25 et angles
+par pas de 15°. La scène est gardée dans le navigateur.
+
+Ce qui rend la prise précise :
+
+- **Profondeur stable** : la distance à la caméra se lit en comparant la paume
+  vue à l'image à la vraie main en 3D. Incliner ou tourner le poignet ne fait
+  donc plus avancer ni reculer l'objet ; seule la main qui avance ou recule
+  compte.
+- **Mouvement fluide** : la caméra donne 15 à 30 images par seconde, l'écran
+  60 ou plus. Entre deux images, la main et l'objet tenu glissent au lieu
+  d'avancer par sauts, et l'affichage anticipe un peu le geste pour ne pas
+  ajouter de retard, sans jamais aller plus loin que la main (pas de
+  dépassement quand elle s'arrête net).
+- **Lâcher sans saut** : ouvrir les doigts déplace le point de pincement ;
+  au lâcher, ce petit décalage est annulé et l'objet reste où on l'a posé,
+  alors qu'un geste franc juste avant de lâcher est gardé.
+- Moins de retard quand la main bouge vite, même lissage main immobile, et un
+  objet s'attrape un peu plus loin de la main.
+- **Ce qui est surligné est ce qu'on attrape** : le survol et la prise
+  utilisent la même zone d'attraction autour de la main. L'objet visé garde la
+  priorité tant qu'on ne vise pas nettement un voisin (pas de clignotement
+  entre deux objets qui se touchent). Fermer les doigts déplace un peu le point
+  visé : c'est l'objet surligné juste avant qui est pris, tant que la paume n'a
+  presque pas bougé ; si toute la main se déplace, la visée suit.
+
+Pour comprendre ce qui se passe (inspiré des guides de conception des casques
+à suivi des mains : Meta Quest, HoloLens, Ultraleap, Apple Vision Pro) :
+
+- **Tutoriel pas à pas** au premier allumage de la caméra : une main fantôme
+  montre chaque geste en boucle (montrer sa main, viser, pincer, déplacer et
+  lâcher, éloigner, tourner au poing, agrandir à deux mains). On passe à la
+  suite seulement quand le geste est réussi, avec un « Bien joué ». On peut
+  passer une étape ou quitter ; le bouton **Tutoriel pas à pas** (sous les
+  cartes des gestes), les réglages ou « OK Jarvis, montre-moi les gestes » le
+  relancent.
+- **Retours sans toucher** : le pouce et l'index s'éclairent et se relient à
+  mesure qu'ils se rapprochent ; un déclic sonore et une onde lumineuse
+  confirment la prise, un autre le lâcher (réglage « Sons des gestes ») ;
+  pendant une prise, une petite jauge à côté de la main montre si l'objet
+  s'éloigne ou se rapproche ; une flèche au bord de l'écran montre où est une
+  main sortie du cadre.
+- **Conseils près de la main** (« Pince pour l'attraper », « Ouvre les doigts
+  pour le lâcher »…) : chacun s'efface de lui-même après quelques réussites.
+
+Pour bien lire la scène : chaque forme pleine a un corps sombre et translucide
+qui masque ce qui est derrière, ses arêtes arrière s'estompent et les objets
+lointains pâlissent. Sous chaque objet, une ligne pointillée descend jusqu'à
+son ombre sur le sol, ce qui donne sa hauteur et sa position. La grille porte
+deux axes et les points cardinaux (N en orange). Sous la palette, la boussole
+montre où regarde la caméra et son inclinaison ; les boutons **Face**,
+**Dessus** et **Côté** y amènent la vue en douceur, et la boussole recentre.
+
+### Commande vocale « OK Jarvis »
+
+Le micro s'allume avec la case « OK Jarvis » de l'écran d'accueil : le
+navigateur demande alors caméra et micro en une seule fois. Aux visites
+suivantes, tout se rallume sans clic si le navigateur a gardé l'autorisation
+(l'autoriser pour le site, pas seulement « cette fois » ; l'accueil le
+rappelle sinon). Aucun site ne peut allumer le micro sans cet accord donné au
+moins une fois. Le bip et les réponses parlées attendent un premier clic ou
+une touche dans la page : c'est une règle des navigateurs. L'atelier reste en
+**veille** : il n'obéit et n'affiche rien tant qu'on ne dit pas « OK Jarvis ».
+Au réveil, un bip et l'anneau qui s'allume ; on donne la commande dans la
+foulée, ou d'une traite (« OK Jarvis, crée un cube et mets-le en rouge »). Il
+reste à l'écoute quelques secondes après chaque réponse, puis se rendort ;
+« merci » ou « c'est tout » le rendorment tout de suite. Bouton **Voix** ou
+touche V : couper ou rallumer le micro. Le bouton liste du panneau vocal ouvre
+toutes les commandes.
+
+| Exemple | Effet |
+| --- | --- |
+| « crée un cube », « ajoute trois sphères » | créer des formes |
+| « à gauche », « monte-le », « un peu plus loin », « au centre » | déplacer |
+| « tourne à droite », « un quart de tour », « retourne-le », « redresse-le » | tourner |
+| « fais-le tourner », « stop » | rotation continue |
+| « agrandis », « beaucoup plus petit », « taille 200 % » | taille |
+| « en rouge », « mets les tours en vert », « couleur d'origine » | couleur |
+| « sélectionne le cube », « suivant », « duplique », « supprime la sphère », « annule » | objets |
+| « vue de dessus », « vue de côté », « vue de face », « zoome », « recentre » | vue |
+| « active l'aimant », « réinitialise », « coupe la caméra » | atelier |
+| « tais-toi », « parle », « arrête d'écouter » | voix |
+
+Sans cible nommée, une commande vise l'objet que la main pointe, sinon l'objet
+sélectionné, sinon le dernier créé ; « les » vise tout ce que la phrase vient de
+créer. Une phrase entière s'annule d'un coup. **Réglages** : réponses à voix
+haute, attendre « OK Jarvis » (sinon il obéit à tout ce qu'il entend), mot
+d'appel, voix des réponses.
+
+La reconnaissance vocale est celle du navigateur (Web Speech API) : Chrome,
+Edge et Safari, pas Firefox. En veille le micro reste ouvert, et chez Chrome
+le son part vers les serveurs de Google pour être transcrit ; le suivi des
+mains, lui, reste sur l'appareil.
+Code : `jarvis.js` (exécution), `voice-commands.js` (compréhension des
+phrases), `voice.js` (micro et synthèse vocale).
+
 ## Le Bureau de Claude (`/bureau`)
 
 Un bureau en pixel art pour regarder Claude et ses agents travailler :

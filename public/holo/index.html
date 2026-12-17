@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier holographique</title>
+<meta name="description" content="Manipule des structures 3D holographiques avec tes mains devant ta caméra : pincer pour attraper et déplacer, deux mains pour agrandir et tourner, poing pour faire pivoter. Commande vocale en français.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="holo.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/",
+    "@mediapipe/tasks-vision": "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.3.0/vision_bundle.mjs"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="gl" aria-label="Scène 3D holographique"></canvas>
+<canvas id="hud" aria-hidden="true"></canvas>
+<video id="video" playsinline muted></video>
+
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/><circle cx="20" cy="20" r="11" stroke-dasharray="4 3"/><circle cx="20" cy="20" r="4"/><path d="M20 1v6M20 33v6M1 20h6M33 20h6"/></svg>
+    <div>
+      <h1>Atelier holographique</h1>
+      <p id="status">Mode souris</p>
+    </div>
+  </div>
+  <nav class="tools" aria-label="Outils">
+    <button data-hand id="btn-cam" type="button"><svg viewBox="0 0 24 24"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span>Caméra</span></button>
+    <button data-hand id="btn-voice" type="button" aria-pressed="false" title="Commande vocale (touche V)"><svg viewBox="0 0 24 24"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg><span>Voix</span></button>
+    <button data-hand id="btn-undo" type="button"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></svg><span>Annuler</span></button>
+    <button data-hand id="btn-view" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg><span>Recentrer</span></button>
+    <button data-hand id="btn-snap" type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m12 15 4 4"/><path d="M2.352 10.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.029-6.029a1 1 0 1 1 3 3l-6.029 6.029a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.365-6.367A1 1 0 0 0 8.716 4.282z"/><path d="m5 8 4 4"/></svg><span>Aimant</span></button>
+    <button data-hand id="btn-reset" type="button"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span>Réinitialiser</span></button>
+    <button data-hand id="btn-settings" type="button" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M14 17H5"/><path d="M19 7h-9"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg><span>Réglages</span></button>
+    <button data-hand id="btn-help" type="button" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></svg><span>Gestes</span></button>
+  </nav>
+</header>
+
+<aside class="palette" id="palette" aria-label="Formes à créer"></aside>
+
+<section class="voice" id="voice" hidden aria-label="Commande vocale">
+  <canvas id="voice-ring" width="104" height="104" aria-hidden="true"></canvas>
+  <div class="voice-text">
+    <p id="voice-state" class="voice-state">Micro coupé</p>
+    <p id="voice-heard" class="voice-heard"></p>
+    <p id="voice-reply" class="voice-reply" role="status"></p>
+  </div>
+  <button data-hand id="btn-voice-help" type="button" aria-expanded="false" title="Commandes vocales" aria-label="Commandes vocales"><svg viewBox="0 0 24 24"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></svg></button>
+</section>
+
+<aside class="inspector" id="inspector" hidden>
+  <p class="kicker">Sélection</p>
+  <h2 id="insp-name">—</h2>
+  <dl>
+    <dt>Position</dt><dd id="insp-pos">—</dd>
+    <dt>Rotation</dt><dd id="insp-rot">—</dd>
+    <dt>Taille</dt><dd id="insp-scale">—</dd>
+  </dl>
+  <div class="row">
+    <button data-hand id="btn-dup" type="button"><svg viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>Dupliquer</button>
+    <button data-hand id="btn-del" type="button" class="danger"><svg viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Supprimer</button>
+  </div>
+</aside>
+
+<section class="hands" id="hands" aria-live="polite"></section>
+
+<figure class="sensor" id="sensor" hidden>
+  <canvas id="sensor-cv" width="320" height="180"></canvas>
+  <figcaption>Capteur · le cadre = zone de geste</figcaption>
+</figure>
+
+<div class="trash" id="trash"><svg viewBox="0 0 24 24"><path d="M10 11v6"/><path d="M14 11v6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Corbeille</span></div>
+
+<section class="guide" id="guide" aria-label="Gestes">
+  <ol>
+    <li><svg viewBox="0 0 24 24"><path d="M18 11.5V9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v1.4"/><path d="M14 10V8a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 9.9V9a2 2 0 0 0-2-2 2 2 0 0 0-2 2v5"/><path d="M6 14a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8 2 2 0 1 1 4 0"/></svg><b>Pincer</b><span>Pouce contre index sur un objet : il suit ta main.</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M5 3v16h16"/><path d="m5 19 6-6"/><path d="m2 6 3-3 3 3"/><path d="m18 16 3 3-3 3"/></svg><b>Profondeur</b><span>En pinçant, avance la main vers l'écran pour l'éloigner, recule pour le rapprocher.</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="M5 7v11a1 1 0 0 0 1 1h11"/><path d="M5.293 18.707 11 13"/><circle cx="19" cy="19" r="2"/><circle cx="5" cy="5" r="2"/></svg><b>Deux mains</b><span>Pince avec les deux : écarte pour agrandir, tourne comme un volant.</span></li>
+    <li><svg viewBox="0 0 24 24"><path d="m15.194 13.707 3.814 1.86-1.86 3.814"/><path d="M16.472 7.528A5 10 0 1 0 13 21.798"/><path d="M21.798 11A10 5 0 1 0 19 15.57"/></svg><b>Poing</b><span>Poing fermé sur un objet : bouge et tourne le poignet. Dans le vide, toute la scène tourne.</span></li>
+    <li><svg viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><b>V maintenu</b><span>Duplique l'objet visé. Pouce vers le bas maintenu : le supprime.</span></li>
+  </ol>
+  <p class="mouse"><button type="button" data-hand id="btn-coach" class="tuto"><svg viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z"/></svg>Tutoriel pas à pas</button> Souris : glisser = déplacer · clic droit = tourner · molette = taille, ou profondeur pendant la prise · Suppr · Ctrl+Z · V = voix</p>
+</section>
+
+<section class="coach" id="coach" hidden aria-live="polite" aria-label="Tutoriel des gestes">
+  <canvas id="coach-cv" width="220" height="150" aria-hidden="true"></canvas>
+  <div class="coach-text">
+    <p class="kicker" id="coach-step">Étape 1</p>
+    <h2 id="coach-title">Montre ta main</h2>
+    <p id="coach-text"></p>
+    <ol class="coach-dots" id="coach-dots"></ol>
+    <div class="row">
+      <button type="button" data-hand id="coach-skip">Passer cette étape</button>
+      <button type="button" data-hand id="coach-quit">Quitter le guide</button>
+    </div>
+  </div>
+</section>
+
+<div class="panel settings" id="settings" hidden>
+  <h2>Réglages</h2>
+  <label>Zone de geste <output id="out-zoom"></output>
+    <input id="set-zoom" type="range" min="1" max="2" step="0.05">
+    <small>Plus grand = moins de mouvement de main pour traverser l'écran.</small>
+  </label>
+  <label>Stabilisation <output id="out-stab"></output>
+    <input id="set-stab" type="range" min="0" max="1" step="0.05">
+    <small>Plus haut = moins de tremblements, un peu plus de retard.</small>
+  </label>
+  <label>Seuil de pincement <output id="out-pinch"></output>
+    <input id="set-pinch" type="range" min="0.2" max="0.6" step="0.01">
+    <small>Monte-le si le pincement a du mal à se déclencher.</small>
+  </label>
+  <label>Fond caméra <output id="out-video"></output>
+    <input id="set-video" type="range" min="0" max="1" step="0.05">
+  </label>
+  <label class="check"><input id="set-depth" type="checkbox"> Profondeur avec la main</label>
+  <label class="check"><input id="set-bloom" type="checkbox"> Halo lumineux</label>
+  <label class="check"><input id="set-markers" type="checkbox"> Repères au sol (ligne et ombre sous chaque objet)</label>
+  <label class="check"><input id="set-sound" type="checkbox"> Sons des gestes (déclic à la prise et au lâcher)</label>
+  <label class="check"><input id="set-tips" type="checkbox"> Conseils près de la main</label>
+  <button type="button" id="btn-coach-2" data-hand>Revoir le tutoriel des gestes</button>
+  <h3>Voix</h3>
+  <label class="check"><input id="set-talk" type="checkbox"> Réponses à voix haute</label>
+  <label class="check"><input id="set-wake" type="checkbox"> Attendre « <span class="wake-word">OK Jarvis</span> » avant d'obéir</label>
+  <label class="field">Mot d'appel (après « OK »)
+    <input id="set-wakeword" type="text" maxlength="24" spellcheck="false" autocomplete="off">
+  </label>
+  <label class="field">Voix des réponses
+    <select id="set-voice"><option value="">Automatique</option></select>
+  </label>
+  <button type="button" id="btn-close-settings" data-hand>Fermer</button>
+</div>
+
+<div class="panel voice-help" id="voice-help" hidden>
+  <h2>Commandes vocales</h2>
+  <p class="lead">Dis «&nbsp;<b class="wake-word">OK Jarvis</b>&nbsp;» : un bip et l'anneau qui s'allume montrent qu'il t'écoute. Donne ta commande dans la foulée, ou d'une traite : «&nbsp;OK Jarvis, crée un cube et mets-le en rouge&nbsp;». Il reste à l'écoute quelques secondes après chaque réponse ; «&nbsp;merci&nbsp;» ou «&nbsp;c'est tout&nbsp;» le remet en veille.</p>
+  <dl class="cmds">
+    <dt>Créer</dt><dd>«&nbsp;crée un cube&nbsp;» · «&nbsp;ajoute trois sphères&nbsp;» · «&nbsp;une pyramide&nbsp;»</dd>
+    <dt>Déplacer</dt><dd>«&nbsp;à gauche&nbsp;» · «&nbsp;monte-le&nbsp;» · «&nbsp;rapproche-le&nbsp;» · «&nbsp;un peu plus loin&nbsp;» · «&nbsp;au centre&nbsp;»</dd>
+    <dt>Tourner</dt><dd>«&nbsp;tourne à droite&nbsp;» · «&nbsp;un quart de tour&nbsp;» · «&nbsp;retourne-le&nbsp;» · «&nbsp;redresse-le&nbsp;»</dd>
+    <dt>Animer</dt><dd>«&nbsp;fais-le tourner&nbsp;» · «&nbsp;fais tourner le réacteur&nbsp;» · «&nbsp;stop&nbsp;»</dd>
+    <dt>Taille</dt><dd>«&nbsp;agrandis&nbsp;» · «&nbsp;beaucoup plus petit&nbsp;» · «&nbsp;taille 200 %&nbsp;» · «&nbsp;taille normale&nbsp;»</dd>
+    <dt>Couleur</dt><dd>«&nbsp;en rouge&nbsp;» · «&nbsp;mets les tours en vert&nbsp;» · «&nbsp;couleur d'origine&nbsp;»<small>rouge, vert, bleu, jaune, orange, violet, rose, blanc, doré, cyan</small></dd>
+    <dt>Objets</dt><dd>«&nbsp;sélectionne le cube&nbsp;» · «&nbsp;suivant&nbsp;» · «&nbsp;duplique&nbsp;» · «&nbsp;supprime la sphère&nbsp;» · «&nbsp;annule&nbsp;»</dd>
+    <dt>Vue</dt><dd>«&nbsp;vue de dessus&nbsp;» · «&nbsp;vue de côté&nbsp;» · «&nbsp;vue de face&nbsp;» · «&nbsp;zoome&nbsp;» · «&nbsp;tourne la vue à gauche&nbsp;» · «&nbsp;recentre&nbsp;»</dd>
+    <dt>Atelier</dt><dd>«&nbsp;active l'aimant&nbsp;» · «&nbsp;réinitialise&nbsp;» · «&nbsp;coupe la caméra&nbsp;» · «&nbsp;combien d'objets ?&nbsp;» · «&nbsp;montre-moi les gestes&nbsp;»</dd>
+    <dt>Voix</dt><dd>«&nbsp;merci&nbsp;» · «&nbsp;c'est tout&nbsp;» (veille) · «&nbsp;tais-toi&nbsp;» · «&nbsp;parle&nbsp;» · «&nbsp;arrête d'écouter&nbsp;» (micro coupé)</dd>
+  </dl>
+  <p class="note">Sans cible nommée, la commande vise l'objet que ta main pointe, sinon l'objet sélectionné, sinon le dernier créé.</p>
+  <p class="note">La transcription passe par le service vocal de ton navigateur (chez Chrome, les serveurs de Google). Elle marche dans Chrome, Edge et Safari, pas dans Firefox. En veille, le micro reste ouvert : le navigateur transcrit ce qu'il entend pour repérer «&nbsp;OK Jarvis&nbsp;», et l'atelier ignore le reste sans l'afficher. Bouton Voix ou touche V : couper ou rallumer le micro. Pour qu'il se rallume tout seul à chaque visite, autorise le micro pour ce site (pas seulement « cette fois ») ; le bip et les réponses parlées attendent un premier clic dans la page.</p>
+  <button type="button" id="btn-close-voice-help" data-hand>Fermer</button>
+</div>
+
+<div class="start" id="start">
+  <div class="card">
+    <svg class="orb" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="42" stroke-dasharray="6 5"/><circle cx="60" cy="60" r="26"/><circle cx="60" cy="60" r="8"/><path d="M60 0v14M60 106v14M0 60h14M106 60h14"/></svg>
+    <h2>Atelier holographique</h2>
+    <p>Attrape, déplace, agrandis et fais tourner des structures 3D avec tes mains, devant ta caméra.</p>
+    <p class="small">L'image de la caméra reste sur ton appareil : le suivi des mains tourne dans ton navigateur, rien n'est envoyé.</p>
+    <label class="start-voice" id="start-voice-row"><input id="start-voice" type="checkbox" checked><span>Commandes vocales : dire « <b class="wake-word">OK Jarvis</b> » réveille l'atelier.<small>Le micro reste ouvert en veille ; le son passe par le service vocal du navigateur (Google pour Chrome).</small></span></label>
+    <div class="row">
+      <button type="button" id="btn-start" class="primary">Activer la caméra</button>
+      <button type="button" id="btn-mouse">Continuer à la souris</button>
+    </div>
+    <div class="progress" id="progress" hidden><i></i></div>
+    <p id="start-msg" class="msg" role="status"></p>
+    <p id="start-tip" class="small tip" hidden>Ton navigateur n'a pas gardé l'autorisation de la dernière fois. Quand il la redemande, choisis de l'autoriser <b>pour ce site</b> (pas seulement « cette fois ») : ensuite, la caméra et le micro s'allumeront tout seuls à chaque visite.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
