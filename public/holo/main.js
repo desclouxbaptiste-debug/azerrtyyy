@@ -35,7 +35,7 @@ import { createJarvis } from "./jarvis.js";
     stab: 0.6,
     pinchOn: 0.36,
     video: 0.4,
-    depth: false, // pincer = déplacer à plat ; la profondeur avec la main est une option
+    depth: true,
     bloom: true,
     snap: false,
     help: true,
@@ -56,9 +56,9 @@ import { createJarvis } from "./jarvis.js";
 
   const storedSettings = store.get("holo.settings.v1", {});
   const settings = { ...DEFAULT_SETTINGS, ...storedSettings };
-  // Version 2 : la profondeur avec la main n'est plus active d'office.
-  if ((storedSettings.v ?? 1) < 2) settings.depth = false;
-  settings.v = 2;
+  // Version 2 avait coupé la profondeur avec la main ; la version 3 la remet.
+  if (storedSettings.v === 2) settings.depth = true;
+  settings.v = 3;
   delete settings.voice; // anciens réglages de la voix
   delete settings.requireWake;
   Object.defineProperty(settings, "smooth", { get: () => 2.5 - 2.2 * settings.stab, enumerable: false });
@@ -76,6 +76,7 @@ import { createJarvis } from "./jarvis.js";
   let stream = null;
   let camOn = false;
   let fakeHands = null;
+  let fakeFrame = null; // une seule image de mains simulées (comme une caméra)
   let W = innerWidth;
   let H = innerHeight;
   let dpr = 1;
@@ -205,6 +206,7 @@ import { createJarvis } from "./jarvis.js";
         size: tr.size,
         roll: Math.atan2(m[1] - w[1], m[0] - w[0]),
         openSince: tr.openSince,
+        palm: toScreen(...tr.palmV),
         lost: tr.lost,
       };
     });
@@ -944,7 +946,10 @@ import { createJarvis } from "./jarvis.js";
     requestAnimationFrame(frame);
     let raw = null;
     if (fakeHands) raw = fakeHands;
-    else if (camOn && tracker?.rec) raw = tracker.detect(video, now);
+    else if (fakeFrame) {
+      raw = fakeFrame;
+      fakeFrame = null;
+    } else if (camOn && tracker?.rec) raw = tracker.detect(video, now);
     if (raw) {
       if (camOn && (video.videoWidth !== view.vw || video.videoHeight !== view.vh)) updateView();
       handSet.update(raw, now, view.vw, view.vh);
@@ -962,6 +967,7 @@ import { createJarvis } from "./jarvis.js";
       fpsCount = 0;
       fpsT = now;
     }
+    handSet.tick(now);
     const agents = handAgents();
     for (const p of pointers.values()) if (p.x != null) agents.push({ ...p, size: null, roll: null });
     manip.update(agents);
@@ -1031,7 +1037,11 @@ import { createJarvis } from "./jarvis.js";
       fakeHands = list;
       if (!list) handSet.tracks = [];
     },
+    feedHands(list) {
+      fakeFrame = list;
+    },
     holo,
+    handSet,
     say: (text) => jarvis.say(text),
     voice: () => jarvis.state(),
     state() {

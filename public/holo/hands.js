@@ -157,6 +157,8 @@ export class HandSet {
     this.tracks = [];
     this.nextId = 1;
     this.events = [];
+    this.interpolate = true; // glissement entre deux images (coupable pour comparer)
+    this.lead = 1; // part d'anticipation du mouvement (0 : simple glissement)
   }
 
   // raw : mains brutes (repères normalisés) ; vw, vh : taille de l'image vidéo.
@@ -209,13 +211,17 @@ export class HandSet {
       stateSince: 0,
       pending: null,
       hold: null,
-      fLm: new OneEuro(63, 3, () => ({ minCutoff: s.smooth, beta: 0.006, dCutoff: 1 })),
+      // beta et dCutoff : le filtre s'ouvre plus vite quand la main bouge
+      // (moins de retard), sans changer le lissage main immobile.
+      fLm: new OneEuro(63, 3, () => ({ minCutoff: s.smooth, beta: 0.009, dCutoff: 1.3 })),
       fW: new OneEuro(63, 3, () => ({ minCutoff: 3, beta: 2, dCutoff: 1 })),
       fSize: new OneEuro(1, 1, () => ({ minCutoff: s.smooth * 0.6, beta: 0.004, dCutoff: 1 })),
     };
   }
 
   feed(tr, h, c, now, t, vw, vh) {
+    const jump = !tr.disp || now - tr.seen > 120;
+    const gap = now - (tr.seen ?? now);
     tr.seen = now;
     tr.lost = false;
     tr.c = c;
@@ -228,14 +234,60 @@ export class HandSet {
       px[i * 3 + 1] = p[1] * vh;
       px[i * 3 + 2] = p[2] * vw;
     });
-    tr.lm = tr.fLm.filter(px, t);
-    tr.w = h.wl.length === 21 ? tr.fW.filter(flat(h.wl), t) : tr.lm;
-    const lm = tr.lm;
-    const raw = (d3(lm, 0, 5) + d3(lm, 0, 17) + d3(lm, 5, 17)) / 3;
-    tr.size = tr.fSize.filter([raw], t)[0];
-    tr.pinchV = [(lm[12] + lm[24]) / 2, (lm[13] + lm[25]) / 2];
-    tr.palmV = [0, 5, 9, 13, 17].reduce((a, i) => [a[0] + lm[i * 3] / 5, a[1] + lm[i * 3 + 1] / 5], [0, 0]);
+    const lm = Float64Array.from(tr.fLm.filter(px, t));
+    const world = h.wl.length === 21;
+    tr.w = world ? tr.fW.filter(flat(h.wl), t) : lm;
+    const size = tr.fSize.filter([handScale(lm, world ? tr.w : null)], t)[0];
+    // Affichage fluide : la caméra donne 15 à 30 images par seconde, l'écran
+    // en affiche 60 ou plus. Entre deux images, la main (et l'objet tenu)
+    // glisse de l'ancienne position à la nouvelle au lieu d'avancer par sauts.
+    // Pour ne pas ajouter de retard, l'affichage vise où la main sera à
+    // l'image suivante (vitesse actuelle), seulement quand elle bouge
+    // franchement : main presque immobile, rien n'est anticipé (pas de
+    // tremblement), et un arrêt est rattrapé en douceur.
+    if (jump || !this.interpolate) {
+      tr.interval = 33;
+      tr.disp = { t0: now, d: 1, from: lm, to: lm, s0: size, s1: size };
+    } else {
+      tr.interval = tr.interval * 0.85 + Math.min(90, Math.max(8, gap)) * 0.15;
+      this.show(tr, now); // où en est l'affichage maintenant : on repart de là
+      const to = Float64Array.from(lm);
+      if (this.lead > 0 && gap > 0) {
+        const c0 = palmXY(tr.prevLm);
+        const c1 = palmXY(lm);
+        const speed = (Math.hypot(c1[0] - c0[0], c1[1] - c0[1]) / gap) * 1000; // px vidéo par seconde
+        const g = this.lead * Math.min(1, Math.max(0, (speed - 40) / 160)) * (tr.interval / gap);
+        // Jamais au-delà de la dernière mesure brute (là où la main est
+        // vraiment) : quand elle s'arrête net, l'objet ne dépasse pas.
+        if (g > 0)
+          for (let i = 0; i < 63; i++) {
+            const step = (lm[i] - tr.prevLm[i]) * g;
+            const room = px[i] - lm[i];
+            to[i] += step > 0 ? Math.max(0, Math.min(step, room)) : Math.min(0, Math.max(step, room));
+          }
+      }
+      tr.disp = { t0: now, d: tr.interval, from: Float64Array.from(tr.lm), to, s0: tr.size, s1: size };
+    }
+    tr.prevLm = lm;
+    this.show(tr, now);
     this.classify(tr, now);
+  }
+
+  // Position affichée à l'instant now (entre les deux dernières images).
+  show(tr, now) {
+    const v = tr.disp;
+    const k = Math.min(1, Math.max(0, (now - v.t0) / v.d));
+    tr.lm ??= new Float64Array(63);
+    const lm = tr.lm;
+    for (let i = 0; i < 63; i++) lm[i] = v.from[i] + (v.to[i] - v.from[i]) * k;
+    tr.size = v.s0 + (v.s1 - v.s0) * k;
+    tr.pinchV = [(lm[12] + lm[24]) / 2, (lm[13] + lm[25]) / 2];
+    tr.palmV = palmXY(lm);
+  }
+
+  // À chaque image de l'écran, même sans nouvelle image de la caméra.
+  tick(now) {
+    for (const tr of this.tracks) if (tr.disp) this.show(tr, now);
   }
 
   classify(tr, now) {
@@ -248,26 +300,33 @@ export class HandSet {
     const g = tr.gesture;
     const modelFist = g?.name === "Closed_Fist" && g.score > 0.55;
     const fistNow = (ci < 1.0 && cm < 1.1 && cr < 1.1 && cp < 1.15) || (modelFist && ci < 1.15);
+    const fistStrict = ci < 0.95 && cm < 1.05 && cr < 1.05 && cp < 1.1;
     const fistHold = (ci < 1.15 && cm < 1.25 && cr < 1.25 && cp < 1.3) || modelFist;
     const pinchNow = tr.pinchRatio < s.pinchOn && ci > 0.95;
     const release = tr.pinchRatio > s.pinchOn * 1.4;
-    // Instant où le pouce et l'index commencent à s'écarter : au lâcher, l'objet
-    // revient où il était à ce moment-là.
-    if (tr.pinchRatio > s.pinchOn) tr.openSince ??= now;
-    else tr.openSince = null;
+    // Instant où, pendant une prise, le pouce et l'index commencent à s'écarter
+    // de leur position la plus serrée : au lâcher, le décalage pris depuis est
+    // annulé (voir manip.js).
+    if (tr.state === "pinch") {
+      tr.pinchMin = Math.min(tr.pinchMin ?? tr.pinchRatio, tr.pinchRatio);
+      tr.pinchMin += (tr.pinchRatio - tr.pinchMin) * 0.02;
+      if (tr.pinchRatio > tr.pinchMin + 0.07) tr.openSince ??= now;
+      else tr.openSince = null;
+    } else {
+      tr.pinchMin = null;
+      tr.openSince = null;
+    }
     const span = s.pinchOn * 2.2 - s.pinchOn;
     tr.pinchStrength = Math.min(1, Math.max(0, (s.pinchOn * 2.2 - tr.pinchRatio) / span));
 
     let want = tr.state;
     let delay = 0;
     if (tr.state === "idle") {
-      // Pouce contre index : c'est une prise, même si les autres doigts sont repliés.
-      if (pinchNow) [want, delay] = ["pinch", 30];
-      else if (fistNow) [want, delay] = ["fist", 110];
+      if (fistNow) [want, delay] = ["fist", 110];
+      else if (pinchNow) [want, delay] = ["pinch", 30];
     } else if (tr.state === "pinch") {
-      // Tant que le pouce et l'index se touchent, c'est une prise : replier les
-      // autres doigts ne la change pas en poing (donc pas de rotation surprise).
-      if (release) [want, delay] = ["idle", 60];
+      if (fistStrict) [want, delay] = ["fist", 260];
+      else if (release) [want, delay] = ["idle", 60];
     } else if (tr.state === "fist" && !fistHold) {
       [want, delay] = [pinchNow ? "pinch" : "idle", 140];
     }
@@ -295,6 +354,46 @@ export class HandSet {
 
     tr.pose = tr.state === "pinch" ? "Pincement" : tr.state === "fist" ? "Poing" : poseName(tr.curls, g);
   }
+}
+
+// Échelle apparente de la main, en pixels pour une paume d'environ 8,5 cm : on
+// compare l'étalement de la paume à l'image à celui de la vraie main en 3D
+// (repères « monde » de MediaPipe, orientés comme l'image). Incliner ou
+// tourner la main raccourcit les deux de la même façon : seule la distance à
+// la caméra change le résultat, d'où une profondeur qui ne dérive plus quand
+// le poignet tourne. Sans repères monde, taille du triangle de la paume.
+const PALM = [0, 5, 9, 13, 17];
+function handScale(lm, w) {
+  const tri = (d3(lm, 0, 5) + d3(lm, 0, 17) + d3(lm, 5, 17)) / 3;
+  if (!w) return tri;
+  let ix = 0;
+  let iy = 0;
+  let wx = 0;
+  let wy = 0;
+  for (const i of PALM) {
+    ix += lm[i * 3] / PALM.length;
+    iy += lm[i * 3 + 1] / PALM.length;
+    wx += w[i * 3] / PALM.length;
+    wy += w[i * 3 + 1] / PALM.length;
+  }
+  let si = 0;
+  let sw = 0;
+  for (const i of PALM) {
+    si += (lm[i * 3] - ix) ** 2 + (lm[i * 3 + 1] - iy) ** 2;
+    sw += (w[i * 3] - wx) ** 2 + (w[i * 3 + 1] - wy) ** 2;
+  }
+  return sw > 1e-6 ? Math.sqrt(si / sw) * 0.085 : tri;
+}
+
+// Centre de la paume dans un tableau aplati (x, y, z par repère).
+function palmXY(lm) {
+  let x = 0;
+  let y = 0;
+  for (const i of PALM) {
+    x += lm[i * 3] / PALM.length;
+    y += lm[i * 3 + 1] / PALM.length;
+  }
+  return [x, y];
 }
 
 function palmCenter(lm) {

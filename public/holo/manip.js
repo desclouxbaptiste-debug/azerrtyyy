@@ -9,9 +9,10 @@ const DEPTH_GAIN = 2.2;
 const ROT_GAIN = 1.25 * Math.PI;
 const SNAP_POS = 0.25;
 const SNAP_ANGLE = Math.PI / 12;
-// Au lâcher, les doigts qui s'ouvrent déplacent un peu le point de pincement :
-// l'objet revient où il était quand ils ont commencé à s'écarter (ou, à défaut,
-// 150 ms plus tôt), sauf si la main bougeait franchement.
+// Au lâcher, les doigts qui s'ouvrent déplacent le point de pincement par
+// rapport à la paume : on annule ce décalage-là (depuis l'instant où ils ont
+// commencé à s'écarter, ou à défaut 150 ms plus tôt). Un vrai mouvement de la
+// main, paume comprise, est gardé.
 const REWIND_MS = 150;
 const OPENING_MAX_MS = 500;
 const REWIND_MAX_PX = 90;
@@ -41,6 +42,7 @@ export class Manipulator {
       }
       st.lost = Boolean(a.lost);
       st.openSince = a.openSince ?? null;
+      if (a.palm) st.palm = a.palm;
       if (a.lost) continue;
       if (st.mode !== a.mode) {
         this.end(st);
@@ -198,8 +200,15 @@ export class Manipulator {
     const last = trail[trail.length - 1];
     let back = trail[0];
     for (const s of trail) if (s.t <= cut) back = s;
-    if (Math.hypot(last.x - back.x, last.y - back.y) > REWIND_MAX_PX) return;
-    g.target.position.copy(back.p);
+    if (last.px == null || back.px == null) return;
+    const dx = last.x - last.px - (back.x - back.px);
+    const dy = last.y - last.py - (back.y - back.py);
+    const drift = Math.hypot(dx, dy);
+    if (drift < 0.5 || drift > REWIND_MAX_PX) return;
+    const p = g.target.position;
+    const depth = this.holo.depthOf(p);
+    p.add(this.holo.pointAt(last.x - dx, last.y - dy, depth).sub(this.holo.pointAt(last.x, last.y, depth)));
+    if (this.settings.snap) p.set(snap(p.x, SNAP_POS), snap(p.y, SNAP_POS), snap(p.z, SNAP_POS));
   }
 
   isHeld(o) {
@@ -231,7 +240,7 @@ export class Manipulator {
     g.target.position.copy(p);
     if (st.kind === "hand") {
       const now = performance.now();
-      g.trail.push({ t: now, x: st.x, y: st.y, p: p.clone() });
+      g.trail.push({ t: now, x: st.x, y: st.y, px: st.palm?.[0], py: st.palm?.[1] });
       while (g.trail.length > 2 && g.trail[1].t < now - OPENING_MAX_MS - 100) g.trail.shift();
     }
   }
@@ -239,7 +248,7 @@ export class Manipulator {
   // Changement de taille apparente de la main → profondeur, avec zone morte.
   depthTerm(ratio) {
     const r = Math.log(ratio);
-    const dead = 0.035;
+    const dead = 0.03;
     if (Math.abs(r) < dead) return 0;
     return (r - Math.sign(r) * dead) * DEPTH_GAIN;
   }

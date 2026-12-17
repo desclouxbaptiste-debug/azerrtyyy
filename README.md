@@ -77,8 +77,8 @@ l'appareil.
 
 | Geste | Effet |
 | --- | --- |
-| Pincer (pouce contre index) sur un objet | l'attraper : il suit la main, à plat ; ouvrir les doigts le pose |
-| En pinçant, avancer / reculer la main (option des réglages) | l'éloigner / le rapprocher |
+| Pincer (pouce contre index) sur un objet | l'attraper : il suit la main |
+| En pinçant, avancer / reculer la main | l'éloigner / le rapprocher |
 | Pincer avec les deux mains | écarter = agrandir, tourner comme un volant = rotation |
 | Poing fermé sur un objet | le faire pivoter (déplacer la main, tourner le poignet) |
 | Poing dans le vide | faire tourner toute la scène |
@@ -90,11 +90,26 @@ l'appareil.
 Sans caméra : glisser = déplacer, clic droit ou Maj = tourner, molette =
 taille (profondeur pendant la prise), Suppr, Ctrl+Z, deux doigts sur un écran
 tactile. **Réglages** : zone de geste, stabilisation (filtre « One Euro »),
-seuil de pincement avec jauge en direct, fond caméra, profondeur avec la main
-(coupée d'office : pincer déplace à plat), halo, repères au sol. Au lâcher,
-l'objet reste où il était quand les doigts ont commencé à s'ouvrir, et
-replier les autres doigts pendant une prise ne la change pas en rotation. **Aimant** : positions sur une grille de 0,25 et angles par pas
-de 15°. La scène est gardée dans le navigateur.
+seuil de pincement avec jauge en direct, fond caméra, profondeur avec la main,
+halo, repères au sol. **Aimant** : positions sur une grille de 0,25 et angles
+par pas de 15°. La scène est gardée dans le navigateur.
+
+Ce qui rend la prise précise :
+
+- **Profondeur stable** : la distance à la caméra se lit en comparant la paume
+  vue à l'image à la vraie main en 3D. Incliner ou tourner le poignet ne fait
+  donc plus avancer ni reculer l'objet ; seule la main qui avance ou recule
+  compte.
+- **Mouvement fluide** : la caméra donne 15 à 30 images par seconde, l'écran
+  60 ou plus. Entre deux images, la main et l'objet tenu glissent au lieu
+  d'avancer par sauts, et l'affichage anticipe un peu le geste pour ne pas
+  ajouter de retard, sans jamais aller plus loin que la main (pas de
+  dépassement quand elle s'arrête net).
+- **Lâcher sans saut** : ouvrir les doigts déplace le point de pincement ;
+  au lâcher, ce petit décalage est annulé et l'objet reste où on l'a posé,
+  alors qu'un geste franc juste avant de lâcher est gardé.
+- Moins de retard quand la main bouge vite, même lissage main immobile, et un
+  objet s'attrape un peu plus loin de la main.
 
 Pour bien lire la scène : chaque forme pleine a un corps sombre et translucide
 qui masque ce qui est derrière, ses arêtes arrière s'estompent et les objets
