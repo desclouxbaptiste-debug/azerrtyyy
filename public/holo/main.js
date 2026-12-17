@@ -39,6 +39,7 @@ import { createJarvis } from "./jarvis.js";
     bloom: true,
     snap: false,
     help: true,
+    markers: true, // repères au sol sous chaque objet
     micOn: null, // null : jamais choisi ; false : coupé exprès
     okJarvis: true, // n'obéir qu'après « OK Jarvis »
     talk: true,
@@ -357,20 +358,28 @@ import { createJarvis } from "./jarvis.js";
 
   // ---------- interface ----------
   const palette = $("palette");
-  palette.innerHTML = Object.entries(SHAPES)
-    .map(([k, s]) => `<button type="button" data-hand data-shape="${k}" title="${s.label}" aria-label="Créer : ${s.label}"><svg viewBox="0 0 24 24">${s.icon}</svg><span>${s.label}</span></button>`)
-    .join("");
+  palette.innerHTML =
+    Object.entries(SHAPES)
+      .map(([k, s]) => `<button type="button" data-hand data-shape="${k}" title="${s.label}" aria-label="Créer : ${s.label}"><svg viewBox="0 0 24 24">${s.icon}</svg><span>${s.label}</span></button>`)
+      .join("") +
+    `<div class="views" role="group" aria-label="Vue">
+      <span>Vue</span>
+      <button type="button" class="compass" data-hand data-view="reset" title="Recentrer la vue (face au nord)" aria-label="Boussole : recentrer la vue"><canvas id="compass" aria-hidden="true"></canvas></button>
+      <button type="button" data-hand data-view="front" title="Vue de face">Face</button>
+      <button type="button" data-hand data-view="top" title="Vue de dessus">Dessus</button>
+      <button type="button" data-hand data-view="side" title="Vue de côté">Côté</button>
+    </div>`;
   palette.addEventListener("click", (e) => {
     const b = e.target.closest("[data-shape]");
     if (b && e.isTrusted) spawnCenter(b.dataset.shape);
+    const v = e.target.closest("[data-view]");
+    if (v) holo.viewPreset(v.dataset.view);
   });
+  holo.onViewChange = save;
 
   $("btn-cam").addEventListener("click", () => (camOn ? stopCamera() : startCamera()));
   $("btn-undo").addEventListener("click", undo);
-  $("btn-view").addEventListener("click", () => {
-    holo.resetView();
-    save();
-  });
+  $("btn-view").addEventListener("click", () => holo.viewPreset("reset"));
   $("btn-reset").addEventListener("click", () => {
     pushHistory();
     resetScene();
@@ -423,6 +432,7 @@ import { createJarvis } from "./jarvis.js";
   for (const [id, key] of [
     ["set-depth", "depth"],
     ["set-bloom", "bloom"],
+    ["set-markers", "markers"],
   ]) {
     const el = $(id);
     el.checked = settings[key];
@@ -435,6 +445,7 @@ import { createJarvis } from "./jarvis.js";
   function applySettings() {
     holo.setVideoLook(settings.video > 0, settings.video);
     holo.bloomOn = settings.bloom;
+    holo.markersOn = settings.markers;
     $("btn-snap").setAttribute("aria-pressed", String(settings.snap));
     $("btn-help").setAttribute("aria-pressed", String(settings.help));
     $("guide").hidden = !settings.help;
@@ -489,6 +500,7 @@ import { createJarvis } from "./jarvis.js";
     updateView();
     // Hauteur réelle de la barre du haut (elle passe sur deux lignes sur téléphone).
     document.documentElement.style.setProperty("--top-h", `${Math.round(document.querySelector(".top").getBoundingClientRect().bottom)}px`);
+    placePalette();
   }
   addEventListener("resize", resize);
   addEventListener("pagehide", saveNow);
@@ -682,6 +694,130 @@ import { createJarvis } from "./jarvis.js";
     for (const tr of handSet.tracks) drawHand(tr, now);
   }
 
+  // Boussole : le nord (−z) tourne avec la caméra ; à droite, l'inclinaison
+  // du regard (0° = de face, 90° = de dessus).
+  const compassCv = $("compass");
+  const cctx = compassCv.getContext("2d");
+  let compassKey = "";
+  function drawCompass() {
+    const r = compassCv.getBoundingClientRect();
+    if (!r.width) return;
+    const w = Math.round(r.width * dpr);
+    const h = Math.round(r.height * dpr);
+    const { theta, phi } = holo.orbit;
+    const key = `${w}x${h}:${theta.toFixed(3)}:${phi.toFixed(3)}`;
+    if (key === compassKey) return;
+    compassKey = key;
+    if (compassCv.width !== w || compassCv.height !== h) {
+      compassCv.width = w;
+      compassCv.height = h;
+    }
+    const c = cctx;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, r.width, r.height);
+    const cy = r.height / 2;
+    const cx = cy + 2;
+    const rad = cy - 5;
+    // Cadran vu de dessus : le haut du cadran = la direction du regard.
+    c.save();
+    c.translate(cx, cy);
+    c.strokeStyle = "rgba(56,217,255,0.35)";
+    c.lineWidth = 1;
+    c.beginPath();
+    c.arc(0, 0, rad, 0, Math.PI * 2);
+    c.stroke();
+    const dirs = [
+      ["N", 0, ORANGE],
+      ["E", Math.PI / 2, CYAN],
+      ["S", Math.PI, CYAN],
+      ["O", -Math.PI / 2, CYAN],
+    ];
+    c.font = "600 11px system-ui, sans-serif";
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    for (const [label, a, col] of dirs) {
+      // a : angle du point cardinal autour de y ; la caméra regarde vers theta + π.
+      const ang = a + theta;
+      const x = Math.sin(ang) * (rad - 6);
+      const y = -Math.cos(ang) * (rad - 6);
+      c.fillStyle = col;
+      c.globalAlpha = label === "N" ? 1 : 0.85;
+      c.fillText(label, x, y);
+    }
+    c.globalAlpha = 1;
+    // aiguille vers le nord
+    const an = theta;
+    c.strokeStyle = ORANGE;
+    c.lineWidth = 2;
+    c.beginPath();
+    c.moveTo(0, 0);
+    c.lineTo(Math.sin(an) * (rad - 14), -Math.cos(an) * (rad - 14));
+    c.stroke();
+    c.fillStyle = CYAN;
+    c.beginPath();
+    c.arc(0, 0, 2, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+    // Inclinaison : 0° = de face, 90° = de dessus.
+    const elev = Math.round(90 - (phi * 180) / Math.PI);
+    const ex = cx + cy + 12;
+    c.strokeStyle = "rgba(56,217,255,0.35)";
+    c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(ex, cy + rad - 4);
+    c.lineTo(ex + 34, cy + rad - 4);
+    c.moveTo(ex, cy + rad - 4);
+    c.lineTo(ex, cy - rad + 4);
+    c.stroke();
+    const ea = (Math.max(-20, Math.min(90, elev)) * Math.PI) / 180;
+    c.strokeStyle = CYAN;
+    c.lineWidth = 2;
+    c.beginPath();
+    c.moveTo(ex, cy + rad - 4);
+    c.lineTo(ex + Math.cos(ea) * 30, cy + rad - 4 - Math.sin(ea) * 30);
+    c.stroke();
+    c.fillStyle = "#cfe9f5";
+    c.font = "500 11px system-ui, sans-serif";
+    c.textAlign = "left";
+    c.fillText(`${elev}°`, ex + 14, cy - rad + 8);
+  }
+
+  // Palette : entre le titre (ou le panneau vocal, s'il est au-dessus) et
+  // l'aperçu caméra ; centrée si possible, resserrée si la place manque.
+  const brandEl = document.querySelector(".top .brand");
+  let paletteKey = "";
+  function placePalette() {
+    const shown = (el) => {
+      if (!el || el.hidden) return null;
+      const r = el.getBoundingClientRect();
+      return r.width && r.height ? r : null;
+    };
+    if (W <= 760) {
+      if (paletteKey) {
+        paletteKey = "";
+        delete palette.dataset.fit;
+        palette.style.top = palette.style.transform = "";
+      }
+      return;
+    }
+    let top = brandEl.getBoundingClientRect().bottom;
+    const voice = shown($("voice"));
+    if (voice && voice.left < palette.getBoundingClientRect().right) top = Math.max(top, voice.bottom);
+    const bottom = shown($("sensor"))?.top ?? H;
+    const key = `${W}x${H}:${Math.round(top)}:${Math.round(bottom)}`;
+    if (key === paletteKey) return;
+    paletteKey = key;
+    let h = 0;
+    for (const fit of ["full", "tight", "min"]) {
+      palette.dataset.fit = fit;
+      h = palette.offsetHeight;
+      if (h <= bottom - top - 24) break;
+    }
+    const y = Math.max(top + 12, Math.min(H / 2 - h / 2, bottom - 12 - h));
+    palette.style.top = `${Math.round(y)}px`;
+    palette.style.transform = "none";
+  }
+
   function drawSensor() {
     if (!camOn || !video.videoWidth) return;
     const cw = sensorCv.width;
@@ -726,6 +862,7 @@ import { createJarvis } from "./jarvis.js";
   function updatePanels(now) {
     if (now - panelT < 100) return;
     panelT = now;
+    placePalette();
     $("status").innerHTML = camOn
       ? `Suivi des mains <b>${fps} i/s</b> · ${tracker?.delegate === "GPU" ? "carte graphique" : "processeur"}`
       : fakeHands
@@ -805,6 +942,7 @@ import { createJarvis } from "./jarvis.js";
     holo.render(now);
     drawHud(now);
     drawSensor();
+    drawCompass();
     updatePanels(now);
   }
 
@@ -848,6 +986,7 @@ import { createJarvis } from "./jarvis.js";
       fakeHands = list;
       if (!list) handSet.tracks = [];
     },
+    holo,
     say: (text) => jarvis.say(text),
     voice: () => jarvis.state(),
     state() {

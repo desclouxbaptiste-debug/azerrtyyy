@@ -1,12 +1,16 @@
 // La scène 3D : caméra en orbite, table holographique, objets, fond caméra
 // teinté et halo lumineux (bloom). Fournit aussi les outils de géométrie
 // écran ↔ monde dont le manipulateur a besoin.
+//
+// Pour se repérer : sous chaque objet, une ligne de hauteur et une empreinte
+// au sol ; une grille et une boussole (N, E, S, O) sur la table ; les objets
+// sont dessinés du plus loin au plus proche, chacun voilant ce qu'il cache.
 import * as THREE from "three";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
-import { SHAPES, buildShape } from "./shapes.js";
+import { SHAPES, buildShape, withCue, BODY_OPACITY } from "./shapes.js";
 
 export const COLORS = {
   base: new THREE.Color("#38d9ff"),
@@ -17,17 +21,76 @@ export const COLORS = {
 
 const BG = new THREE.Color("#02070d");
 const WHITE = new THREE.Color("#ffffff");
+const TABLE_Y = -2.7;
+const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+const additive = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending };
 
 let nextId = 1;
 
+function ringXZ(r, n = 64) {
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    pts.push(new THREE.Vector3(Math.cos(a) * r, 0, Math.sin(a) * r));
+  }
+  return new THREE.BufferGeometry().setFromPoints(pts);
+}
+
+// Repère au sol d'un objet : ligne pointillée jusqu'à la table, anneau et halo
+// à l'aplomb (on lit sa hauteur et sa place sur la table).
+function makeMarker() {
+  const group = new THREE.Group();
+  const lineGeo = new THREE.BufferGeometry();
+  lineGeo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(6), 3));
+  lineGeo.setAttribute("lineDistance", new THREE.BufferAttribute(new Float32Array(2), 1));
+  const lineMat = new THREE.LineDashedMaterial({ color: COLORS.base, dashSize: 0.14, gapSize: 0.11, opacity: 0.5, ...additive });
+  const line = new THREE.Line(lineGeo, lineMat);
+  line.frustumCulled = false;
+  const ringMat = new THREE.LineBasicMaterial({ color: COLORS.base, opacity: 0.6, ...additive });
+  const foot = new THREE.Group();
+  foot.add(new THREE.LineLoop(ringXZ(1), ringMat));
+  const cross = new THREE.BufferGeometry().setFromPoints([
+    new THREE.Vector3(-0.22, 0, 0),
+    new THREE.Vector3(0.22, 0, 0),
+    new THREE.Vector3(0, 0, -0.22),
+    new THREE.Vector3(0, 0, 0.22),
+  ]);
+  foot.add(new THREE.LineSegments(cross, ringMat));
+  const discMat = new THREE.ShaderMaterial({
+    uniforms: { uColor: { value: COLORS.base.clone() }, uAlpha: { value: 0.2 } },
+    vertexShader: "varying vec2 vP; void main(){ vP = position.xy; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+    fragmentShader: "uniform vec3 uColor; uniform float uAlpha; varying vec2 vP; void main(){ float r = length(vP); gl_FragColor = vec4(uColor, uAlpha * pow(max(0.0, 1.0 - r), 1.6)); }",
+    side: THREE.DoubleSide,
+    ...additive,
+  });
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(1, 48), discMat);
+  disc.rotation.x = -Math.PI / 2;
+  foot.add(disc);
+  group.add(line, foot);
+  group.traverse((o) => (o.renderOrder = 5));
+  return { group, line, foot, lineMat, ringMat, discMat };
+}
+
 export class HoloObject {
-  constructor(type, scene) {
+  constructor(type, holo) {
     this.id = nextId++;
     this.type = type;
     this.name = `${SHAPES[type]?.label ?? "Objet"} ${String(this.id).padStart(2, "0")}`;
-    const made = buildShape(type, COLORS.base);
+    // Profondeur de l'objet vue de la caméra (avant / arrière) + brume commune.
+    this.cue = { uNear: { value: 0 }, uFar: { value: 1e6 }, uFogNear: holo.fog.uFogNear, uFogFar: holo.fog.uFogFar };
+    const made = buildShape(type, COLORS.base, this.cue);
     this.group = made.group;
     this.mats = made.mats;
+    this.bodies = [];
+    this.glows = [];
+    this.group.traverse((o) => {
+      if (o.userData.body) this.bodies.push(o);
+      else if (o.isMesh || o.isLine || o.isPoints) this.glows.push(o);
+    });
+    this.rank = -1;
+    this.viewDepth = 0;
+    this.marker = makeMarker();
+    holo.markers.add(this.marker.group);
     this.tick = made.tick;
     this.root = new THREE.Group();
     this.root.add(this.group);
@@ -47,7 +110,43 @@ export class HoloObject {
     const sphere = box.getBoundingSphere(new THREE.Sphere());
     this.group.position.sub(sphere.center);
     this.radius = sphere.radius;
-    scene.add(this.root);
+    holo.scene.add(this.root);
+  }
+
+  // Ordre de dessin : rang 0 = le plus loin. Le corps sombre d'un objet passe
+  // avant ses traits lumineux et après tout ce qui est derrière lui.
+  setRank(i) {
+    if (i === this.rank) return;
+    this.rank = i;
+    for (const b of this.bodies) b.renderOrder = 10 + i * 2;
+    for (const g of this.glows) g.renderOrder = 11 + i * 2;
+  }
+
+  updateMarker(opacity, show) {
+    const m = this.marker;
+    const p = this.position;
+    const R = this.worldRadius();
+    const h = p.y - TABLE_Y;
+    m.group.visible = show && h > 0.2 && opacity > 0.01;
+    if (!m.group.visible) return;
+    const top = Math.max(TABLE_Y, p.y - R * 0.35);
+    const pos = m.line.geometry.attributes.position;
+    pos.setXYZ(0, p.x, top, p.z);
+    pos.setXYZ(1, p.x, TABLE_Y, p.z);
+    pos.needsUpdate = true;
+    const dist = m.line.geometry.attributes.lineDistance;
+    dist.setX(1, top - TABLE_Y);
+    dist.needsUpdate = true;
+    m.foot.position.set(p.x, TABLE_Y + 0.01, p.z);
+    m.foot.scale.setScalar(Math.max(0.35, R * 0.6));
+    const hot = this.grabbed || this.selected ? 1.5 : this.hover ? 1.25 : 1;
+    const far = Math.min(1, Math.max(0.45, 1.15 - h / 12));
+    m.lineMat.color.copy(this.color);
+    m.ringMat.color.copy(this.color);
+    m.discMat.uniforms.uColor.value.copy(this.color);
+    m.lineMat.opacity = 0.55 * hot * opacity;
+    m.ringMat.opacity = 0.5 * hot * far * opacity;
+    m.discMat.uniforms.uAlpha.value = 0.2 * hot * far * opacity;
   }
 
   get position() {
@@ -58,7 +157,7 @@ export class HoloObject {
     return this.root.quaternion;
   }
 
-  update(t, now) {
+  update(t, now, markersOn = true) {
     let k = Math.min(1, (now - this.born) / 380);
     k = 1 - (1 - k) ** 3;
     let opacity = k;
@@ -93,6 +192,11 @@ export class HoloObject {
     point.opacity = opacity;
     dash.color.copy(this.color);
     dash.opacity = 0.65 * opacity;
+    this.mats.body.opacity = BODY_OPACITY * opacity;
+    const R = this.worldRadius();
+    this.cue.uNear.value = this.viewDepth - R * 0.35;
+    this.cue.uFar.value = this.viewDepth + R;
+    this.updateMarker(opacity, markersOn);
     if (this.tick) this.tick(t);
   }
 
@@ -110,6 +214,10 @@ export class HoloObject {
     this.root.removeFromParent();
     this.root.traverse((o) => o.geometry?.dispose());
     Object.values(this.mats).forEach((m) => m.dispose());
+    const m = this.marker;
+    m.group.removeFromParent();
+    m.group.traverse((o) => o.geometry?.dispose());
+    [m.lineMat, m.ringMat, m.discMat].forEach((x) => x.dispose());
   }
 
   serialize() {
@@ -120,6 +228,32 @@ export class HoloObject {
     if (this.spin) d.w = this.spin;
     return d;
   }
+}
+
+// Lettre de la boussole, toujours tournée vers la caméra.
+function makeLabel(text, color) {
+  const cv = document.createElement("canvas");
+  cv.width = cv.height = 96;
+  const tex = new THREE.CanvasTexture(cv);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const draw = () => {
+    const c = cv.getContext("2d");
+    c.clearRect(0, 0, 96, 96);
+    c.font = "600 60px 'Chakra Petch', system-ui, sans-serif";
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.shadowColor = color;
+    c.shadowBlur = 6;
+    c.fillStyle = color;
+    c.fillText(text, 48, 52);
+    tex.needsUpdate = true;
+  };
+  draw();
+  document.fonts?.ready.then(draw);
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: 0.7, depthWrite: false }));
+  sprite.scale.setScalar(0.6);
+  sprite.renderOrder = 4;
+  return sprite;
 }
 
 export class HoloScene {
@@ -133,7 +267,14 @@ export class HoloScene {
     this.camera = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
     this.scene.add(this.camera);
     this.orbit = { theta: 0, phi: 1.36, radius: 14, target: new THREE.Vector3(0, -0.2, 0) };
+    this.orbitTween = null;
+    this.onViewChange = null;
     this.objects = [];
+    // Brume : les objets loin derrière le centre de la table pâlissent.
+    this.fog = { uFogNear: { value: 1e6 }, uFogFar: { value: 2e6 } };
+    this.markers = new THREE.Group();
+    this.markersOn = true;
+    this.scene.add(this.markers);
     this.W = 1;
     this.H = 1;
     this.bloomOn = true;
@@ -145,7 +286,7 @@ export class HoloScene {
 
     this.composer = new EffectComposer(this.renderer);
     this.composer.addPass(new RenderPass(this.scene, this.camera));
-    this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.85, 0.5, 0.3);
+    this.bloom = new UnrealBloomPass(new THREE.Vector2(256, 256), 0.6, 0.4, 0.32);
     this.composer.addPass(this.bloom);
     this.composer.addPass(new OutputPass());
 
@@ -229,12 +370,35 @@ export class HoloScene {
     );
     cone.position.y = 3.1;
 
-    const grid = new THREE.GridHelper(36, 36, COLORS.base, COLORS.base);
-    grid.material.transparent = true;
-    grid.material.opacity = 0.045;
-    grid.material.depthWrite = false;
-    grid.position.y = -0.02;
-    add(grid);
+    // Grille au sol : un trait par unité, un plus marqué toutes les 3, les
+    // deux axes au centre ; elle s'efface dans la brume au loin.
+    const tableCue = { uNear: { value: 1e6 }, uFar: { value: 2e6 }, ...this.fog };
+    const gridLines = (step, skip, opacity) => {
+      const pts = [];
+      for (let v = -18; v <= 18; v += step) {
+        if (skip(v)) continue;
+        pts.push(new THREE.Vector3(v, 0, -18), new THREE.Vector3(v, 0, 18), new THREE.Vector3(-18, 0, v), new THREE.Vector3(18, 0, v));
+      }
+      const l = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), withCue(new THREE.LineBasicMaterial({ color: COLORS.base, opacity, ...additive }), tableCue));
+      l.position.y = -0.02;
+      return add(l);
+    };
+    gridLines(1, (v) => v % 3 === 0, 0.05);
+    gridLines(3, (v) => v === 0, 0.12);
+    const axes = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-18, 0, 0), new THREE.Vector3(18, 0, 0), new THREE.Vector3(0, 0, -18), new THREE.Vector3(0, 0, 18)]);
+    const axisLines = add(new THREE.LineSegments(axes, withCue(new THREE.LineBasicMaterial({ color: COLORS.base, opacity: 0.26, ...additive }), tableCue)));
+    axisLines.position.y = -0.015;
+
+    // Boussole : N (orange) au fond de la vue de départ, puis E, S, O.
+    for (const [txt, x, z, col] of [
+      ["N", 0, -5.75, "#ff9a3c"],
+      ["E", 5.75, 0, "#7fe6ff"],
+      ["S", 0, 5.75, "#7fe6ff"],
+      ["O", -5.75, 0, "#7fe6ff"],
+    ]) {
+      const label = add(makeLabel(txt, col));
+      label.position.set(x, 0.32, z);
+    }
 
     const n = 260;
     const pos = new Float32Array(n * 3);
@@ -329,7 +493,7 @@ export class HoloScene {
 
   applyOrbit() {
     const o = this.orbit;
-    o.phi = THREE.MathUtils.clamp(o.phi, 0.3, 1.75);
+    o.phi = THREE.MathUtils.clamp(o.phi, 0.12, 1.75);
     o.radius = THREE.MathUtils.clamp(o.radius, 5, 40);
     const s = Math.sin(o.phi);
     const r = o.radius * (this.fitK || 1);
@@ -338,7 +502,26 @@ export class HoloScene {
     this.camera.updateMatrixWorld();
   }
 
+  // Vues toutes faites, avec une transition douce.
+  animateOrbit(to, dur = 520) {
+    const o = this.orbit;
+    this.orbitTween = { from: { theta: o.theta, phi: o.phi, radius: o.radius, target: o.target.clone() }, to, t0: performance.now(), dur };
+  }
+
+  viewPreset(name) {
+    const o = this.orbit;
+    const near = (a) => o.theta - wrap(o.theta - a);
+    const presets = {
+      front: { theta: near(0), phi: 1.36 },
+      top: { theta: near(0), phi: 0.14, radius: Math.max(o.radius, 15) },
+      side: { theta: near(Math.PI / 2), phi: 1.42 },
+      reset: { theta: near(0), phi: 1.36, radius: 14, target: new THREE.Vector3(0, -0.2, 0) },
+    };
+    this.animateOrbit({ theta: o.theta, phi: o.phi, radius: o.radius, ...presets[name] });
+  }
+
   resetView() {
+    this.orbitTween = null;
     Object.assign(this.orbit, { theta: 0, phi: 1.36, radius: 14 });
     this.orbit.target.set(0, -0.2, 0);
     this.applyOrbit();
@@ -433,7 +616,7 @@ export class HoloScene {
   }
 
   add(type, data) {
-    const o = new HoloObject(type, this.scene);
+    const o = new HoloObject(type, this);
     if (data) {
       o.position.fromArray(data.p);
       o.quaternion.fromArray(data.q);
@@ -484,8 +667,38 @@ export class HoloScene {
       pos.setY(i, y);
     }
     pos.needsUpdate = true;
+    if (this.orbitTween) {
+      const v = this.orbitTween;
+      const k = Math.min(1, (now - v.t0) / v.dur);
+      const e = 1 - (1 - k) ** 3;
+      const o = this.orbit;
+      o.theta = v.from.theta + (v.to.theta - v.from.theta) * e;
+      o.phi = v.from.phi + (v.to.phi - v.from.phi) * e;
+      o.radius = v.from.radius + (v.to.radius - v.from.radius) * e;
+      if (v.to.target) o.target.lerpVectors(v.from.target, v.to.target, e);
+      this.applyOrbit();
+      if (k >= 1) {
+        this.orbitTween = null;
+        this.onViewChange?.();
+      }
+    }
+    // Brume : l'objet le plus proche reste en pleine lumière, ceux de derrière
+    // pâlissent avec la distance (la grille aussi). Ordre de dessin du plus
+    // loin au plus proche.
+    const inv = this.camera.matrixWorldInverse;
+    let nearest = Infinity;
+    for (const o of this.objects) {
+      o.viewDepth = -this._v.copy(o.position).applyMatrix4(inv).z;
+      if (!o.dying) nearest = Math.min(nearest, o.viewDepth);
+    }
+    const focus = this.orbit.radius * (this.fitK || 1);
+    const lead = Math.max(focus - 5, Math.min(nearest, focus + 6));
+    this.fog.uFogNear.value = lead - 0.5;
+    this.fog.uFogFar.value = lead + 7.5;
+    [...this.objects].sort((a, b) => b.viewDepth - a.viewDepth).forEach((o, i) => o.setRank(i));
+    this.markers.visible = this.markersOn;
     for (const o of [...this.objects]) {
-      o.update(t, now);
+      o.update(t, now, this.markersOn);
       if (o.dying && now - o.dying > 330) {
         o.dispose();
         this.objects = this.objects.filter((x) => x !== o);

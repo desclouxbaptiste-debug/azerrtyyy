@@ -11,7 +11,6 @@ const MOVE_STEP = 1.6;
 const AWAKE_MS = 8000; // fenêtre d'écoute après « OK Jarvis »
 const AFTER_REPLY_MS = 6000; // … prolongée après chaque réponse
 const Y = new THREE.Vector3(0, 1, 0);
-const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const ease = (k) => 1 - (1 - k) ** 3;
 const clampScale = (s) => Math.min(12, Math.max(0.15, s));
 
@@ -47,7 +46,6 @@ export function createJarvis(app) {
   let lastChime = 0;
   let goSleep = false;
   const tweens = new Map();
-  let viewTween = null;
   const log = [];
 
   const engine = new VoiceEngine({
@@ -239,10 +237,6 @@ export function createJarvis(app) {
     }
     tweens.clear();
   }
-  function animateView(to, dur = 450) {
-    const o = holo.orbit;
-    viewTween = { from: { theta: o.theta, phi: o.phi, radius: o.radius, target: o.target.clone() }, to, t0: performance.now(), dur };
-  }
 
   function update(now) {
     const dt = Math.min(0.05, (now - lastFrame) / 1000);
@@ -265,21 +259,6 @@ export function createJarvis(app) {
     }
     for (const o of holo.objects) {
       if (o.spin && !o.grabbed && !o.dying && !tweens.has(o)) o.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(Y, o.spin * dt));
-    }
-    if (viewTween) {
-      const v = viewTween;
-      const k = Math.min(1, (now - v.t0) / v.dur);
-      const e = ease(k);
-      const o = holo.orbit;
-      o.theta = v.from.theta + (v.to.theta - v.from.theta) * e;
-      o.phi = v.from.phi + (v.to.phi - v.from.phi) * e;
-      o.radius = v.from.radius + (v.to.radius - v.from.radius) * e;
-      if (v.to.target) o.target.lerpVectors(v.from.target, v.to.target, e);
-      holo.applyOrbit();
-      if (k >= 1) {
-        viewTween = null;
-        app.save();
-      }
     }
     if (awakeUntil && now > awakeUntil && !speaking) sleep();
     drawRing(now);
@@ -409,11 +388,12 @@ export function createJarvis(app) {
         else if (cmd.action === "zoomOut") to.radius = Math.min(40, o.radius * 1.35);
         else if (cmd.action === "orbitLeft") to.theta += a;
         else if (cmd.action === "orbitRight") to.theta -= a;
-        else if (cmd.action === "orbitUp") to.phi = Math.max(0.3, o.phi - a);
+        else if (cmd.action === "orbitUp") to.phi = Math.max(0.12, o.phi - a);
         else if (cmd.action === "orbitDown") to.phi = Math.min(1.75, o.phi + a);
-        else if (cmd.action === "reset") Object.assign(to, { theta: o.theta - wrap(o.theta), phi: 1.36, radius: 14, target: new THREE.Vector3(0, -0.2, 0) });
-        animateView(to);
-        return say({ zoomIn: "Je me rapproche.", zoomOut: "Vue d'ensemble.", reset: "Vue recentrée." }[cmd.action] ?? "Vue tournée.");
+        const preset = { reset: "reset", front: "front", top: "top", side: "side" }[cmd.action];
+        if (preset) holo.viewPreset(preset);
+        else holo.animateOrbit(to, 450);
+        return say({ zoomIn: "Je me rapproche.", zoomOut: "Vue d'ensemble.", reset: "Vue recentrée.", front: "Vue de face.", top: "Vue de dessus.", side: "Vue de côté." }[cmd.action] ?? "Vue tournée.");
       }
       case "clear": {
         const live = holo.objects.filter((o) => !o.dying);

@@ -90,9 +90,17 @@ l'appareil.
 Sans caméra : glisser = déplacer, clic droit ou Maj = tourner, molette =
 taille (profondeur pendant la prise), Suppr, Ctrl+Z, deux doigts sur un écran
 tactile. **Réglages** : zone de geste, stabilisation (filtre « One Euro »),
-seuil de pincement avec jauge en direct, fond caméra, profondeur, halo.
-**Aimant** : positions sur une grille de 0,25 et angles par pas de 15°. La
-scène est gardée dans le navigateur.
+seuil de pincement avec jauge en direct, fond caméra, profondeur, halo,
+repères au sol. **Aimant** : positions sur une grille de 0,25 et angles par pas
+de 15°. La scène est gardée dans le navigateur.
+
+Pour bien lire la scène : chaque forme pleine a un corps sombre et translucide
+qui masque ce qui est derrière, ses arêtes arrière s'estompent et les objets
+lointains pâlissent. Sous chaque objet, une ligne pointillée descend jusqu'à
+son ombre sur le sol, ce qui donne sa hauteur et sa position. La grille porte
+deux axes et les points cardinaux (N en orange). Sous la palette, la boussole
+montre où regarde la caméra et son inclinaison ; les boutons **Face**,
+**Dessus** et **Côté** y amènent la vue en douceur, et la boussole recentre.
 
 ### Commande vocale « OK Jarvis »
 
@@ -115,7 +123,8 @@ toutes les commandes.
 | « agrandis », « beaucoup plus petit », « taille 200 % » | taille |
 | « en rouge », « mets les tours en vert », « couleur d'origine » | couleur |
 | « sélectionne le cube », « suivant », « duplique », « supprime la sphère », « annule » | objets |
-| « zoome », « tourne la vue à gauche », « recentre », « active l'aimant » | vue et atelier |
+| « vue de dessus », « vue de côté », « vue de face », « zoome », « recentre » | vue |
+| « active l'aimant », « réinitialise », « coupe la caméra » | atelier |
 | « tais-toi », « parle », « arrête d'écouter » | voix |
 
 Sans cible nommée, une commande vise l'objet que la main pointe, sinon l'objet

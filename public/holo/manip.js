@@ -229,6 +229,7 @@ export class Manipulator {
       const o = this.holo.orbit;
       o.radius = d.orbit0.radius / scale;
       o.theta = d.orbit0.theta + angle;
+      this.holo.orbitTween = null;
       this.holo.applyOrbit();
       return;
     }
@@ -310,6 +311,7 @@ export class Manipulator {
     const o = this.holo.orbit;
     o.theta -= dx * k;
     o.phi -= dy * k;
+    this.holo.orbitTween = null;
     this.holo.applyOrbit();
   }
 

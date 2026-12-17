@@ -1,18 +1,59 @@
 // Formes holographiques : chaque forme construit un groupe three.js à partir
-// de trois matériaux partagés par l'objet (remplissage, arêtes, points), pour
+// de matériaux partagés par l'objet (remplissage, arêtes, points, corps), pour
 // que l'état (survol, sélection, prise) change la couleur de tout l'objet.
+//
+// Lisibilité : chaque forme a un « corps » sombre translucide (il voile ce qui
+// est derrière elle) et un éclairage en profondeur : ses arêtes avant brillent,
+// ses arêtes arrière s'estompent, et les objets lointains pâlissent un peu.
 import * as THREE from "three";
+
+// Atténuation en profondeur, partagée par tous les matériaux d'un objet :
+// uNear → uFar pour l'avant / l'arrière de l'objet, uFogNear → uFogFar pour
+// la distance à la caméra (brume).
+const CUE_GLSL = /* glsl */ `
+  uniform float uNear;
+  uniform float uFar;
+  uniform float uFogNear;
+  uniform float uFogFar;
+  varying float vCueDepth;
+  float depthCue() {
+    return mix(1.0, 0.26, smoothstep(uNear, uFar, vCueDepth)) * mix(1.0, 0.16, smoothstep(uFogNear, uFogFar, vCueDepth));
+  }
+`;
+
+export const BODY_OPACITY = 0.62;
+
+export function makeCue() {
+  return { uNear: { value: 0 }, uFar: { value: 1e6 }, uFogNear: { value: 1e6 }, uFogFar: { value: 2e6 } };
+}
+
+// Ajoute l'atténuation en profondeur à un matériau three.js (traits, points).
+export function withCue(mat, cue) {
+  mat.onBeforeCompile = (sh) => {
+    Object.assign(sh.uniforms, cue);
+    sh.vertexShader = sh.vertexShader
+      .replace("void main() {", "varying float vCueDepth;\nvoid main() {")
+      .replace("#include <project_vertex>", "#include <project_vertex>\n\tvCueDepth = -mvPosition.z;");
+    sh.fragmentShader = sh.fragmentShader
+      .replace("void main() {", `${CUE_GLSL}\nvoid main() {`)
+      .replace("#include <opaque_fragment>", "diffuseColor.a *= depthCue();\n\t#include <opaque_fragment>");
+  };
+  return mat;
+}
 
 const holoVertex = /* glsl */ `
   varying vec3 vN;
   varying vec3 vV;
   varying vec3 vW;
+  varying float vCueDepth;
   void main() {
     vec4 wp = modelMatrix * vec4(position, 1.0);
     vW = wp.xyz;
     vN = normalize(mat3(modelMatrix) * normal);
     vV = normalize(cameraPosition - wp.xyz);
-    gl_Position = projectionMatrix * viewMatrix * wp;
+    vec4 mv = viewMatrix * wp;
+    vCueDepth = -mv.z;
+    gl_Position = projectionMatrix * mv;
   }
 `;
 
@@ -24,17 +65,20 @@ const holoFragment = /* glsl */ `
   varying vec3 vN;
   varying vec3 vV;
   varying vec3 vW;
+  ${CUE_GLSL}
   void main() {
     float f = 1.0 - abs(dot(normalize(vN), normalize(vV)));
     f = pow(f, 2.2);
     float scan = 0.72 + 0.28 * sin(vW.y * 26.0 - uTime * 3.0);
     float sweep = smoothstep(0.0, 0.08, fract(vW.y * 0.25 - uTime * 0.35)) * 0.35 + 0.65;
-    float a = (0.04 + f * 0.72) * scan * sweep * uOpacity;
+    float a = (0.04 + f * 0.72) * scan * sweep * uOpacity * depthCue();
+    // Les faces tournées vers l'arrière sont plus discrètes : on lit le volume.
+    if (!gl_FrontFacing) a *= 0.55;
     gl_FragColor = vec4(uColor * (0.55 + uBoost), a);
   }
 `;
 
-export function makeMaterials(color) {
+export function makeMaterials(color, cue = makeCue()) {
   const c = new THREE.Color(color);
   const fill = new THREE.ShaderMaterial({
     uniforms: {
@@ -42,6 +86,7 @@ export function makeMaterials(color) {
       uTime: { value: 0 },
       uOpacity: { value: 1 },
       uBoost: { value: 0 },
+      ...cue,
     },
     vertexShader: holoVertex,
     fragmentShader: holoFragment,
@@ -50,36 +95,59 @@ export function makeMaterials(color) {
     side: THREE.DoubleSide,
     blending: THREE.AdditiveBlending,
   });
-  const line = new THREE.LineBasicMaterial({
-    color: c.clone(),
+  const line = withCue(
+    new THREE.LineBasicMaterial({
+      color: c.clone(),
+      transparent: true,
+      opacity: 0.9,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    }),
+    cue,
+  );
+  const point = withCue(
+    new THREE.PointsMaterial({
+      color: c.clone(),
+      size: 0.09,
+      transparent: true,
+      opacity: 1,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    }),
+    cue,
+  );
+  const dash = withCue(
+    new THREE.LineDashedMaterial({
+      color: c.clone(),
+      dashSize: 0.18,
+      gapSize: 0.12,
+      transparent: true,
+      opacity: 0.7,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+    }),
+    cue,
+  );
+  // Corps sombre : dessiné avant les traits lumineux de l'objet, il voile les
+  // objets placés derrière (on voit qui est devant) et détache la forme du fond.
+  const body = new THREE.MeshBasicMaterial({
+    color: 0x010509,
     transparent: true,
-    opacity: 0.9,
+    opacity: BODY_OPACITY,
     depthWrite: false,
-    blending: THREE.AdditiveBlending,
+    side: THREE.BackSide,
   });
-  const point = new THREE.PointsMaterial({
-    color: c.clone(),
-    size: 0.09,
-    transparent: true,
-    opacity: 1,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-  });
-  const dash = new THREE.LineDashedMaterial({
-    color: c.clone(),
-    dashSize: 0.18,
-    gapSize: 0.12,
-    transparent: true,
-    opacity: 0.7,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-  });
-  return { fill, line, point, dash };
+  return { fill, line, point, dash, body };
 }
 
 function solid(group, geo, m, { fill = true, edges = true, threshold = 15, points = false, wire = false } = {}) {
   const part = new THREE.Group();
-  if (fill) part.add(new THREE.Mesh(geo, m.fill));
+  if (fill) {
+    const body = new THREE.Mesh(geo, m.body);
+    body.userData.body = true;
+    part.add(body);
+    part.add(new THREE.Mesh(geo, m.fill));
+  }
   if (edges) part.add(new THREE.LineSegments(new THREE.EdgesGeometry(geo, threshold), m.line));
   if (wire) part.add(new THREE.LineSegments(new THREE.WireframeGeometry(geo), m.line));
   if (points) part.add(new THREE.Points(geo, m.point));
@@ -318,8 +386,8 @@ export const SHAPES = {
   },
 };
 
-export function buildShape(type, color) {
-  const mats = makeMaterials(color);
+export function buildShape(type, color, cue) {
+  const mats = makeMaterials(color, cue);
   const made = (build[type] || build.cube)(mats);
   return { ...made, mats };
 }

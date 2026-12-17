@@ -182,7 +182,10 @@ export function parsePart(t) {
     const dir = findDirection(t);
     return { type: "view", action: dir === "right" ? "orbitRight" : dir === "up" ? "orbitUp" : dir === "down" ? "orbitDown" : "orbitLeft", angle: angleOf(t) };
   }
-  if (/\b(vue de face|vue par defaut|vue initiale|reinitialise la vue|remets la vue|recadre)\b/.test(t) || /^recentre( la vue| tout| la scene)?$/.test(t)) {
+  if (/\b(vue?|regarde|montre) (de |d |du |par )?(dessus|en haut|au dessus|haut)\b|\bvue (aerienne|plongeante)\b/.test(t)) return { type: "view", action: "top" };
+  if (/\b(vue?|regarde|montre) (de |du |sur le )?(cote|profil)\b|\bde profil\b/.test(t)) return { type: "view", action: "side" };
+  if (/\b(vue?|regarde) de face\b|^de face$/.test(t)) return { type: "view", action: "front" };
+  if (/\b(vue par defaut|vue initiale|reinitialise la vue|remets la vue|recadre)\b/.test(t) || /^recentre( la vue| tout| la scene)?$/.test(t)) {
     return { type: "view", action: "reset" };
   }
 
