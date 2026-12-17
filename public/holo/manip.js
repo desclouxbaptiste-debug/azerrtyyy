@@ -1,0 +1,364 @@
+// Le manipulateur : transforme des « agents » (une main, la souris, un doigt
+// sur l'écran tactile) en actions sur les objets ou sur la vue.
+//   mode "grab"   : pincement / clic gauche / toucher → déplacer
+//   deux "grab"   : agrandir, tourner autour de l'axe de vue, déplacer
+//   mode "rotate" : poing / clic droit → faire pivoter dans les trois axes
+import * as THREE from "three";
+
+const DEPTH_GAIN = 2.2;
+const ROT_GAIN = 1.25 * Math.PI;
+const SNAP_POS = 0.25;
+const SNAP_ANGLE = Math.PI / 12;
+const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+export class Manipulator {
+  constructor(holo, settings, hooks) {
+    this.holo = holo;
+    this.settings = settings;
+    this.hooks = hooks;
+    this.agents = new Map();
+    this.grabs = new Set();
+    this.selected = null;
+    this.hovered = new Set();
+  }
+
+  update(list) {
+    const seen = new Set();
+    for (const a of list) {
+      seen.add(a.id);
+      let st = this.agents.get(a.id);
+      if (!st) {
+        st = { id: a.id, kind: a.kind, mode: "none", x: a.x, y: a.y, size: a.size, roll: a.roll };
+        this.agents.set(a.id, st);
+      }
+      st.lost = Boolean(a.lost);
+      if (a.lost) continue;
+      if (st.mode !== a.mode) {
+        this.end(st);
+        st.mode = a.mode;
+        this.start(st, a);
+      } else if (st.mode === "rotate") {
+        this.applyRotate(st, a);
+      }
+      st.x = a.x;
+      st.y = a.y;
+      st.size = a.size;
+      st.roll = a.roll;
+    }
+    for (const [id, st] of this.agents) {
+      if (!seen.has(id)) {
+        this.end(st);
+        this.agents.delete(id);
+      }
+    }
+    for (const g of this.grabs) this.applyGrab(g);
+    this.updateHover();
+  }
+
+  start(st, a) {
+    if (st.mode === "grab") this.startGrab(st, a);
+    else if (st.mode === "rotate") this.startRotate(st, a);
+  }
+
+  end(st) {
+    if (st.grab) this.endGrab(st);
+    if (st.rot) this.endRotate(st);
+  }
+
+  // ---------- prise ----------
+  startGrab(st, a) {
+    const px = a.x;
+    const py = a.y;
+    st.x = px;
+    st.y = py;
+    st.size = a.size;
+    if (st.kind === "hand") {
+      const ui = this.hooks.uiAt(px, py);
+      if (ui) {
+        if (ui.dataset.shape) {
+          const o = this.hooks.spawn(ui.dataset.shape, px, py);
+          this.grabObject(o, st, true);
+        } else {
+          this.hooks.press(ui);
+          st.grab = { kind: "ui", agents: [st.id] };
+        }
+        return;
+      }
+    }
+    const hit = this.holo.pick(px, py);
+    const singles = [...this.grabs].filter((g) => g.agents.length === 1 && g.agents[0] !== st.id);
+    if (hit) {
+      const pair = singles.find((g) => g.kind === "object" && g.target === hit);
+      if (pair) return this.makeDual(pair, st);
+      return this.grabObject(hit, st);
+    }
+    const objPair = singles.find((g) => g.kind === "object");
+    if (objPair) return this.makeDual(objPair, st);
+    const voidPair = singles.find((g) => g.kind === "void");
+    if (voidPair) return this.makeDual(voidPair, st);
+    const g = { kind: "void", agents: [st.id], lx: px, ly: py };
+    this.grabs.add(g);
+    st.grab = g;
+    if (st.kind !== "hand") this.select(null);
+  }
+
+  grabObject(o, st, fresh = false) {
+    if (!fresh) this.hooks.pushHistory();
+    const g = { kind: "object", target: o, agents: [st.id] };
+    this.initSingle(g, st);
+    this.grabs.add(g);
+    st.grab = g;
+    o.grabbed = true;
+    this.select(o);
+  }
+
+  initSingle(g, st) {
+    if (g.kind === "void") {
+      g.lx = st.x;
+      g.ly = st.y;
+      return;
+    }
+    const p = g.target.position;
+    g.depth0 = this.holo.depthOf(p);
+    g.offset = p.clone().sub(this.holo.pointAt(st.x, st.y, g.depth0));
+    g.size0 = st.size;
+    g.push = 0;
+    g.dual = null;
+  }
+
+  makeDual(g, st) {
+    g.agents.push(st.id);
+    st.grab = g;
+    this.initDual(g);
+  }
+
+  initDual(g) {
+    const [a, b] = g.agents.map((id) => this.agents.get(id));
+    const d = {
+      d0: Math.max(24, Math.hypot(b.x - a.x, b.y - a.y)),
+      a0: Math.atan2(b.y - a.y, b.x - a.x),
+      m0: [(a.x + b.x) / 2, (a.y + b.y) / 2],
+      sizes0: [a.size, b.size],
+      scale: 1,
+      angle: 0,
+    };
+    if (g.kind === "object") {
+      const o = g.target;
+      d.s0 = o.s;
+      d.q0 = o.quaternion.clone();
+      d.depth0 = this.holo.depthOf(o.position);
+      d.offset = o.position.clone().sub(this.holo.pointAt(d.m0[0], d.m0[1], d.depth0));
+    } else {
+      d.orbit0 = { ...this.holo.orbit };
+    }
+    g.dual = d;
+  }
+
+  endGrab(st) {
+    const g = st.grab;
+    st.grab = null;
+    if (!g || g.kind === "ui") return;
+    g.agents = g.agents.filter((id) => id !== st.id);
+    if (g.agents.length === 1) {
+      g.dual = null;
+      if (g.kind === "object" && this.settings.snap) this.snapRotation(g.target);
+      this.initSingle(g, this.agents.get(g.agents[0]));
+      return;
+    }
+    this.grabs.delete(g);
+    if (g.kind === "object") {
+      const o = g.target;
+      o.grabbed = this.isHeld(o);
+      if (this.hooks.trashAt(st.x, st.y)) {
+        this.hooks.remove(o);
+      } else if (this.settings.snap) {
+        this.snapRotation(o);
+      }
+      this.hooks.changed();
+    }
+  }
+
+  isHeld(o) {
+    for (const g of this.grabs) if (g.target === o) return true;
+    for (const st of this.agents.values()) if (st.rot?.target === o) return true;
+    return false;
+  }
+
+  applyGrab(g) {
+    if (g.kind === "ui") return;
+    const sts = g.agents.map((id) => this.agents.get(id)).filter(Boolean);
+    if (!sts.length) return;
+    if (g.dual && sts.length === 2) return this.applyDual(g, sts);
+    const st = sts[0];
+    if (g.kind === "void") {
+      if (st.kind !== "hand") {
+        this.orbitBy(st.x - g.lx, st.y - g.ly);
+      }
+      g.lx = st.x;
+      g.ly = st.y;
+      return;
+    }
+    if (g.target.dying) return;
+    let depth = g.depth0 * Math.exp(g.push);
+    if (this.settings.depth && st.size && g.size0) depth *= Math.exp(this.depthTerm(st.size / g.size0));
+    depth = clamp(depth, 3, 48);
+    const p = this.holo.pointAt(st.x, st.y, depth).addScaledVector(g.offset, depth / g.depth0);
+    if (this.settings.snap) p.set(snap(p.x, SNAP_POS), snap(p.y, SNAP_POS), snap(p.z, SNAP_POS));
+    g.target.position.copy(p);
+  }
+
+  // Changement de taille apparente de la main → profondeur, avec zone morte.
+  depthTerm(ratio) {
+    const r = Math.log(ratio);
+    const dead = 0.035;
+    if (Math.abs(r) < dead) return 0;
+    return (r - Math.sign(r) * dead) * DEPTH_GAIN;
+  }
+
+  applyDual(g, [a, b]) {
+    const d = g.dual;
+    const dist = Math.max(10, Math.hypot(b.x - a.x, b.y - a.y));
+    let scale = dist / d.d0;
+    let angle = wrap(Math.atan2(b.y - a.y, b.x - a.x) - d.a0);
+    const mid = [(a.x + b.x) / 2, (a.y + b.y) / 2];
+    if (this.settings.snap) angle = snap(angle, SNAP_ANGLE);
+    d.scale = scale;
+    d.angle = angle;
+    if (g.kind === "void") {
+      const o = this.holo.orbit;
+      o.radius = d.orbit0.radius / scale;
+      o.theta = d.orbit0.theta + angle;
+      this.holo.applyOrbit();
+      return;
+    }
+    const o = g.target;
+    if (o.dying) return;
+    let s = clamp(d.s0 * scale, 0.15, 12);
+    if (this.settings.snap) s = Math.max(0.15, snap(s, 0.05));
+    o.s = s;
+    d.scale = s / d.s0;
+    const axis = this.holo.axes().forward;
+    o.quaternion.copy(new THREE.Quaternion().setFromAxisAngle(axis, angle).multiply(d.q0));
+    let depth = d.depth0;
+    if (this.settings.depth && a.size && b.size && d.sizes0[0] && d.sizes0[1]) {
+      depth *= Math.exp(this.depthTerm(Math.sqrt((a.size / d.sizes0[0]) * (b.size / d.sizes0[1]))));
+    }
+    depth = clamp(depth, 3, 48);
+    const p = this.holo.pointAt(mid[0], mid[1], depth).addScaledVector(d.offset, depth / d.depth0);
+    if (this.settings.snap) p.set(snap(p.x, SNAP_POS), snap(p.y, SNAP_POS), snap(p.z, SNAP_POS));
+    o.position.copy(p);
+  }
+
+  // Molette pendant une prise à la souris : profondeur.
+  pushDepth(agentId, amount) {
+    const st = this.agents.get(agentId);
+    const g = st?.grab;
+    if (!g || g.kind !== "object" || g.dual) return false;
+    g.push = clamp(g.push + amount, -1.5, 1.5);
+    return true;
+  }
+
+  // ---------- rotation ----------
+  startRotate(st, a) {
+    const hit = this.holo.pick(st.x, st.y) || this.holo.pick(a.x, a.y);
+    st.rot = { target: hit || "camera", lx: a.x, ly: a.y, lroll: a.roll };
+    if (hit) {
+      this.hooks.pushHistory();
+      hit.grabbed = true;
+      this.select(hit);
+    }
+  }
+
+  applyRotate(st, a) {
+    const r = st.rot;
+    if (!r) return;
+    const dx = a.x - r.lx;
+    const dy = a.y - r.ly;
+    let dr = a.roll != null && r.lroll != null ? wrap(a.roll - r.lroll) : 0;
+    if (Math.abs(dr) < 0.006) dr = 0;
+    r.lx = a.x;
+    r.ly = a.y;
+    r.lroll = a.roll;
+    const k = ROT_GAIN / Math.min(this.holo.W, this.holo.H);
+    if (r.target === "camera") {
+      this.orbitBy(dx, dy);
+      return;
+    }
+    const o = r.target;
+    if (o.dying) return;
+    const { right, up, forward } = this.holo.axes();
+    const q = new THREE.Quaternion()
+      .setFromAxisAngle(up, dx * k)
+      .multiply(new THREE.Quaternion().setFromAxisAngle(right, dy * k))
+      .multiply(new THREE.Quaternion().setFromAxisAngle(forward, dr));
+    o.quaternion.premultiply(q).normalize();
+  }
+
+  endRotate(st) {
+    const r = st.rot;
+    st.rot = null;
+    if (r && r.target !== "camera") {
+      r.target.grabbed = this.isHeld(r.target);
+      if (this.settings.snap) this.snapRotation(r.target);
+      this.hooks.changed();
+    }
+  }
+
+  orbitBy(dx, dy) {
+    const k = ROT_GAIN / Math.min(this.holo.W, this.holo.H);
+    const o = this.holo.orbit;
+    o.theta -= dx * k;
+    o.phi -= dy * k;
+    this.holo.applyOrbit();
+  }
+
+  snapRotation(o) {
+    const e = new THREE.Euler().setFromQuaternion(o.quaternion, "YXZ");
+    e.set(snap(e.x, SNAP_ANGLE), snap(e.y, SNAP_ANGLE), snap(e.z, SNAP_ANGLE));
+    o.quaternion.setFromEuler(e);
+  }
+
+  // ---------- survol et sélection ----------
+  updateHover() {
+    const now = new Set();
+    for (const st of this.agents.values()) {
+      if (st.lost || st.mode !== "none") {
+        st.hover = null;
+        continue;
+      }
+      const ui = st.kind === "hand" ? this.hooks.uiAt(st.x, st.y) : null;
+      st.hoverUi = ui;
+      st.hover = ui ? null : this.holo.pick(st.x, st.y);
+      if (st.hover) now.add(st.hover);
+    }
+    for (const o of this.holo.objects) o.hover = now.has(o);
+    this.hovered = now;
+  }
+
+  select(o) {
+    if (this.selected === o) return;
+    if (this.selected) this.selected.selected = false;
+    this.selected = o;
+    if (o) o.selected = true;
+    this.hooks.onSelect(o);
+  }
+
+  // Annule toute prise en cours (annulation, réinitialisation).
+  cancelAll() {
+    for (const st of this.agents.values()) {
+      st.grab = null;
+      st.rot = null;
+    }
+    this.grabs.clear();
+    this.selected = null;
+  }
+
+  activeDuals() {
+    return [...this.grabs].filter((g) => g.dual && g.agents.length === 2);
+  }
+}
+
+function snap(v, step) {
+  return Math.round(v / step) * step;
+}

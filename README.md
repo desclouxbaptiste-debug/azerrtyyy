@@ -63,6 +63,37 @@ Déployez sur [Vercel](https://vercel.com/new) ou tout hébergeur Node.js compat
 Pensez à exécuter `prisma migrate deploy` contre votre base de données de production avant le
 premier déploiement.
 
+## L'atelier holographique (`/holo`)
+
+Des structures 3D holographiques que l'on attrape, déplace, agrandit et fait
+tourner avec les mains, devant la caméra de l'ordinateur. Le suivi des mains
+(MediaPipe) tourne dans le navigateur : l'image de la caméra ne quitte pas
+l'appareil.
+
+- `npm run dev` puis <http://localhost:3000/holo>, ou n'importe quel serveur
+  statique sur `public/holo/` (la caméra exige `https://` ou `localhost`).
+- Code : `public/holo/` (HTML et modules JavaScript, sans étape de build ;
+  three.js et MediaPipe viennent de jsDelivr, le modèle de la main de Google).
+
+| Geste | Effet |
+| --- | --- |
+| Pincer (pouce contre index) sur un objet | l'attraper : il suit la main |
+| En pinçant, avancer / reculer la main | l'éloigner / le rapprocher |
+| Pincer avec les deux mains | écarter = agrandir, tourner comme un volant = rotation |
+| Poing fermé sur un objet | le faire pivoter (déplacer la main, tourner le poignet) |
+| Poing dans le vide | faire tourner toute la scène |
+| Deux mains pincées dans le vide | zoomer et tourner la vue |
+| V maintenu / pouce vers le bas maintenu | dupliquer / supprimer l'objet visé |
+| Pincer une forme de la palette, ou un bouton | créer la forme déjà en main, appuyer |
+| Lâcher un objet sur la corbeille | le supprimer |
+
+Sans caméra : glisser = déplacer, clic droit ou Maj = tourner, molette =
+taille (profondeur pendant la prise), Suppr, Ctrl+Z, deux doigts sur un écran
+tactile. **Réglages** : zone de geste, stabilisation (filtre « One Euro »),
+seuil de pincement avec jauge en direct, fond caméra, profondeur, halo.
+**Aimant** : positions sur une grille de 0,25 et angles par pas de 15°. La
+scène est gardée dans le navigateur.
+
 ## Le Bureau de Claude (`/bureau`)
 
 Un bureau en pixel art pour regarder Claude et ses agents travailler :
