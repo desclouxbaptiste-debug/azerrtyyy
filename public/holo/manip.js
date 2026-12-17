@@ -9,6 +9,13 @@ const DEPTH_GAIN = 2.2;
 const ROT_GAIN = 1.25 * Math.PI;
 const SNAP_POS = 0.25;
 const SNAP_ANGLE = Math.PI / 12;
+// Au lâcher, les doigts qui s'ouvrent déplacent un peu le point de pincement :
+// l'objet revient où il était quand ils ont commencé à s'écarter (ou, à défaut,
+// 150 ms plus tôt), sauf si la main bougeait franchement.
+const REWIND_MS = 150;
+const OPENING_MAX_MS = 500;
+const REWIND_MAX_PX = 90;
+const HAND_MAGNET = 72;
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -33,6 +40,7 @@ export class Manipulator {
         this.agents.set(a.id, st);
       }
       st.lost = Boolean(a.lost);
+      st.openSince = a.openSince ?? null;
       if (a.lost) continue;
       if (st.mode !== a.mode) {
         this.end(st);
@@ -86,7 +94,7 @@ export class Manipulator {
         return;
       }
     }
-    const hit = this.holo.pick(px, py);
+    const hit = this.holo.pick(px, py, st.kind === "hand" ? HAND_MAGNET : 36);
     const singles = [...this.grabs].filter((g) => g.agents.length === 1 && g.agents[0] !== st.id);
     if (hit) {
       const pair = singles.find((g) => g.kind === "object" && g.target === hit);
@@ -125,6 +133,7 @@ export class Manipulator {
     g.size0 = st.size;
     g.push = 0;
     g.dual = null;
+    g.trail = [];
   }
 
   makeDual(g, st) {
@@ -169,6 +178,7 @@ export class Manipulator {
     this.grabs.delete(g);
     if (g.kind === "object") {
       const o = g.target;
+      if (st.kind === "hand") this.rewind(g, st);
       o.grabbed = this.isHeld(o);
       if (this.hooks.trashAt(st.x, st.y)) {
         this.hooks.remove(o);
@@ -177,6 +187,19 @@ export class Manipulator {
       }
       this.hooks.changed();
     }
+  }
+
+  rewind(g, st) {
+    const trail = g.trail;
+    if (!trail?.length) return;
+    const now = performance.now();
+    const opening = st.openSince != null && now - st.openSince < OPENING_MAX_MS;
+    const cut = opening ? st.openSince - 30 : now - REWIND_MS;
+    const last = trail[trail.length - 1];
+    let back = trail[0];
+    for (const s of trail) if (s.t <= cut) back = s;
+    if (Math.hypot(last.x - back.x, last.y - back.y) > REWIND_MAX_PX) return;
+    g.target.position.copy(back.p);
   }
 
   isHeld(o) {
@@ -206,6 +229,11 @@ export class Manipulator {
     const p = this.holo.pointAt(st.x, st.y, depth).addScaledVector(g.offset, depth / g.depth0);
     if (this.settings.snap) p.set(snap(p.x, SNAP_POS), snap(p.y, SNAP_POS), snap(p.z, SNAP_POS));
     g.target.position.copy(p);
+    if (st.kind === "hand") {
+      const now = performance.now();
+      g.trail.push({ t: now, x: st.x, y: st.y, p: p.clone() });
+      while (g.trail.length > 2 && g.trail[1].t < now - OPENING_MAX_MS - 100) g.trail.shift();
+    }
   }
 
   // Changement de taille apparente de la main → profondeur, avec zone morte.

@@ -35,12 +35,14 @@ import { createJarvis } from "./jarvis.js";
     stab: 0.6,
     pinchOn: 0.36,
     video: 0.4,
-    depth: true,
+    depth: false, // pincer = déplacer à plat ; la profondeur avec la main est une option
     bloom: true,
     snap: false,
     help: true,
     markers: true, // repères au sol sous chaque objet
     micOn: null, // null : jamais choisi ; false : coupé exprès
+    camOk: false, // caméra déjà obtenue une fois (pour repérer une autorisation oubliée)
+    micOk: false, // micro déjà obtenu une fois
     okJarvis: true, // n'obéir qu'après « OK Jarvis »
     talk: true,
     wake: "Jarvis",
@@ -52,7 +54,11 @@ import { createJarvis } from "./jarvis.js";
     { type: "tower", p: [3.7, -0.1, 0], q: [0, 0, 0, 1], s: 0.85 },
   ];
 
-  const settings = { ...DEFAULT_SETTINGS, ...store.get("holo.settings.v1", {}) };
+  const storedSettings = store.get("holo.settings.v1", {});
+  const settings = { ...DEFAULT_SETTINGS, ...storedSettings };
+  // Version 2 : la profondeur avec la main n'est plus active d'office.
+  if ((storedSettings.v ?? 1) < 2) settings.depth = false;
+  settings.v = 2;
   delete settings.voice; // anciens réglages de la voix
   delete settings.requireWake;
   Object.defineProperty(settings, "smooth", { get: () => 2.5 - 2.2 * settings.stab, enumerable: false });
@@ -198,6 +204,7 @@ import { createJarvis } from "./jarvis.js";
         mode: tr.state === "pinch" ? "grab" : fist ? "rotate" : "none",
         size: tr.size,
         roll: Math.atan2(m[1] - w[1], m[0] - w[0]),
+        openSince: tr.openSince,
         lost: tr.lost,
       };
     });
@@ -273,16 +280,23 @@ import { createJarvis } from "./jarvis.js";
     return `Le suivi des mains n'a pas pu démarrer (${e?.message || e}). Vérifie ta connexion puis réessaie.`;
   }
 
-  async function startCamera() {
-    if (camOn) return;
+  // withMic : la voix démarre au même clic. On demande alors caméra et micro
+  // ensemble, pour une seule fenêtre d'autorisation au lieu de deux.
+  async function startCamera(withMic = false) {
+    const micNext = () => withMic && jarvis?.start();
+    if (camOn) return micNext();
     startEl.hidden = false;
     if (!window.isSecureContext) {
+      micNext();
       return msg("La caméra ne marche que sur une adresse sécurisée : https://… ou http://localhost.", true);
     }
-    if (!navigator.mediaDevices?.getUserMedia) return msg("Ce navigateur ne donne pas accès à la caméra.", true);
+    if (!navigator.mediaDevices?.getUserMedia) {
+      micNext();
+      return msg("Ce navigateur ne donne pas accès à la caméra.", true);
+    }
     startBtn.disabled = true;
     bar.hidden = false;
-    msg("Autorise la caméra dans la fenêtre du navigateur…");
+    msg(withMic ? "Autorise la caméra et le micro dans la fenêtre du navigateur…" : "Autorise la caméra dans la fenêtre du navigateur…");
     tracker ??= new HandTracker();
     trackerReady ??= tracker
       .init((text, frac) => {
@@ -294,11 +308,23 @@ import { createJarvis } from "./jarvis.js";
         tracker = null;
         throw e;
       });
+    const cam = { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } };
     try {
-      stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } },
-        audio: false,
-      });
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: cam, audio: withMic });
+      } catch (e) {
+        if (!withMic) throw e;
+        // Pas de micro branché, ou micro refusé : la caméra seule.
+        stream = await navigator.mediaDevices.getUserMedia({ video: cam, audio: false });
+      }
+      // Le son n'était demandé que pour l'autorisation : la reconnaissance
+      // vocale ouvre le micro elle-même.
+      for (const t of stream.getAudioTracks()) {
+        t.stop();
+        stream.removeTrack(t);
+      }
+      micNext();
+      settings.camOk = true;
       video.srcObject = stream;
       await video.play();
       msg("Chargement du suivi des mains…");
@@ -307,6 +333,7 @@ import { createJarvis } from "./jarvis.js";
       stopStream();
       startBtn.disabled = false;
       bar.hidden = true;
+      if (!jarvis?.state().wanted) micNext();
       return msg(explain(e), true);
     }
     startBtn.disabled = false;
@@ -347,8 +374,9 @@ import { createJarvis } from "./jarvis.js";
     }
   }
   startBtn.addEventListener("click", () => {
-    startVoiceFromCard();
-    startCamera();
+    const voice = $("start-voice").checked && jarvis?.supported;
+    if (!voice) jarvis?.stop();
+    startCamera(voice && !jarvis.state().wanted);
   });
   $("btn-mouse").addEventListener("click", () => {
     startVoiceFromCard();
@@ -461,12 +489,12 @@ import { createJarvis } from "./jarvis.js";
   }
 
   let toastTimer = 0;
-  function toast(text) {
+  function toast(text, ms = 2200) {
     const t = $("toast");
     t.textContent = text;
     t.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+    toastTimer = setTimeout(() => t.classList.remove("show"), ms);
   }
 
   addEventListener("keydown", (e) => {
@@ -974,11 +1002,28 @@ import { createJarvis } from "./jarvis.js";
   $("start-voice-row").hidden = !jarvis.supported;
   requestAnimationFrame(frame);
 
-  // Caméra déjà autorisée lors d'une visite précédente : on la rallume tout de suite.
-  navigator.permissions
-    ?.query({ name: "camera" })
-    .then((p) => p.state === "granted" && startCamera())
-    .catch(() => {});
+  // Visites suivantes : ce que le navigateur a gardé comme autorisé se rallume
+  // tout seul, sans clic. La voix allumée la dernière fois redémarre aussi
+  // (le navigateur redemande l'accord s'il ne l'a pas gardé).
+  const permission = (name) =>
+    navigator.permissions
+      ? navigator.permissions.query({ name }).then(
+          (p) => p.state,
+          () => "unknown",
+        )
+      : Promise.resolve("unknown");
+  Promise.all([permission("camera"), permission("microphone")]).then(([cam, mic]) => {
+    const voice = jarvis.supported && settings.micOn !== false && !jarvis.state().wanted;
+    const camReady = cam === "granted" ? startCamera() : null;
+    if (voice && (mic === "granted" || (mic === "prompt" && settings.micOn === true && cam === "granted"))) jarvis.start();
+    // Autorisation donnée la dernière fois mais pas gardée (« cette fois » seulement) :
+    // on explique quoi choisir, sur l'accueil ou, s'il s'efface, en message.
+    const forgot = (cam === "prompt" && settings.camOk) || (mic === "prompt" && settings.micOk && settings.micOn !== false);
+    if (forgot) {
+      $("start-tip").hidden = false;
+      camReady?.then(() => camOn && toast("Pour ne plus avoir à autoriser le micro : quand le navigateur le demande, autorise-le pour ce site (pas seulement cette fois).", 9000));
+    }
+  });
 
   // Outil de test : mains simulées (mêmes données que MediaPipe) et état de la scène.
   window.holoDebug = {

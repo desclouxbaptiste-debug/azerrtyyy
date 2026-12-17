@@ -52,6 +52,10 @@ export function createJarvis(app) {
     onState(s, m = "") {
       state = s;
       stateMsg = m;
+      if (s === "listening" && !settings.micOk) {
+        settings.micOk = true;
+        app.persist();
+      }
       if (s === "error" && !engine.wanted) {
         settings.micOn = false;
         app.persist();
@@ -107,7 +111,11 @@ export function createJarvis(app) {
 
   // Petit bip montant au réveil (le son n'est permis qu'après un premier
   // clic ou une touche dans la page).
+  // Le navigateur ne joue aucun son (bip, réponses parlées) avant un premier
+  // clic ou une touche dans la page : sans ce geste, on attend.
+  const mustClick = () => settings.talk && navigator.userActivation && !navigator.userActivation.hasBeenActive;
   function unlockAudio() {
+    if (navigator.userActivation && !navigator.userActivation.isActive) return;
     try {
       audio ??= new (window.AudioContext || window.webkitAudioContext)();
       if (audio.state === "suspended") audio.resume();
@@ -115,8 +123,12 @@ export function createJarvis(app) {
       audio = null;
     }
   }
-  addEventListener("pointerdown", unlockAudio, true);
-  addEventListener("keydown", unlockAudio, true);
+  const onGesture = () => {
+    unlockAudio();
+    render();
+  };
+  addEventListener("pointerdown", onGesture, true);
+  addEventListener("keydown", onGesture, true);
   function chime() {
     const now = performance.now();
     if (now - lastChime < 1500 || !audio || audio.state !== "running") return;
@@ -166,7 +178,7 @@ export function createJarvis(app) {
     } else if (speaking) {
       stateEl.textContent = "Jarvis répond…";
     } else if (asleep()) {
-      stateEl.textContent = `En veille · dis « ${wakeLabel()} »`;
+      stateEl.textContent = `En veille · dis « ${wakeLabel()} »${mustClick() ? " · clique une fois dans la page pour entendre ses réponses" : ""}`;
     } else {
       stateEl.textContent = "Je t'écoute…";
     }
@@ -682,14 +694,8 @@ export function createJarvis(app) {
   }
   syncWake();
 
-  // Micro déjà autorisé (et pas coupé exprès la dernière fois) : Jarvis
-  // se met tout de suite en veille, prêt à entendre « OK Jarvis ».
-  if (settings.micOn !== false && VoiceEngine.supported) {
-    navigator.permissions
-      ?.query({ name: "microphone" })
-      .then((p) => p.state === "granted" && !engine.wanted && start())
-      .catch(() => {});
-  }
+  // Le démarrage automatique (micro déjà autorisé) se fait dans main.js,
+  // avec celui de la caméra.
   render();
 
   return {

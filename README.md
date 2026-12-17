@@ -77,8 +77,8 @@ l'appareil.
 
 | Geste | Effet |
 | --- | --- |
-| Pincer (pouce contre index) sur un objet | l'attraper : il suit la main |
-| En pinçant, avancer / reculer la main | l'éloigner / le rapprocher |
+| Pincer (pouce contre index) sur un objet | l'attraper : il suit la main, à plat ; ouvrir les doigts le pose |
+| En pinçant, avancer / reculer la main (option des réglages) | l'éloigner / le rapprocher |
 | Pincer avec les deux mains | écarter = agrandir, tourner comme un volant = rotation |
 | Poing fermé sur un objet | le faire pivoter (déplacer la main, tourner le poignet) |
 | Poing dans le vide | faire tourner toute la scène |
@@ -90,8 +90,10 @@ l'appareil.
 Sans caméra : glisser = déplacer, clic droit ou Maj = tourner, molette =
 taille (profondeur pendant la prise), Suppr, Ctrl+Z, deux doigts sur un écran
 tactile. **Réglages** : zone de geste, stabilisation (filtre « One Euro »),
-seuil de pincement avec jauge en direct, fond caméra, profondeur, halo,
-repères au sol. **Aimant** : positions sur une grille de 0,25 et angles par pas
+seuil de pincement avec jauge en direct, fond caméra, profondeur avec la main
+(coupée d'office : pincer déplace à plat), halo, repères au sol. Au lâcher,
+l'objet reste où il était quand les doigts ont commencé à s'ouvrir, et
+replier les autres doigts pendant une prise ne la change pas en rotation. **Aimant** : positions sur une grille de 0,25 et angles par pas
 de 15°. La scène est gardée dans le navigateur.
 
 Pour bien lire la scène : chaque forme pleine a un corps sombre et translucide
@@ -104,8 +106,13 @@ montre où regarde la caméra et son inclinaison ; les boutons **Face**,
 
 ### Commande vocale « OK Jarvis »
 
-Le micro s'allume avec la case « OK Jarvis » de l'écran d'accueil, puis tout
-seul aux visites suivantes (une fois le micro autorisé). L'atelier reste en
+Le micro s'allume avec la case « OK Jarvis » de l'écran d'accueil : le
+navigateur demande alors caméra et micro en une seule fois. Aux visites
+suivantes, tout se rallume sans clic si le navigateur a gardé l'autorisation
+(l'autoriser pour le site, pas seulement « cette fois » ; l'accueil le
+rappelle sinon). Aucun site ne peut allumer le micro sans cet accord donné au
+moins une fois. Le bip et les réponses parlées attendent un premier clic ou
+une touche dans la page : c'est une règle des navigateurs. L'atelier reste en
 **veille** : il n'obéit et n'affiche rien tant qu'on ne dit pas « OK Jarvis ».
 Au réveil, un bip et l'anneau qui s'allume ; on donne la commande dans la
 foulée, ou d'une traite (« OK Jarvis, crée un cube et mets-le en rouge »). Il

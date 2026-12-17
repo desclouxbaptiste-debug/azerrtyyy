@@ -248,21 +248,26 @@ export class HandSet {
     const g = tr.gesture;
     const modelFist = g?.name === "Closed_Fist" && g.score > 0.55;
     const fistNow = (ci < 1.0 && cm < 1.1 && cr < 1.1 && cp < 1.15) || (modelFist && ci < 1.15);
-    const fistStrict = ci < 0.95 && cm < 1.05 && cr < 1.05 && cp < 1.1;
     const fistHold = (ci < 1.15 && cm < 1.25 && cr < 1.25 && cp < 1.3) || modelFist;
     const pinchNow = tr.pinchRatio < s.pinchOn && ci > 0.95;
     const release = tr.pinchRatio > s.pinchOn * 1.4;
+    // Instant où le pouce et l'index commencent à s'écarter : au lâcher, l'objet
+    // revient où il était à ce moment-là.
+    if (tr.pinchRatio > s.pinchOn) tr.openSince ??= now;
+    else tr.openSince = null;
     const span = s.pinchOn * 2.2 - s.pinchOn;
     tr.pinchStrength = Math.min(1, Math.max(0, (s.pinchOn * 2.2 - tr.pinchRatio) / span));
 
     let want = tr.state;
     let delay = 0;
     if (tr.state === "idle") {
-      if (fistNow) [want, delay] = ["fist", 110];
-      else if (pinchNow) [want, delay] = ["pinch", 30];
+      // Pouce contre index : c'est une prise, même si les autres doigts sont repliés.
+      if (pinchNow) [want, delay] = ["pinch", 30];
+      else if (fistNow) [want, delay] = ["fist", 110];
     } else if (tr.state === "pinch") {
-      if (fistStrict) [want, delay] = ["fist", 260];
-      else if (release) [want, delay] = ["idle", 60];
+      // Tant que le pouce et l'index se touchent, c'est une prise : replier les
+      // autres doigts ne la change pas en poing (donc pas de rotation surprise).
+      if (release) [want, delay] = ["idle", 60];
     } else if (tr.state === "fist" && !fistHold) {
       [want, delay] = [pinchNow ? "pinch" : "idle", 140];
     }

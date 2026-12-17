@@ -876,6 +876,19 @@ input[type="checkbox"] {
   color: #ffb4b4;
 }
 
+.start .tip {
+  margin-top: 6px;
+  text-align: left;
+  padding: 8px 10px;
+  border-left: 2px solid var(--accent);
+  background: rgba(255, 154, 60, 0.08);
+  color: var(--ink);
+}
+
+.start .tip b {
+  color: var(--accent);
+}
+
 /* ---------- message flottant ---------- */
 .toast {
   position: fixed;
