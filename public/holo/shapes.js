@@ -277,34 +277,42 @@ const build = {
 // Icônes de la palette : dessins au trait, 24 × 24.
 export const SHAPES = {
   cube: {
+    g: "m",
     label: "Cube",
     icon: '<path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M12 12 21 7M12 12 3 7M12 12v10"/>',
   },
   geo: {
+    g: "f",
     label: "Sphère",
     icon: '<circle cx="12" cy="12" r="9"/><path d="M12 3 5 9l2 9h10l2-9z"/><path d="M5 9h14M7 18l5-15 5 15"/>',
   },
   reactor: {
+    g: "m",
     label: "Réacteur",
     icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 4.5v3M12 16.5v3M4.5 12h3M16.5 12h3M6.7 6.7l2.1 2.1M15.2 15.2l2.1 2.1M6.7 17.3l2.1-2.1M15.2 8.8l2.1-2.1"/>',
   },
   tower: {
+    g: "f",
     label: "Tour",
     icon: '<path d="M4 21h16"/><path d="M6 21V11h12v10"/><path d="M8 11V6h8v5"/><path d="M10 6V3h4v3"/><path d="M6 15h12M6 18h12"/>',
   },
   helix: {
+    g: "f",
     label: "Hélice",
     icon: '<path d="M7 2c0 5 10 5 10 10S7 17 7 22"/><path d="M17 2c0 5-10 5-10 10s10 5 10 10"/><path d="M8.5 5h7M8.5 19h7M9 12h6"/>',
   },
   knot: {
+    g: "m",
     label: "Nœud",
     icon: '<path d="M12 4c4 0 7 3 5 7s-8 4-10 1 1-8 5-8z"/><path d="M8 13c-3 3-2 7 2 7s8-4 7-7"/>',
   },
   pyramid: {
+    g: "f",
     label: "Pyramide",
     icon: '<path d="M12 2 3 19h18z"/><path d="M12 2l3 17"/><path d="M3 19l9-4 9 4"/>',
   },
   gear: {
+    g: "m",
     label: "Engrenage",
     icon: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/><circle cx="12" cy="12" r="7"/>',
   },

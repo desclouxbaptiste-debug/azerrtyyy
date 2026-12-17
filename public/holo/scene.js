@@ -16,6 +16,7 @@ export const COLORS = {
 };
 
 const BG = new THREE.Color("#02070d");
+const WHITE = new THREE.Color("#ffffff");
 
 let nextId = 1;
 
@@ -38,6 +39,10 @@ export class HoloObject {
     this.selected = false;
     this.grabbed = false;
     this.color = COLORS.base.clone();
+    this.base = COLORS.base.clone();
+    this.hue = null;
+    this.spin = 0;
+    this._target = new THREE.Color();
     const box = new THREE.Box3().setFromObject(this.group);
     const sphere = box.getBoundingSphere(new THREE.Sphere());
     this.group.position.sub(sphere.center);
@@ -64,7 +69,17 @@ export class HoloObject {
       grow *= 1 + d * 0.6;
     }
     this.root.scale.setScalar(this.s * grow);
-    const target = this.grabbed ? COLORS.grabbed : this.selected ? COLORS.selected : this.hover ? COLORS.hover : COLORS.base;
+    // Couleur propre de l'objet ; un objet resté cyan passe à l'orange quand on
+    // le tient ou le sélectionne, un objet coloré s'éclaircit seulement.
+    const target = this._target.copy(this.base);
+    if (this.grabbed) {
+      if (this.hue) target.lerp(WHITE, 0.3);
+      else target.copy(COLORS.grabbed);
+    } else if (this.selected) {
+      if (!this.hue) target.copy(COLORS.selected);
+    } else if (this.hover) {
+      target.lerp(WHITE, this.hue ? 0.35 : 0.6);
+    }
     this.color.lerp(target, 0.25);
     const boost = this.grabbed ? 0.25 : this.hover ? 0.2 : this.selected ? 0.08 : 0;
     const { fill, line, point, dash } = this.mats;
@@ -81,6 +96,12 @@ export class HoloObject {
     if (this.tick) this.tick(t);
   }
 
+  setColor(hex) {
+    const c = new THREE.Color(hex);
+    this.hue = c.equals(COLORS.base) ? null : `#${c.getHexString()}`;
+    this.base.copy(c);
+  }
+
   worldRadius() {
     return this.radius * this.s;
   }
@@ -94,7 +115,10 @@ export class HoloObject {
   serialize() {
     const p = this.position;
     const q = this.quaternion;
-    return { type: this.type, n: this.name, p: [p.x, p.y, p.z], q: [q.x, q.y, q.z, q.w], s: this.s };
+    const d = { type: this.type, n: this.name, p: [p.x, p.y, p.z], q: [q.x, q.y, q.z, q.w], s: this.s };
+    if (this.hue) d.c = this.hue;
+    if (this.spin) d.w = this.spin;
+    return d;
   }
 }
 
@@ -415,6 +439,8 @@ export class HoloScene {
       o.quaternion.fromArray(data.q);
       o.s = data.s;
       if (data.n) o.name = data.n;
+      if (data.c) o.setColor(data.c);
+      if (data.w) o.spin = data.w;
       o.born = performance.now() - (data.instant ? 1000 : 0);
     }
     this.objects.push(o);

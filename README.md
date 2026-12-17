@@ -94,6 +94,38 @@ seuil de pincement avec jauge en direct, fond caméra, profondeur, halo.
 **Aimant** : positions sur une grille de 0,25 et angles par pas de 15°. La
 scène est gardée dans le navigateur.
 
+### Commande vocale « Jarvis »
+
+Bouton **Voix** (ou touche V) : l'atelier écoute en continu, en français, et
+répond à voix haute. On parle normalement, on peut enchaîner (« crée un cube et
+mets-le en rouge ») et commencer par « Jarvis ». Le bouton liste à droite du
+panneau vocal ouvre toutes les commandes.
+
+| Exemple | Effet |
+| --- | --- |
+| « crée un cube », « ajoute trois sphères » | créer des formes |
+| « à gauche », « monte-le », « un peu plus loin », « au centre » | déplacer |
+| « tourne à droite », « un quart de tour », « retourne-le », « redresse-le » | tourner |
+| « fais-le tourner », « stop » | rotation continue |
+| « agrandis », « beaucoup plus petit », « taille 200 % » | taille |
+| « en rouge », « mets les tours en vert », « couleur d'origine » | couleur |
+| « sélectionne le cube », « suivant », « duplique », « supprime la sphère », « annule » | objets |
+| « zoome », « tourne la vue à gauche », « recentre », « active l'aimant » | vue et atelier |
+| « tais-toi », « parle », « arrête d'écouter » | voix |
+
+Sans cible nommée, une commande vise l'objet que la main pointe, sinon l'objet
+sélectionné, sinon le dernier créé ; « les » vise tout ce que la phrase vient de
+créer. Une phrase entière s'annule d'un coup. **Réglages** : réponses à voix
+haute, mot d'appel obligatoire (et lequel), voix des réponses. Avec le mot
+d'appel obligatoire, « Jarvis » seul ouvre une fenêtre de quelques secondes
+pour parler sans le répéter.
+
+La reconnaissance vocale est celle du navigateur (Web Speech API) : Chrome,
+Edge et Safari, pas Firefox. Chez Chrome, le son part vers les serveurs de
+Google pour être transcrit ; le suivi des mains, lui, reste sur l'appareil.
+Code : `jarvis.js` (exécution), `voice-commands.js` (compréhension des
+phrases), `voice.js` (micro et synthèse vocale).
+
 ## Le Bureau de Claude (`/bureau`)
 
 Un bureau en pixel art pour regarder Claude et ses agents travailler :

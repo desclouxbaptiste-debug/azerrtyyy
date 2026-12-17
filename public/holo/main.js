@@ -5,6 +5,7 @@ import { HoloScene } from "./scene.js";
 import { SHAPES } from "./shapes.js";
 import { HandTracker, HandSet, HAND_LINKS } from "./hands.js";
 import { Manipulator } from "./manip.js";
+import { createJarvis } from "./jarvis.js";
 
 {
   const $ = (id) => document.getElementById(id);
@@ -29,7 +30,21 @@ import { Manipulator } from "./manip.js";
   const CYAN = "#38d9ff";
   const ORANGE = "#ff9a3c";
   const HAND_NAMES = { Left: "Main gauche", Right: "Main droite" };
-  const DEFAULT_SETTINGS = { zoom: 1.35, stab: 0.6, pinchOn: 0.36, video: 0.4, depth: true, bloom: true, snap: false, help: true };
+  const DEFAULT_SETTINGS = {
+    zoom: 1.35,
+    stab: 0.6,
+    pinchOn: 0.36,
+    video: 0.4,
+    depth: true,
+    bloom: true,
+    snap: false,
+    help: true,
+    voice: false,
+    talk: true,
+    wake: "Jarvis",
+    requireWake: false,
+    voiceName: "",
+  };
   const DEFAULT_SCENE = [
     { type: "reactor", p: [-3.7, 0.4, 0], q: [0, 0, 0, 1], s: 0.85 },
     { type: "geo", p: [0, 0.3, 0], q: [0, 0, 0, 1], s: 1.05 },
@@ -59,6 +74,7 @@ import { Manipulator } from "./manip.js";
   const history = [];
   const pointers = new Map();
   let mouseId = null;
+  let jarvis = null;
 
   // ---------- historique et sauvegarde ----------
   const snapshot = () => holo.serialize();
@@ -76,12 +92,24 @@ import { Manipulator } from "./manip.js";
     store.set("holo.scene.v1", { objects: holo.serialize(), orbit: { theta: o.theta, phi: o.phi, radius: o.radius } });
   }
   function undo() {
-    if (!history.length) return toast("Rien à annuler");
+    if (!history.length) {
+      toast("Rien à annuler");
+      return false;
+    }
     manip.cancelAll();
     holo.load(history.pop());
     onSelect(null);
     save();
     toast("Annulé");
+    return true;
+  }
+
+  function resetScene() {
+    manip.cancelAll();
+    holo.load(DEFAULT_SCENE);
+    holo.resetView();
+    onSelect(null);
+    save();
   }
 
   // ---------- manipulateur ----------
@@ -331,11 +359,7 @@ import { Manipulator } from "./manip.js";
   });
   $("btn-reset").addEventListener("click", () => {
     pushHistory();
-    manip.cancelAll();
-    holo.load(DEFAULT_SCENE);
-    holo.resetView();
-    onSelect(null);
-    save();
+    resetScene();
     toast("Scène réinitialisée · Annuler pour revenir");
   });
   $("btn-snap").addEventListener("click", () => {
@@ -347,14 +371,22 @@ import { Manipulator } from "./manip.js";
     settings.help = !settings.help;
     applySettings();
   });
+  // Panneaux de droite (réglages, commandes vocales) : un seul ouvert à la fois,
+  // l'inspecteur s'efface pendant ce temps.
   const settingsEl = $("settings");
-  const toggleSettings = (open = settingsEl.hidden) => {
-    settingsEl.hidden = !open;
-    $("btn-settings").setAttribute("aria-expanded", String(open));
-    $("inspector").style.visibility = open ? "hidden" : "";
-  };
+  const voiceHelpEl = $("voice-help");
+  function showPanel(el, open) {
+    for (const p of [settingsEl, voiceHelpEl]) p.hidden = p === el ? !open : true;
+    $("btn-settings").setAttribute("aria-expanded", String(!settingsEl.hidden));
+    $("btn-voice-help").setAttribute("aria-expanded", String(!voiceHelpEl.hidden));
+    $("inspector").style.visibility = settingsEl.hidden && voiceHelpEl.hidden ? "" : "hidden";
+  }
+  const toggleSettings = (open = settingsEl.hidden) => showPanel(settingsEl, open);
+  const openVoiceHelp = (open = voiceHelpEl.hidden) => showPanel(voiceHelpEl, open);
   $("btn-settings").addEventListener("click", () => toggleSettings());
   $("btn-close-settings").addEventListener("click", () => toggleSettings(false));
+  $("btn-voice-help").addEventListener("click", () => openVoiceHelp());
+  $("btn-close-voice-help").addEventListener("click", () => openVoiceHelp(false));
   $("btn-dup").addEventListener("click", () => manip.selected && duplicate(manip.selected));
   $("btn-del").addEventListener("click", () => manip.selected && removeObject(manip.selected));
 
@@ -392,6 +424,8 @@ import { Manipulator } from "./manip.js";
     $("btn-snap").setAttribute("aria-pressed", String(settings.snap));
     $("btn-help").setAttribute("aria-pressed", String(settings.help));
     $("guide").hidden = !settings.help;
+    $("set-talk").checked = settings.talk;
+    $("set-wake").checked = settings.requireWake;
     updateView();
     store.set("holo.settings.v1", { ...settings });
   }
@@ -411,7 +445,7 @@ import { Manipulator } from "./manip.js";
   }
 
   addEventListener("keydown", (e) => {
-    if (e.target.closest?.("input")) return;
+    if (e.target.closest?.("input, select, textarea")) return;
     const k = e.key.toLowerCase();
     if ((e.ctrlKey || e.metaKey) && k === "z") {
       e.preventDefault();
@@ -421,8 +455,10 @@ import { Manipulator } from "./manip.js";
     } else if (k === "d" && !e.ctrlKey && !e.metaKey && manip.selected) {
       duplicate(manip.selected);
     } else if (k === "escape") {
-      toggleSettings(false);
+      showPanel(null, false);
       manip.select(null);
+    } else if (k === "v" && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      jarvis?.toggle();
     } else if (k === "h") {
       settings.help = !settings.help;
       applySettings();
@@ -437,6 +473,8 @@ import { Manipulator } from "./manip.js";
     hud.height = Math.round(H * dpr);
     holo.resize(W, H);
     updateView();
+    // Hauteur réelle de la barre du haut (elle passe sur deux lignes sur téléphone).
+    document.documentElement.style.setProperty("--top-h", `${Math.round(document.querySelector(".top").getBoundingClientRect().bottom)}px`);
   }
   addEventListener("resize", resize);
   addEventListener("pagehide", saveNow);
@@ -487,7 +525,9 @@ import { Manipulator } from "./manip.js";
       ctx.lineTo(cx, cy + sy * L);
     }
     ctx.stroke();
-    const left = x1 + 150 > W - 280;
+    // Étiquette du côté où il y a la place (la colonne de droite est occupée sur grand écran).
+    const roomRight = W - (W > 760 ? 280 : 12) - x1;
+    const left = roomRight < 150 && x0 - 12 > roomRight;
     const sx = left ? -1 : 1;
     const ax = left ? x0 : x1;
     ctx.lineWidth = 1;
@@ -496,9 +536,13 @@ import { Manipulator } from "./manip.js";
     ctx.lineTo(ax + sx * 14, y0 - 14);
     ctx.lineTo(ax + sx * 110, y0 - 14);
     ctx.stroke();
-    const tx = ax + sx * 16;
+    const size = `Taille ${Math.round(o.s * 100)} %`;
+    ctx.font = "500 13px 'Chakra Petch', system-ui, sans-serif";
+    const tw = Math.max(ctx.measureText(o.name).width, ctx.measureText(size).width) + 12;
+    // Le texte reste toujours dans l'écran, quitte à chevaucher le cadre.
+    const tx = left ? Math.max(ax - 16, tw) : Math.min(ax + 16, W - tw);
     label(o.name, tx, y0 - 20, "#ffd9b3", left ? "right" : "left");
-    label(`Taille ${Math.round(o.s * 100)} %`, tx, y0 + 2, "#dff8ff", left ? "right" : "left");
+    label(size, tx, y0 + 2, "#dff8ff", left ? "right" : "left");
   }
 
   function drawHand(tr, now) {
@@ -742,6 +786,7 @@ import { Manipulator } from "./manip.js";
     const agents = handAgents();
     for (const p of pointers.values()) if (p.x != null) agents.push({ ...p, size: null, roll: null });
     manip.update(agents);
+    jarvis?.update(now);
     markHandUi();
     holo.render(now);
     drawHud(now);
@@ -758,6 +803,21 @@ import { Manipulator } from "./manip.js";
   }
   resize();
   applySettings();
+  jarvis = createJarvis({
+    holo,
+    manip,
+    settings,
+    pushHistory,
+    save,
+    undo,
+    resetScene,
+    toast,
+    persist: applySettings,
+    openHelp: openVoiceHelp,
+    camOn: () => camOn,
+    startCamera,
+    stopCamera,
+  });
   requestAnimationFrame(frame);
 
   // Caméra déjà autorisée lors d'une visite précédente : on la rallume tout de suite.
@@ -772,6 +832,8 @@ import { Manipulator } from "./manip.js";
       fakeHands = list;
       if (!list) handSet.tracks = [];
     },
+    say: (text) => jarvis.say(text),
+    voice: () => jarvis.state(),
     state() {
       return {
         W,
@@ -784,6 +846,8 @@ import { Manipulator } from "./manip.js";
           p: o.position.toArray(),
           q: o.quaternion.toArray(),
           s: o.s,
+          color: o.hue,
+          spin: o.spin,
           screen: holo.project(o.position),
           grabbed: o.grabbed,
           dying: Boolean(o.dying),
