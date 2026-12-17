@@ -581,6 +581,20 @@ export class HoloScene {
 
   // Objet sous le point écran : rayon contre les sphères englobantes, puis aimant
   // à l'écran pour attraper sans viser au pixel près.
+  // Coût de visée d'un objet depuis le point (px, py) : moins de 1 quand le
+  // point est sur l'objet (0 au centre), de 1 à 2 dans la marge « aimant »
+  // autour, Infinity au-delà. Même classement que pick().
+  targetCost(o, px, py, magnet) {
+    if (o.dying) return Infinity;
+    const p = this.project(o.position);
+    if (p.behind) return Infinity;
+    const r = Math.max(1, this.pixelRadius(o));
+    const d = Math.hypot(p.x - px, p.y - py);
+    if (d <= r) return d / r;
+    const gap = d - r;
+    return gap < magnet ? 1 + gap / magnet : Infinity;
+  }
+
   pick(px, py, magnet = 36) {
     this.ray.ray.origin.copy(this.camera.position);
     this.ray.ray.direction.copy(this.rayDir(px, py));

@@ -110,6 +110,31 @@ Ce qui rend la prise précise :
   alors qu'un geste franc juste avant de lâcher est gardé.
 - Moins de retard quand la main bouge vite, même lissage main immobile, et un
   objet s'attrape un peu plus loin de la main.
+- **Ce qui est surligné est ce qu'on attrape** : le survol et la prise
+  utilisent la même zone d'attraction autour de la main. L'objet visé garde la
+  priorité tant qu'on ne vise pas nettement un voisin (pas de clignotement
+  entre deux objets qui se touchent). Fermer les doigts déplace un peu le point
+  visé : c'est l'objet surligné juste avant qui est pris, tant que la paume n'a
+  presque pas bougé ; si toute la main se déplace, la visée suit.
+
+Pour comprendre ce qui se passe (inspiré des guides de conception des casques
+à suivi des mains : Meta Quest, HoloLens, Ultraleap, Apple Vision Pro) :
+
+- **Tutoriel pas à pas** au premier allumage de la caméra : une main fantôme
+  montre chaque geste en boucle (montrer sa main, viser, pincer, déplacer et
+  lâcher, éloigner, tourner au poing, agrandir à deux mains). On passe à la
+  suite seulement quand le geste est réussi, avec un « Bien joué ». On peut
+  passer une étape ou quitter ; le bouton **Tutoriel pas à pas** (sous les
+  cartes des gestes), les réglages ou « OK Jarvis, montre-moi les gestes » le
+  relancent.
+- **Retours sans toucher** : le pouce et l'index s'éclairent et se relient à
+  mesure qu'ils se rapprochent ; un déclic sonore et une onde lumineuse
+  confirment la prise, un autre le lâcher (réglage « Sons des gestes ») ;
+  pendant une prise, une petite jauge à côté de la main montre si l'objet
+  s'éloigne ou se rapproche ; une flèche au bord de l'écran montre où est une
+  main sortie du cadre.
+- **Conseils près de la main** (« Pince pour l'attraper », « Ouvre les doigts
+  pour le lâcher »…) : chacun s'efface de lui-même après quelques réussites.
 
 Pour bien lire la scène : chaque forme pleine a un corps sombre et translucide
 qui masque ce qui est derrière, ses arêtes arrière s'estompent et les objets

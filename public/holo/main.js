@@ -6,6 +6,8 @@ import { SHAPES } from "./shapes.js";
 import { HandTracker, HandSet, HAND_LINKS } from "./hands.js";
 import { Manipulator } from "./manip.js";
 import { createJarvis } from "./jarvis.js";
+import { createSfx } from "./sfx.js";
+import { createCoach } from "./coach.js";
 
 {
   const $ = (id) => document.getElementById(id);
@@ -43,6 +45,9 @@ import { createJarvis } from "./jarvis.js";
     micOn: null, // null : jamais choisi ; false : coupé exprès
     camOk: false, // caméra déjà obtenue une fois (pour repérer une autorisation oubliée)
     micOk: false, // micro déjà obtenu une fois
+    sound: true, // déclic à la prise et au lâcher
+    tipsOn: true, // conseils près de la main
+    coachDone: false, // tutoriel des gestes déjà vu (ou quitté)
     okJarvis: true, // n'obéir qu'après « OK Jarvis »
     talk: true,
     wake: "Jarvis",
@@ -59,6 +64,8 @@ import { createJarvis } from "./jarvis.js";
   // Version 2 avait coupé la profondeur avec la main ; la version 3 la remet.
   if (storedSettings.v === 2) settings.depth = true;
   settings.v = 3;
+  // Réussites comptées par geste : chaque conseil disparaît après quelques-unes.
+  settings.tips = { grab: 0, release: 0, depth: 0, rotate: 0, ...(storedSettings.tips || {}) };
   delete settings.voice; // anciens réglages de la voix
   delete settings.requireWake;
   Object.defineProperty(settings, "smooth", { get: () => 2.5 - 2.2 * settings.stab, enumerable: false });
@@ -85,6 +92,68 @@ import { createJarvis } from "./jarvis.js";
   const pointers = new Map();
   let mouseId = null;
   let jarvis = null;
+  const saveSettings = () => store.set("holo.settings.v1", { ...settings });
+  const sfx = createSfx(settings);
+  const fx = []; // impulsions lumineuses autour d'un objet (prise, lâcher)
+  const coach = createCoach({
+    el: $("coach"),
+    canvas: $("coach-cv"),
+    settings,
+    sfx,
+    save: saveSettings,
+    onClose() {
+      document.body.classList.remove("coaching");
+      saveSettings();
+    },
+  });
+
+  // Retour de chaque geste : son, impulsion lumineuse, compte des réussites
+  // (les conseils près de la main s'effacent après quelques-unes) et tutoriel.
+  function feedback(type, info) {
+    const hand = info.agent?.kind === "hand";
+    const o = info.object && !info.object.dying ? info.object : null;
+    const now = performance.now();
+    if (type === "grab" || type === "dual" || type === "rotate") {
+      if (hand) sfx.play(type);
+      if (o) fx.push({ o, t0: now, col: ORANGE, grow: 30 });
+    } else if (type === "release") {
+      if (hand) sfx.play("release");
+      if (o) fx.push({ o, t0: now, col: CYAN, grow: 16 });
+    }
+    if (!hand) return;
+    const tips = settings.tips;
+    if (type === "grab") tips.grab++;
+    else if (type === "release") {
+      if (info.moved > 40) tips.release++;
+      if (info.depthUsed > 0.08) tips.depth++;
+    } else if (type === "unrotate" && o && info.turned > 0.25) tips.rotate++;
+    if (type === "grab" || type === "release" || type === "unrotate") saveSettings();
+    coach.event({ type, ...info });
+  }
+
+  function openCoach() {
+    showPanel(null, false);
+    document.body.classList.add("coaching");
+    coach.start({ depthOn: settings.depth });
+  }
+
+  function coachState() {
+    let hover = false;
+    let depthUsed = 0;
+    let turned = 0;
+    let dualScale = 0;
+    for (const st of manip.agents.values()) {
+      if (st.kind !== "hand" || st.lost) continue;
+      if (st.hover) hover = true;
+      const g = st.grab;
+      if (g?.kind === "object") {
+        depthUsed = Math.max(depthUsed, g.depthUsed || 0);
+        if (g.dual) dualScale = g.dual.scale;
+      }
+      if (st.rot && st.rot.target !== "camera") turned = Math.max(turned, st.rot.turned || 0);
+    }
+    return { hands: handSet.tracks.filter((t) => !t.lost).length, hover, depthUsed, turned, dualScale, depthOn: settings.depth };
+  }
 
   // ---------- historique et sauvegarde ----------
   const snapshot = () => holo.serialize();
@@ -129,6 +198,7 @@ import { createJarvis } from "./jarvis.js";
       return el?.closest("[data-hand]") ?? null;
     },
     press(el) {
+      sfx.play("press");
       el.classList.add("hand-press");
       setTimeout(() => el.classList.remove("hand-press"), 260);
       el.click();
@@ -144,8 +214,10 @@ import { createJarvis } from "./jarvis.js";
       return r.width > 0 && x > r.left - 10 && x < r.right + 10 && y > r.top - 10 && y < r.bottom + 10;
     },
     remove(o) {
+      sfx.play("trash");
       removeObject(o, false);
     },
+    feedback,
     pushHistory,
     changed: save,
     onSelect,
@@ -206,6 +278,7 @@ import { createJarvis } from "./jarvis.js";
         size: tr.size,
         roll: Math.atan2(m[1] - w[1], m[0] - w[0]),
         openSince: tr.openSince,
+        pinch: tr.state === "idle" ? tr.pinchStrength || 0 : 0,
         palm: toScreen(...tr.palmV),
         lost: tr.lost,
       };
@@ -347,7 +420,8 @@ import { createJarvis } from "./jarvis.js";
     startEl.hidden = true;
     $("sensor").hidden = false;
     $("btn-cam").setAttribute("aria-pressed", "true");
-    toast("Caméra active : montre ta main");
+    if (!settings.coachDone) setTimeout(() => camOn && !coach.active && openCoach(), 700);
+    else toast("Caméra active : montre ta main");
   }
 
   function stopStream() {
@@ -440,6 +514,8 @@ import { createJarvis } from "./jarvis.js";
   $("btn-close-settings").addEventListener("click", () => toggleSettings(false));
   $("btn-voice-help").addEventListener("click", () => openVoiceHelp());
   $("btn-close-voice-help").addEventListener("click", () => openVoiceHelp(false));
+  $("btn-coach").addEventListener("click", openCoach);
+  $("btn-coach-2").addEventListener("click", openCoach);
   $("btn-dup").addEventListener("click", () => manip.selected && duplicate(manip.selected));
   $("btn-del").addEventListener("click", () => manip.selected && removeObject(manip.selected));
 
@@ -463,6 +539,8 @@ import { createJarvis } from "./jarvis.js";
     ["set-depth", "depth"],
     ["set-bloom", "bloom"],
     ["set-markers", "markers"],
+    ["set-sound", "sound"],
+    ["set-tips", "tipsOn"],
   ]) {
     const el = $(id);
     el.checked = settings[key];
@@ -558,6 +636,101 @@ import { createJarvis } from "./jarvis.js";
     ctx.fillText(text, x, y);
   }
 
+  // Conseil discret sous l'étiquette d'un objet (s'efface après quelques réussites).
+  const showTips = () => settings.tipsOn && !coach.active;
+  function hint(text, x, y) {
+    ctx.font = "500 12px 'Chakra Petch', system-ui, sans-serif";
+    ctx.textAlign = "left";
+    const w = ctx.measureText(text).width;
+    const tx = Math.min(x, W - w - 8);
+    ctx.fillStyle = "rgba(2,7,13,0.72)";
+    ctx.fillRect(tx - 4, y - 12, w + 8, 17);
+    ctx.fillStyle = "#9fe9ff";
+    ctx.fillText(text, tx, y);
+  }
+
+  // Pouce et index éclairés quand ils se rapprochent : on voit le pincement
+  // venir, et la ligne entre eux se remplit jusqu'à la prise.
+  function fingertips(pts, s, ready) {
+    const lit = Math.max(s, ready ? 0.3 : 0);
+    if (lit < 0.05) return;
+    const [a, b] = [pts[4], pts[8]];
+    ctx.strokeStyle = `rgba(255,154,60,${(0.15 + 0.75 * s).toFixed(2)})`;
+    ctx.lineWidth = 1.2 + 2.2 * s;
+    ctx.beginPath();
+    ctx.moveTo(a[0], a[1]);
+    ctx.lineTo(b[0], b[1]);
+    ctx.stroke();
+    ctx.fillStyle = ORANGE;
+    ctx.shadowColor = ORANGE;
+    ctx.shadowBlur = 14 * lit;
+    for (const q of [a, b]) {
+      ctx.beginPath();
+      ctx.arc(q[0], q[1], 3 + 3 * lit, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+  }
+
+  // Jauge de profondeur à gauche de la main pendant une prise : le point
+  // monte quand l'objet s'éloigne, descend quand il se rapproche.
+  function depthGauge(g, x, y) {
+    const k = Math.max(-1, Math.min(1, Math.log(holo.depthOf(g.target.position) / g.depth0) / 0.7));
+    const gx = x - 34;
+    const h = 26;
+    ctx.strokeStyle = "rgba(56,217,255,0.55)";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(gx, y - h);
+    ctx.lineTo(gx, y + h);
+    ctx.moveTo(gx - 5, y);
+    ctx.lineTo(gx + 5, y);
+    ctx.stroke();
+    ctx.fillStyle = ORANGE;
+    ctx.beginPath();
+    ctx.arc(gx, y - k * h, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+    if (showTips() && settings.tips.depth < 3) {
+      ctx.font = "500 11px 'Chakra Petch', system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#9fe9ff";
+      ctx.fillText("loin", gx, y - h - 6);
+      ctx.fillText("près", gx, y + h + 14);
+    }
+  }
+
+  // Main au bord de l'écran ou en dehors : une flèche au bord montre où elle
+  // est et dans quel sens revenir.
+  function edgeArrow(x, y) {
+    const m = 18;
+    const out = x < m || x > W - m || y < m || y > H - m;
+    if (!out) return;
+    const cx = Math.max(28, Math.min(W - 28, x));
+    const cy = Math.max(28, Math.min(H - 28, y));
+    let dx = 0;
+    let dy = 0;
+    if (x < m) dx = 1;
+    else if (x > W - m) dx = -1;
+    if (y < m) dy = 1;
+    else if (y > H - m) dy = -1;
+    const n = Math.hypot(dx, dy);
+    dx /= n;
+    dy /= n;
+    ctx.strokeStyle = ORANGE;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    for (const off of [0, 9]) {
+      const bx = cx - dx * 6 + dx * off;
+      const by = cy - dy * 6 + dy * off;
+      ctx.moveTo(bx - dy * 9 - dx * 7, by + dx * 9 - dy * 7);
+      ctx.lineTo(bx, by);
+      ctx.lineTo(bx + dy * 9 - dx * 7, by - dx * 9 - dy * 7);
+    }
+    ctx.stroke();
+    const far = x < 0 || x > W || y < 0 || y > H;
+    if (far) label("Ta main est hors de l'écran", cx + dx * 26 + (dx < 0 ? -4 : 4), cy + dy * 30 + 4, "#ffd9b3", dx < 0 ? "right" : dx > 0 ? "left" : "center");
+  }
+
   function brackets(o) {
     const b = holo.screenBox(o);
     if (!b) return;
@@ -630,12 +803,22 @@ import { createJarvis } from "./jarvis.js";
       const g = st?.grab;
       const hot = g && g.kind !== "void";
       const col = hot ? ORANGE : CYAN;
+      fingertips(pts, 1, false);
       ctx.fillStyle = col;
       ctx.beginPath();
       ctx.arc(x, y, 5, 0, Math.PI * 2);
       ctx.fill();
       ring(x, y, 12, col, 2);
-      if (g?.kind === "object" && !g.dual) label(g.target.name, x + 18, y - 12, "#ffd9b3");
+      if (g?.kind === "object" && !g.dual) {
+        label(g.target.name, x + 18, y - 12, "#ffd9b3");
+        if (settings.depth && g.depth0) depthGauge(g, x, y);
+        if (showTips()) {
+          const lines = [];
+          if (settings.tips.release < 3) lines.push("Ouvre les doigts pour le lâcher");
+          if (settings.depth && settings.tips.depth < 3) lines.push("Avance ou recule la main : plus loin, plus près");
+          lines.forEach((t, i) => hint(t, x + 18, y + 10 + i * 19));
+        }
+      }
     } else if (fist) {
       const tgt = st?.rot?.target;
       const col = tgt && tgt !== "camera" ? ORANGE : CYAN;
@@ -649,11 +832,13 @@ import { createJarvis } from "./jarvis.js";
       }
       ring(x, y, 4, col, 2);
       label(tgt && tgt !== "camera" ? `Rotation · ${tgt.name}` : "Rotation de la scène", x + 38, y + 4, tgt && tgt !== "camera" ? "#ffd9b3" : "#dff8ff");
+      if (showTips() && settings.tips.rotate < 2) hint(tgt && tgt !== "camera" ? "Tourne le poignet ou bouge la main · ouvre la main pour arrêter" : "Ferme le poing sur un objet pour ne tourner que lui", x + 38, y + 24);
     } else {
       const over = st?.hover || st?.hoverUi;
       const col = over ? "#e9fcff" : CYAN;
       const r = 22 - 12 * (tr.pinchStrength || 0);
-      ring(x, y, r, col, 1.6);
+      fingertips(pts, tr.pinchStrength || 0, Boolean(over));
+      ring(x, y, r, col, st?.hover ? 2.2 : 1.6);
       ctx.strokeStyle = col;
       ctx.beginPath();
       for (const [dx, dy] of [
@@ -671,6 +856,11 @@ import { createJarvis } from "./jarvis.js";
       ctx.arc(x, y, 2, 0, Math.PI * 2);
       ctx.fill();
       if (st?.hover) label(st.hover.name, x + r + 12, y - 8);
+      if (showTips() && !tr.lost) {
+        const t = settings.tips;
+        const line = st?.hover ? (t.grab < 3 ? "Pince pour l'attraper" : t.rotate < 2 ? "Pince : attraper · poing fermé : tourner" : null) : !over && t.grab === 0 ? "Amène le cercle sur un objet" : null;
+        if (line) hint(line, x + r + 12, st?.hover ? y + 12 : y + 4);
+      }
     }
     if (tr.hold && !tr.hold.fired) {
       ctx.strokeStyle = ORANGE;
@@ -680,6 +870,7 @@ import { createJarvis } from "./jarvis.js";
       ctx.stroke();
       label(tr.hold.name === "Victory" ? "Dupliquer…" : "Supprimer…", x, y + 56, "#ffd9b3", "center");
     }
+    if (!tr.lost) edgeArrow(x, y);
     ctx.globalAlpha = 1;
   }
 
@@ -720,6 +911,20 @@ import { createJarvis } from "./jarvis.js";
       if (b) ring((b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, Math.max(b.x1 - b.x0, b.y1 - b.y0) / 2 + 10, "rgba(196,246,255,0.55)", 1, [3, 7]);
     }
     if (manip.selected && !manip.selected.dying) brackets(manip.selected);
+    // Impulsion lumineuse à la prise (orange) et au lâcher (cyan).
+    for (let i = fx.length - 1; i >= 0; i--) {
+      const f = fx[i];
+      const k = (now - f.t0) / 420;
+      if (k >= 1 || f.o.dying) {
+        fx.splice(i, 1);
+        continue;
+      }
+      const p = holo.project(f.o.position);
+      if (p.behind) continue;
+      ctx.globalAlpha = (1 - k) * 0.9;
+      ring(p.x, p.y, holo.pixelRadius(f.o) + 6 + f.grow * (1 - (1 - k) ** 2), f.col, 2.5);
+      ctx.globalAlpha = 1;
+    }
     for (const g of manip.activeDuals()) drawDual(g);
     for (const tr of handSet.tracks) drawHand(tr, now);
   }
@@ -956,7 +1161,7 @@ import { createJarvis } from "./jarvis.js";
       fpsCount++;
       for (const ev of handSet.events) {
         const [x, y] = toScreen(...ev.track.pinchV);
-        const target = holo.pick(x, y) || manip.selected;
+        const target = manip.targetOf(ev.track.id) || holo.pick(x, y) || manip.selected;
         if (!target) toast("Vise un objet avec la main");
         else if (ev.type === "duplicate") duplicate(target);
         else removeObject(target);
@@ -972,6 +1177,7 @@ import { createJarvis } from "./jarvis.js";
     for (const p of pointers.values()) if (p.x != null) agents.push({ ...p, size: null, roll: null });
     manip.update(agents);
     jarvis?.update(now);
+    if (coach.active) coach.update(now, coachState());
     markHandUi();
     holo.render(now);
     drawHud(now);
@@ -1000,6 +1206,7 @@ import { createJarvis } from "./jarvis.js";
     toast,
     persist: applySettings,
     openHelp: openVoiceHelp,
+    openCoach,
     camOn: () => camOn,
     startCamera,
     stopCamera,
@@ -1042,6 +1249,10 @@ import { createJarvis } from "./jarvis.js";
     },
     holo,
     handSet,
+    coach,
+    sfx,
+    settings,
+    toScreen,
     say: (text) => jarvis.say(text),
     voice: () => jarvis.state(),
     state() {
@@ -1070,6 +1281,8 @@ import { createJarvis } from "./jarvis.js";
           x: Math.round(a.x),
           y: Math.round(a.y),
           grab: a.grab?.kind ?? null,
+          grabbed: a.grab?.target?.name ?? null,
+          hover: a.hover?.name ?? null,
           rot: a.rot ? (a.rot.target === "camera" ? "camera" : a.rot.target.name) : null,
         })),
         history: history.length,

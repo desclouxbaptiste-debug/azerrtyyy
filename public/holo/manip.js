@@ -17,6 +17,16 @@ const REWIND_MS = 150;
 const OPENING_MAX_MS = 500;
 const REWIND_MAX_PX = 90;
 const HAND_MAGNET = 72;
+// Visée « collante » : l'objet visé garde un bonus (il faut viser nettement
+// mieux un voisin pour changer). Et fermer les doigts déplace le point visé
+// (effet Heisenberg) : la cible retenue est celle d'avant la fermeture, si
+// elle est récente et que la paume n'a presque pas bougé depuis. Si la
+// paume bouge, c'est un vrai déplacement de la main : on suit la visée.
+const STICKY_BONUS = 0.3;
+const OPEN_MAX = 0.25; // force de pincement en dessous de laquelle les doigts sont « ouverts »
+const FREEZE_MS = 600;
+const FREEZE_PX = 70; // dérive maximale du point de pincement
+const FREEZE_PALM_PX = 30; // déplacement maximal de la paume
 const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
@@ -42,6 +52,7 @@ export class Manipulator {
       }
       st.lost = Boolean(a.lost);
       st.openSince = a.openSince ?? null;
+      st.pinch = a.pinch ?? 0;
       if (a.palm) st.palm = a.palm;
       if (a.lost) continue;
       if (st.mode !== a.mode) {
@@ -84,7 +95,9 @@ export class Manipulator {
     st.y = py;
     st.size = a.size;
     if (st.kind === "hand") {
-      const ui = this.hooks.uiAt(px, py);
+      // Bouton ou objet visé juste avant que les doigts ne se ferment.
+      const f = this.frozenAim(st, px, py);
+      const ui = f ? (f.ui?.isConnected ? f.ui : null) : this.hooks.uiAt(px, py);
       if (ui) {
         if (ui.dataset.shape) {
           const o = this.hooks.spawn(ui.dataset.shape, px, py);
@@ -96,7 +109,8 @@ export class Manipulator {
         return;
       }
     }
-    const hit = this.holo.pick(px, py, st.kind === "hand" ? HAND_MAGNET : 36);
+    const f = st.kind === "hand" ? this.frozenAim(st, px, py) : undefined;
+    const hit = st.kind !== "hand" ? this.holo.pick(px, py, 36) : f ? (f.target && !f.target.dying ? f.target : null) : this.handTarget(st, px, py);
     const singles = [...this.grabs].filter((g) => g.agents.length === 1 && g.agents[0] !== st.id);
     if (hit) {
       const pair = singles.find((g) => g.kind === "object" && g.target === hit);
@@ -121,6 +135,7 @@ export class Manipulator {
     st.grab = g;
     o.grabbed = true;
     this.select(o);
+    this.hooks.feedback?.("grab", { object: o, agent: st });
   }
 
   initSingle(g, st) {
@@ -136,12 +151,15 @@ export class Manipulator {
     g.push = 0;
     g.dual = null;
     g.trail = [];
+    g.start = null;
+    g.depthK = 0;
   }
 
   makeDual(g, st) {
     g.agents.push(st.id);
     st.grab = g;
     this.initDual(g);
+    this.hooks.feedback?.("dual", { object: g.kind === "object" ? g.target : null, agent: st });
   }
 
   initDual(g) {
@@ -184,8 +202,9 @@ export class Manipulator {
       o.grabbed = this.isHeld(o);
       if (this.hooks.trashAt(st.x, st.y)) {
         this.hooks.remove(o);
-      } else if (this.settings.snap) {
-        this.snapRotation(o);
+      } else {
+        if (this.settings.snap) this.snapRotation(o);
+        this.hooks.feedback?.("release", { object: o, agent: st, moved: g.moved || 0, depthUsed: g.depthUsed || 0 });
       }
       this.hooks.changed();
     }
@@ -233,8 +252,12 @@ export class Manipulator {
     }
     if (g.target.dying) return;
     let depth = g.depth0 * Math.exp(g.push);
-    if (this.settings.depth && st.size && g.size0) depth *= Math.exp(this.depthTerm(st.size / g.size0));
+    g.depthK = this.settings.depth && st.size && g.size0 ? this.depthTerm(st.size / g.size0) : 0;
+    depth *= Math.exp(g.depthK);
     depth = clamp(depth, 3, 48);
+    g.depthUsed = Math.max(g.depthUsed || 0, Math.abs(Math.log(depth / g.depth0)));
+    g.start ??= [st.x, st.y];
+    g.moved = Math.max(g.moved || 0, Math.hypot(st.x - g.start[0], st.y - g.start[1]));
     const p = this.holo.pointAt(st.x, st.y, depth).addScaledVector(g.offset, depth / g.depth0);
     if (this.settings.snap) p.set(snap(p.x, SNAP_POS), snap(p.y, SNAP_POS), snap(p.z, SNAP_POS));
     g.target.position.copy(p);
@@ -299,13 +322,16 @@ export class Manipulator {
 
   // ---------- rotation ----------
   startRotate(st, a) {
-    const hit = this.holo.pick(st.x, st.y) || this.holo.pick(a.x, a.y);
-    st.rot = { target: hit || "camera", lx: a.x, ly: a.y, lroll: a.roll };
+    // Main : l'objet surligné juste avant de fermer le poing.
+    const lock = st.kind === "hand" && st.lock && !st.lock.dying && this.holo.objects.includes(st.lock) ? st.lock : null;
+    const hit = lock || this.holo.pick(st.x, st.y) || this.holo.pick(a.x, a.y);
+    st.rot = { target: hit || "camera", lx: a.x, ly: a.y, lroll: a.roll, turned: 0 };
     if (hit) {
       this.hooks.pushHistory();
       hit.grabbed = true;
       this.select(hit);
     }
+    this.hooks.feedback?.("rotate", { object: hit || null, agent: st });
   }
 
   applyRotate(st, a) {
@@ -331,6 +357,7 @@ export class Manipulator {
       .multiply(new THREE.Quaternion().setFromAxisAngle(right, dy * k))
       .multiply(new THREE.Quaternion().setFromAxisAngle(forward, dr));
     o.quaternion.premultiply(q).normalize();
+    r.turned += 2 * Math.acos(Math.min(1, Math.abs(q.w)));
   }
 
   endRotate(st) {
@@ -341,6 +368,7 @@ export class Manipulator {
       if (this.settings.snap) this.snapRotation(r.target);
       this.hooks.changed();
     }
+    if (r) this.hooks.feedback?.("unrotate", { object: r.target === "camera" ? null : r.target, agent: st, turned: r.turned });
   }
 
   orbitBy(dx, dy) {
@@ -366,13 +394,60 @@ export class Manipulator {
         st.hover = null;
         continue;
       }
-      const ui = st.kind === "hand" ? this.hooks.uiAt(st.x, st.y) : null;
-      st.hoverUi = ui;
-      st.hover = ui ? null : this.holo.pick(st.x, st.y);
+      if (st.kind === "hand") {
+        const ui = this.hooks.uiAt(st.x, st.y);
+        const cur = ui ? null : this.handTarget(st, st.x, st.y);
+        // Doigts ouverts : on retient la visée. Doigts qui se ferment : on
+        // montre (et on attrapera) ce qui était visé à ce moment-là.
+        if (st.pinch < OPEN_MAX) st.openRef = { t: performance.now(), x: st.x, y: st.y, palm: st.palm ? [...st.palm] : null, target: cur, ui };
+        const f = st.pinch >= OPEN_MAX ? this.frozenAim(st, st.x, st.y) : undefined;
+        st.hoverUi = f ? (f.ui?.isConnected ? f.ui : null) : ui;
+        st.hover = f ? (st.hoverUi || !f.target || f.target.dying ? null : f.target) : cur;
+        st.lock = st.hover;
+      } else {
+        st.hoverUi = null;
+        st.hover = this.holo.pick(st.x, st.y);
+      }
       if (st.hover) now.add(st.hover);
     }
     for (const o of this.holo.objects) o.hover = now.has(o);
     this.hovered = now;
+  }
+
+  // Objet visé par une main : le même pour le survol, la prise et la
+  // rotation. L'objet déjà visé garde la priorité : il faut viser nettement
+  // mieux un voisin pour changer (voir aussi frozenAim pour les doigts qui se
+  // ferment).
+  handTarget(st, px, py) {
+    const lock = st.lock && !st.lock.dying ? st.lock : null;
+    let best = null;
+    let bestCost = 2;
+    for (const o of this.holo.objects) {
+      // Bonus de l'objet déjà visé, plafonné : un objet visé en plein centre
+      // (un petit objet devant un gros) l'emporte quand même.
+      let c = this.holo.targetCost(o, px, py, HAND_MAGNET);
+      if (o === lock) c = Math.max(c - STICKY_BONUS, c * 0.7);
+      if (c < bestCost) {
+        bestCost = c;
+        best = o;
+      }
+    }
+    return best;
+  }
+
+  // Visée retenue quand les doigts étaient encore ouverts, si elle vaut
+  // toujours : fermeture récente et main presque immobile depuis.
+  frozenAim(st, px, py) {
+    const r = st.openRef;
+    if (!r || performance.now() - r.t > FREEZE_MS || Math.hypot(px - r.x, py - r.y) > FREEZE_PX) return undefined;
+    if (r.palm && st.palm && Math.hypot(st.palm[0] - r.palm[0], st.palm[1] - r.palm[1]) > FREEZE_PALM_PX) return undefined;
+    return r;
+  }
+
+  // Cible d'une main (pour les gestes maintenus : V, pouce en bas).
+  targetOf(id) {
+    const st = this.agents.get(id);
+    return st?.hover ?? st?.lock ?? null;
   }
 
   select(o) {

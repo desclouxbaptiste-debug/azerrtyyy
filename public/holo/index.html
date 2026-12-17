@@ -87,7 +87,21 @@
     <li><svg viewBox="0 0 24 24"><path d="m15.194 13.707 3.814 1.86-1.86 3.814"/><path d="M16.472 7.528A5 10 0 1 0 13 21.798"/><path d="M21.798 11A10 5 0 1 0 19 15.57"/></svg><b>Poing</b><span>Poing fermé sur un objet : bouge et tourne le poignet. Dans le vide, toute la scène tourne.</span></li>
     <li><svg viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><b>V maintenu</b><span>Duplique l'objet visé. Pouce vers le bas maintenu : le supprime.</span></li>
   </ol>
-  <p class="mouse">Souris : glisser = déplacer · clic droit = tourner · molette = taille, ou profondeur pendant la prise · Suppr · Ctrl+Z · V = voix</p>
+  <p class="mouse"><button type="button" data-hand id="btn-coach" class="tuto"><svg viewBox="0 0 24 24"><path d="m6 3 14 9-14 9z"/></svg>Tutoriel pas à pas</button> Souris : glisser = déplacer · clic droit = tourner · molette = taille, ou profondeur pendant la prise · Suppr · Ctrl+Z · V = voix</p>
+</section>
+
+<section class="coach" id="coach" hidden aria-live="polite" aria-label="Tutoriel des gestes">
+  <canvas id="coach-cv" width="220" height="150" aria-hidden="true"></canvas>
+  <div class="coach-text">
+    <p class="kicker" id="coach-step">Étape 1</p>
+    <h2 id="coach-title">Montre ta main</h2>
+    <p id="coach-text"></p>
+    <ol class="coach-dots" id="coach-dots"></ol>
+    <div class="row">
+      <button type="button" data-hand id="coach-skip">Passer cette étape</button>
+      <button type="button" data-hand id="coach-quit">Quitter le guide</button>
+    </div>
+  </div>
 </section>
 
 <div class="panel settings" id="settings" hidden>
@@ -110,6 +124,9 @@
   <label class="check"><input id="set-depth" type="checkbox"> Profondeur avec la main</label>
   <label class="check"><input id="set-bloom" type="checkbox"> Halo lumineux</label>
   <label class="check"><input id="set-markers" type="checkbox"> Repères au sol (ligne et ombre sous chaque objet)</label>
+  <label class="check"><input id="set-sound" type="checkbox"> Sons des gestes (déclic à la prise et au lâcher)</label>
+  <label class="check"><input id="set-tips" type="checkbox"> Conseils près de la main</label>
+  <button type="button" id="btn-coach-2" data-hand>Revoir le tutoriel des gestes</button>
   <h3>Voix</h3>
   <label class="check"><input id="set-talk" type="checkbox"> Réponses à voix haute</label>
   <label class="check"><input id="set-wake" type="checkbox"> Attendre « <span class="wake-word">OK Jarvis</span> » avant d'obéir</label>
@@ -134,7 +151,7 @@
     <dt>Couleur</dt><dd>«&nbsp;en rouge&nbsp;» · «&nbsp;mets les tours en vert&nbsp;» · «&nbsp;couleur d'origine&nbsp;»<small>rouge, vert, bleu, jaune, orange, violet, rose, blanc, doré, cyan</small></dd>
     <dt>Objets</dt><dd>«&nbsp;sélectionne le cube&nbsp;» · «&nbsp;suivant&nbsp;» · «&nbsp;duplique&nbsp;» · «&nbsp;supprime la sphère&nbsp;» · «&nbsp;annule&nbsp;»</dd>
     <dt>Vue</dt><dd>«&nbsp;vue de dessus&nbsp;» · «&nbsp;vue de côté&nbsp;» · «&nbsp;vue de face&nbsp;» · «&nbsp;zoome&nbsp;» · «&nbsp;tourne la vue à gauche&nbsp;» · «&nbsp;recentre&nbsp;»</dd>
-    <dt>Atelier</dt><dd>«&nbsp;active l'aimant&nbsp;» · «&nbsp;réinitialise&nbsp;» · «&nbsp;coupe la caméra&nbsp;» · «&nbsp;combien d'objets ?&nbsp;»</dd>
+    <dt>Atelier</dt><dd>«&nbsp;active l'aimant&nbsp;» · «&nbsp;réinitialise&nbsp;» · «&nbsp;coupe la caméra&nbsp;» · «&nbsp;combien d'objets ?&nbsp;» · «&nbsp;montre-moi les gestes&nbsp;»</dd>
     <dt>Voix</dt><dd>«&nbsp;merci&nbsp;» · «&nbsp;c'est tout&nbsp;» (veille) · «&nbsp;tais-toi&nbsp;» · «&nbsp;parle&nbsp;» · «&nbsp;arrête d'écouter&nbsp;» (micro coupé)</dd>
   </dl>
   <p class="note">Sans cible nommée, la commande vise l'objet que ta main pointe, sinon l'objet sélectionné, sinon le dernier créé.</p>

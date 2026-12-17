@@ -153,6 +153,7 @@ export function parse(text, { wake = "jarvis" } = {}) {
 
 export function parsePart(t) {
   // Conversation
+  if (/^(tutoriel|le tutoriel|lance le tutoriel|relance le tutoriel|guide des gestes|lance le guide|montre moi les gestes|montre les gestes|apprends moi les gestes|apprends moi a utiliser|comment ca marche|comment on fait|comment faire)\b/.test(t)) return { type: "tutorial" };
   if (/^(aide|les commandes|quelles commandes|liste des commandes|que sais tu faire|qu est ce que tu sais faire|qu est ce que je peux dire|que puis je dire|quoi dire)\b/.test(t)) return { type: "help" };
   if (/^(bonjour|salut|hello|coucou|bonsoir)\b/.test(t)) return { type: "hello" };
   if (/^merci\b/.test(t)) return { type: "thanks" };

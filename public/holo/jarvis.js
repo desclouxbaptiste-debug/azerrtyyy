@@ -360,6 +360,9 @@ export function createJarvis(app) {
       case "help":
         app.openHelp(true);
         return say("Voici ce que tu peux me demander.");
+      case "tutorial":
+        app.openCoach?.();
+        return say("Je te montre les gestes, un par un.");
       case "hello":
         return say(new Date().getHours() >= 18 ? "Bonsoir. Que construisons-nous ?" : "Bonjour. Que construisons-nous ?");
       case "thanks":
