@@ -3,6 +3,9 @@
 Voix réaliste de Jarvis : chaque phrase qu'il peut dire est enregistrée une fois (ElevenLabs),
 puis rangée dans app/src/main/assets/voice/<nom>.mp3, que l'appli joue l'une après l'autre.
 
+Voix choisie : « Pierre - French Documentary Narrator » (bibliothèque ElevenLabs,
+voice_id tNzBzSLJ9eF9PpvcnIms), modèle eleven_v4, une prise par phrase. ≈ 2 960 caractères.
+
 1. Liste des phrases, « nom<TAB>texte » (depuis android/) :
        ./gradlew :app:testDebugUnitTest --tests '*CatalogExport' -Pcatalog=/chemin/catalog.tsv
 2. Faire lire chaque texte séparément par la voix choisie, et enregistrer <nom>.mp3 dans un dossier.
