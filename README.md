@@ -143,3 +143,15 @@ jamais échouer la préparation d'une session.
 
 Le bureau publié liste toutes les sessions du compte (jusqu'aux 200 plus
 récentes), celles au travail en tête.
+
+## LED à la voix (`public/leds.html`)
+
+Page autonome (un seul fichier HTML, sans build) pour piloter un ruban LED
+Bluetooth **MR Star** à la voix depuis Chrome sur Android : « mets en rouge »,
+« bleu qui respire », « baisse la lumière », « ambiance chill », « éteins »…
+
+- Reconnaissance vocale du navigateur (`fr-FR`) + Web Bluetooth (service
+  `0xFFF0`, écriture `0xFFF3`, trames `BC <op> <len> <args> 55`).
+- Ouvre-la en HTTPS dans Chrome (pas dans une appli) et ferme l'appli MR Star
+  avant de connecter : la lumière n'accepte qu'une connexion à la fois.
+- Une fois déployée avec le site Next.js, elle est servie à `/leds.html`.

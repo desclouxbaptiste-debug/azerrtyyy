@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LED à la voix</title>
+<meta name="claude:search" content="Télécommande vocale pour ruban LED Bluetooth MR Star. On connecte la lumière, on appuie sur le micro et on dit « mets en rouge », « arc-en-ciel » ou « baisse la lumière ». Page sombre avec un ruban de LED lumineux qui prend la couleur choisie, un gros bouton micro, des pastilles de couleurs, d'effets et d'ambiances.">
+<meta name="theme-color" content="#07070b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07070b;--panel:#12121a;--line:#262633;--ink:#f3f1ff;--mute:#a19fb3;--led:hsl(0 100% 55%)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:0 16px 48px}
+h1{font-size:clamp(32px,8vw,46px);line-height:1.05;font-weight:800;margin:0}
+h2{font-size:19px;margin:0 0 12px}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--led);outline-offset:3px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:22px 0 18px}
+header small{display:block;color:var(--mute);font-size:15px;margin-top:6px}
+#conn{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:600;display:flex;align-items:center;gap:10px}
+#conn i{width:10px;height:10px;border-radius:50%;background:#6b6a7a;flex:none}
+#conn.on i{background:#3ddc84;box-shadow:0 0 10px #3ddc84}
+#conn.wait i{background:#ffb400}
+
+.stage{margin:0 -16px;padding:34px 16px 28px;background:radial-gradient(120% 70% at 50% 18%,color-mix(in srgb,var(--led) 24%,transparent),transparent 70%);text-align:center}
+.strip{display:flex;gap:clamp(3px,1vw,7px);padding:12px 14px;border-radius:999px;background:#0d0d13;border:1px solid #1d1d28;max-width:640px;margin:0 auto}
+.strip b{flex:1;aspect-ratio:1;border-radius:50%;max-width:22px;margin:0 auto}
+#mic{width:132px;height:132px;border-radius:50%;margin:34px auto 12px;display:grid;place-items:center;border:2px solid var(--led);background:color-mix(in srgb,var(--led) 16%,#101018);position:relative}
+#mic svg{width:52px;height:52px}
+#mic.live::after{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid var(--led);animation:ring 1.3s ease-out infinite}
+@keyframes ring{from{transform:scale(.92);opacity:1}to{transform:scale(1.25);opacity:0}}
+#hint{color:var(--mute);font-size:15px}
+#heard{min-height:26px;margin-top:14px;font-style:italic;color:var(--mute)}
+#reply{min-height:30px;font-size:21px;font-weight:600;color:color-mix(in srgb,var(--led) 55%,white)}
+#reply.err{color:#ff8a8a;font-size:17px}
+.free{display:inline-flex;align-items:center;gap:12px;margin-top:16px;min-height:44px;cursor:pointer}
+.free input{appearance:none;width:48px;height:28px;border-radius:999px;background:#2b2b38;position:relative;margin:0;cursor:pointer;flex:none}
+.free input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .15s}
+.free input:checked{background:var(--led)}
+.free input:checked::after{left:23px}
+form{display:flex;gap:8px;max-width:480px;margin:16px auto 0}
+form input{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 14px;font-size:16px}
+form button,.chips button{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 14px;font-weight:600}
+
+section{padding:26px 0 4px;border-top:1px solid #191923;margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{display:inline-flex;align-items:center;gap:8px;font-weight:400}
+.chips button span{width:16px;height:16px;border-radius:50%;flex:none}
+.chips button.sel{border-color:var(--led);background:color-mix(in srgb,var(--led) 18%,var(--panel))}
+.slider{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;align-items:center;gap:12px;min-height:44px}
+.slider output{text-align:end;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--led);height:32px}
+.says{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.says button{width:100%;text-align:start;min-height:44px;border-radius:12px;border:1px dashed var(--line);background:none;padding:8px 14px;color:var(--ink)}
+.help li{margin-bottom:8px;color:#d6d4e4}
+.help{padding-left:20px;margin:0}
+#any{background:none;border:0;color:color-mix(in srgb,var(--led) 50%,white);text-decoration:underline;padding:10px 0;min-height:44px}
+.note{color:var(--mute);font-size:14px;margin-top:10px}
+@media (prefers-reduced-motion:reduce){#mic.live::after{animation:none;opacity:.6}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>LED à la voix</h1>
+      <small>Ruban MR Star · parle, la lumière obéit</small>
+    </div>
+    <button id="conn" type="button"><i></i><span>Connecter la lumière</span></button>
+  </header>
+
+  <div class="stage">
+    <div class="strip" id="strip" aria-hidden="true"></div>
+    <button id="mic" type="button" aria-label="Parler">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>
+    </button>
+    <p id="hint">Appuie sur le micro et dis « mets en rouge »</p>
+    <p id="heard"></p>
+    <p id="reply" role="status" aria-live="polite"></p>
+    <label class="free"><input type="checkbox" id="free"> Écoute continue (mains libres)</label>
+    <form id="typed" autocomplete="off">
+      <input id="cmd" placeholder="Ou écris : bleu ciel à 40 %" aria-label="Commande écrite">
+      <button>Envoyer</button>
+    </form>
+  </div>
+
+  <section>
+    <h2>Couleurs</h2>
+    <div class="chips" id="colors"></div>
+  </section>
+
+  <section>
+    <h2>Réglages</h2>
+    <label class="slider">Luminosité <input type="range" id="bri" min="1" max="100"> <output id="briV"></output></label>
+    <label class="slider">Vitesse effets <input type="range" id="spd" min="1" max="100"> <output id="spdV"></output></label>
+    <div class="chips" style="margin-top:12px">
+      <button type="button" id="onBtn">Allumer</button>
+      <button type="button" id="offBtn">Éteindre</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Effets</h2>
+    <div class="chips" id="fxs"></div>
+  </section>
+
+  <section>
+    <h2>Ambiances</h2>
+    <div class="chips" id="moods"></div>
+  </section>
+
+  <section>
+    <h2>Ce que tu peux dire</h2>
+    <ul class="says" id="says"></ul>
+    <p class="note">Tu peux mélanger : « bleu qui respire », « allume en vert à 30 % », « rouge plus vite ». Touche une phrase pour l'essayer.</p>
+  </section>
+
+  <section>
+    <h2>Si ça ne marche pas</h2>
+    <ul class="help">
+      <li>Ouvre cette page dans <b>Chrome</b> sur ton téléphone Android (pas dans une autre appli).</li>
+      <li><b>Ferme complètement l'appli MR Star</b> : la lumière n'accepte qu'une connexion à la fois.</li>
+      <li>Active le Bluetooth et la localisation, puis touche « Connecter la lumière ». Elle s'appelle souvent <b>GATT--DEMO</b>.</li>
+      <li>Si elle n'apparaît pas dans la liste, débranche-la et rebranche-la, puis réessaie.</li>
+    </ul>
+    <button type="button" id="any">Ma lumière n'apparaît pas : montrer tous les appareils Bluetooth</button>
+    <p class="note">Protocole MR Star d'après le travail de la communauté (projets mr-star-ble et cheap-leds). Les couleurs, la luminosité et les effets sont vérifiés sur de vrais contrôleurs ; la vitesse ne l'est pas encore.</p>
+  </section>
+</main>
+
+<script>
+{
+// ---------- Protocole MR Star : service FFF0, écriture FFF3, trame BC <op> <len> <args> 55 ----------
+const u16 = v => [(v >> 8) & 255, v & 255];
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const frame = (op, args) => new Uint8Array([0xbc, op, args.length, ...args, 0x55]);
+const P = {
+  power: on => frame(0x01, [on ? 1 : 0]),
+  color: (h, s) => frame(0x04, [...u16(Math.round(clamp(h, 0, 360))), ...u16(Math.round(clamp(s, 0, 100) * 10)), 0, 0]),
+  bright: p => frame(0x05, [...u16(Math.round(clamp(p, 1, 100) * 10)), 0, 0, 0, 0]),
+  effect: id => frame(0x06, u16(id)),
+  speed: p => frame(0x08, [Math.round(clamp(p, 1, 100))]),
+};
+
+// ---------- Vocabulaire ----------
+// [motif sans accents, nom affiché, teinte, saturation, couleur de base pour les effets]
+const COLORS = [
+  ['blanc chaud', 'blanc chaud', 32, 35, 'blanc'],
+  ['blanc froid', 'blanc froid', 210, 10, 'blanc'],
+  ['bleu ciel', 'bleu ciel', 200, 75, 'bleu'],
+  ['bleu clair', 'bleu clair', 205, 55, 'bleu'],
+  ['bleu (fonce|marine|nuit|roi)', 'bleu profond', 235, 100, 'bleu'],
+  ['vert (clair|pomme|anis)', 'vert pomme', 95, 100, 'vert'],
+  ['vert (fonce|sapin|foret)', 'vert sapin', 135, 100, 'vert'],
+  ['vert d eau', 'vert d\'eau', 160, 50, 'cyan'],
+  ['rose (clair|pale|bonbon|pastel)', 'rose pastel', 330, 45, null],
+  ['rouges?', 'rouge', 0, 100, 'rouge'],
+  ['oranges?', 'orange', 22, 100, null],
+  ['jaunes?', 'jaune', 52, 100, 'jaune'],
+  ['dore(e|s|es)?', 'doré', 42, 85, 'jaune'],
+  ['citron', 'citron', 62, 100, 'jaune'],
+  ['vert(e|s|es)?', 'vert', 120, 100, 'vert'],
+  ['menthe', 'menthe', 150, 60, 'vert'],
+  ['turquoise', 'turquoise', 172, 100, 'cyan'],
+  ['cyan', 'cyan', 185, 100, 'cyan'],
+  ['bleu(e|s|es)?', 'bleu', 240, 100, 'bleu'],
+  ['indigo', 'indigo', 258, 100, 'violet'],
+  ['violet(te|s|tes)?|pourpre', 'violet', 280, 100, 'violet'],
+  ['mauve', 'mauve', 285, 55, 'violet'],
+  ['lavande|lilas', 'lavande', 268, 40, 'violet'],
+  ['magenta|fuchsia', 'fuchsia', 310, 100, 'violet'],
+  ['roses?', 'rose', 330, 75, null],
+  ['saumon', 'saumon', 8, 55, null],
+  ['corail', 'corail', 12, 75, 'rouge'],
+  ['peche', 'pêche', 22, 50, null],
+  ['ambre', 'ambre', 35, 100, null],
+  ['blanc(he|s|hes)?', 'blanc', 0, 0, 'blanc'],
+];
+const CHIP_COLORS = ['rouge', 'orange', 'jaune', 'vert', 'turquoise', 'bleu ciel', 'bleu', 'violet', 'fuchsia', 'rose', 'blanc chaud', 'blanc'];
+
+// Variantes d'effets par couleur (numéros d'effets de l'appli MR Star)
+const VAR = {
+  breathe: { rouge: 48, vert: 49, bleu: 50, cyan: 51, jaune: 52, violet: 53, blanc: 54 },
+  run: { rouge: 84, vert: 85, bleu: 86, jaune: 87, cyan: 88, violet: 89, blanc: 90 },
+  tail: { rouge: 77, vert: 78, bleu: 79, jaune: 80, cyan: 81, violet: 82, blanc: 83 },
+  open: { rouge: 38, vert: 39, bleu: 40, jaune: 41, cyan: 42, violet: 43, blanc: 44 },
+};
+const FX = [
+  { re: 'arc en ciel|multicolore|toutes les couleurs|degrade|fondu', id: 10, name: 'Arc-en-ciel', kind: 'rainbow' },
+  { re: 'strob\\w*|flash\\w*|clignot\\w*', id: 7, name: 'Stroboscope', kind: 'strobe' },
+  { re: 'respir\\w*|pulse|pulsation|battement|souffle', id: 45, name: 'Respiration', kind: 'breathe', v: 'breathe' },
+  { re: 'chenillard|course|defil\\w*|qui court|qui tourne', id: 91, name: 'Chenillard', kind: 'run', v: 'run' },
+  { re: 'trainee|etoile filante|comete', id: 76, name: 'Comète', kind: 'tail', v: 'tail' },
+  { re: 'vague|vagues|cascade|riviere', id: 55, name: 'Vague', kind: 'rainbow' },
+  { re: 'rideau|ouverture', id: 35, name: 'Rideau', kind: 'open', v: 'open' },
+  { re: 'scintill\\w*|paillette\\w*|petill\\w*|etincel\\w*', id: 26, name: 'Scintillement', kind: 'twinkle' },
+  { re: 'saut\\w*|sautill\\w*', id: 4, name: 'Sauts de couleur', kind: 'jump' },
+  { re: 'boucle|automatique|mode auto|demo', id: 1, name: 'Boucle auto', kind: 'rainbow' },
+];
+const MOODS = [
+  { re: 'coucher de soleil|soleil couchant|sunset', name: 'Coucher de soleil', hue: 16, sat: 100, bri: 60 },
+  { re: 'chill|detente|calme|zen|relax\\w*', name: 'Chill', hue: 265, sat: 70, bri: 40 },
+  { re: 'romanti\\w*|amour|love', name: 'Romantique', hue: 342, sat: 90, bri: 30 },
+  { re: 'nuit|dodo|dormir|veilleuse|sommeil', name: 'Veilleuse', hue: 25, sat: 100, bri: 6 },
+  { re: 'lecture|lire|travail|bosser|etudier|devoirs', name: 'Lecture', hue: 0, sat: 0, bri: 100 },
+  { re: 'cinema|film|serie|netflix', name: 'Cinéma', hue: 232, sat: 100, bri: 12 },
+  { re: 'ocean|mer|plage|piscine', name: 'Océan', hue: 195, sat: 90, bri: 70 },
+  { re: 'foret|nature|jungle', name: 'Forêt', hue: 125, sat: 85, bri: 55 },
+  { re: 'feu|cheminee|braise', name: 'Feu de cheminée', hue: 14, sat: 100, bri: 45 },
+  { re: 'fete|soiree|party|teuf', name: 'Fête', fx: 'Boucle auto' },
+  { re: 'gaming|gamer|jeu video|jeux video|playstation|ps5', name: 'Gaming', fx: 'Arc-en-ciel', bri: 100 },
+  { re: 'noel', name: 'Noël', fx: { id: 58, name: 'Noël', kind: 'run', hue: 0, sat: 100, alt: 120 } },
+];
+const SAYS = [
+  'Mets en rouge', 'Bleu ciel', 'Arc-en-ciel', 'Violet qui respire', 'Baisse la lumière',
+  'Luminosité 30 %', 'À fond', 'Plus vite', 'Ambiance chill', 'Mode fête', 'Couleur au hasard', 'Éteins',
+];
+
+// ---------- État ----------
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('led-' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('led-' + k, JSON.stringify(v)); } catch {} },
+};
+const S = { on: true, hue: 0, sat: 100, bri: store.get('bri', 80), speed: store.get('spd', 50), fx: null, name: 'rouge' };
+
+// ---------- Bluetooth ----------
+const $ = id => document.getElementById(id);
+let dev = null, ch = null, chain = Promise.resolve(), retries = 0;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const send = bytes => {
+  chain = chain.then(async () => {
+    if (!ch) return;
+    if (ch.writeValueWithoutResponse) await ch.writeValueWithoutResponse(bytes);
+    else await ch.writeValue(bytes);
+    await sleep(40);
+  }).catch(e => console.warn('écriture', e));
+  return chain;
+};
+function setConn(state, label) {
+  const b = $('conn');
+  b.className = state;
+  b.querySelector('span').textContent = label;
+}
+async function attach() {
+  setConn('wait', 'Connexion…');
+  const server = await dev.gatt.connect();
+  const svc = await server.getPrimaryService(0xfff0);
+  ch = await svc.getCharacteristic(0xfff3);
+  retries = 0;
+  setConn('on', 'Connecté · ' + (dev.name || 'lumière'));
+}
+async function connect(any) {
+  if (!navigator.bluetooth) {
+    say('Ce navigateur ne gère pas le Bluetooth. Ouvre la page dans Chrome sur Android.', true);
+    return;
+  }
+  if (dev?.gatt?.connected) { retries = 9; dev.gatt.disconnect(); say('Lumière déconnectée.'); return; }
+  try {
+    dev = await navigator.bluetooth.requestDevice(any
+      ? { acceptAllDevices: true, optionalServices: [0xfff0] }
+      : { filters: [{ services: [0x2022] }, { namePrefix: 'GATT' }], optionalServices: [0xfff0] });
+    if (!dev.watched) { dev.watched = true; dev.addEventListener('gattserverdisconnected', lost); }
+    await attach();
+    say('Lumière connectée. Parle !');
+  } catch (e) {
+    ch = null;
+    setConn('', 'Connecter la lumière');
+    if (e.name === 'NotFoundError') return; // liste fermée sans choisir
+    say('Connexion impossible : ' + (e.message || e.name) + '. Ferme l\'appli MR Star et réessaie.', true);
+  }
+}
+async function lost() {
+  ch = null;
+  if (retries++ < 3) {
+    setConn('wait', 'Reconnexion…');
+    await sleep(800);
+    try { await attach(); return; } catch {}
+  }
+  setConn('', 'Connecter la lumière');
+}
+
+// ---------- Actions ----------
+function power(on) {
+  S.on = on;
+  send(P.power(on));
+}
+function wake() { if (!S.on) power(true); }
+function setColor(h, s, name) {
+  wake();
+  Object.assign(S, { hue: h, sat: s, fx: null, name });
+  send(P.color(h, s));
+}
+function setFx(fx) {
+  wake();
+  S.fx = fx;
+  if (fx.hue != null) Object.assign(S, { hue: fx.hue, sat: fx.sat ?? 100 });
+  send(P.effect(fx.id));
+}
+function setBri(p) {
+  S.bri = Math.round(clamp(p, 1, 100));
+  store.set('bri', S.bri);
+  send(P.bright(S.bri));
+}
+function setSpeed(p) {
+  S.speed = Math.round(clamp(p, 1, 100));
+  store.set('spd', S.speed);
+  send(P.speed(S.speed));
+}
+
+// ---------- Compréhension des phrases ----------
+const norm = s => ' ' + s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+  .replace(/%/g, ' % ').replace(/[^a-z0-9%]+/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+const has = (t, re) => new RegExp(' (' + re + ') ').test(t);
+const findColor = (t, compoundOnly) => {
+  for (const [re, name, h, s, base] of COLORS) {
+    if (compoundOnly && !re.includes(' ')) continue;
+    if (has(t, re)) return { name, h, s, base };
+  }
+  return null;
+};
+const fxByName = n => FX.find(f => f.name === n);
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+function parse(raw) {
+  const t = norm(raw);
+  const done = [];
+  if (has(t, 'eteins|eteint|eteindre|eteignez|eteigne|coupe|off|extinction|stop la lumiere')) {
+    power(false);
+    return ['Lumière éteinte'];
+  }
+  if (has(t, 'allume|allumer|allumez|rallume|on')) { if (!S.on) power(true); done.push('Allumée'); }
+
+  // Vitesse des effets
+  let speedDone = false;
+  if (has(t, 'plus vite|accelere\\w*|plus rapide|vitesse max\\w*')) { setSpeed(S.speed + 25); speedDone = true; done.push('Plus vite'); }
+  else if (has(t, 'moins vite|ralenti\\w*|plus lent|plus lentement|vitesse min\\w*')) { setSpeed(S.speed - 25); speedDone = true; done.push('Plus lent'); }
+
+  // Luminosité
+  let briSet = false;
+  const m = t.match(/ (\d{1,3}) (% |pour ?cent )/) || t.match(/ (?:lumiere|luminosite|intensite|puissance)\D{0,14}?(\d{1,3}) /);
+  if (m) { setBri(+m[1]); briSet = true; }
+  else if (!speedDone && has(t, 'a fond|maximum|max|plein pot|full')) { setBri(100); briSet = true; }
+  else if (!speedDone && has(t, 'minimum|au mini|tres faible|tres bas')) { setBri(5); briSet = true; }
+  else if (has(t, 'moitie|a moitie')) { setBri(50); briSet = true; }
+  else if (!speedDone && has(t, 'plus fort|plus lumineu\\w*|plus de lumiere|augmente\\w*|monte\\w*|plus clair|plus intense')) { setBri(S.bri + 20); briSet = true; }
+  else if (!speedDone && has(t, 'moins fort|moins lumineu\\w*|baisse\\w*|diminue\\w*|tamise\\w*|plus sombre|plus doux|moins de lumiere|plus faible')) { setBri(S.bri - 20); briSet = true; }
+
+  // Effet, ambiance ou couleur
+  const compound = findColor(t, true);
+  const mood = compound ? null : MOODS.find(x => has(t, x.re));
+  const col = compound || (mood ? null : findColor(t));
+  const fx = FX.find(f => has(t, f.re));
+  if (fx) {
+    const id = col && fx.v ? VAR[fx.v][col.base] : null;
+    if (id) { setFx({ ...fx, id, hue: col.h, sat: col.s }); done.push(fx.name + ' ' + col.name); }
+    else { setFx({ ...fx, hue: null }); done.push(fx.name); }
+  } else if (mood) {
+    if (mood.fx) setFx(typeof mood.fx === 'string' ? { ...fxByName(mood.fx), hue: null } : mood.fx);
+    else setColor(mood.hue, mood.sat, mood.name.toLowerCase());
+    if (mood.bri && !briSet) { setBri(mood.bri); }
+    done.push('Ambiance ' + mood.name.toLowerCase());
+  } else if (col) {
+    setColor(col.h, col.s, col.name);
+    done.push(cap(col.name));
+  } else if (has(t, 'hasard|surprise|aleatoire|n importe|au pif')) {
+    const h = Math.floor(Math.random() * 360);
+    setColor(h, 100, 'couleur surprise');
+    done.push('Couleur surprise');
+  }
+  if (briSet) done.push('luminosité ' + S.bri + ' %');
+  return done;
+}
+
+// ---------- Affichage ----------
+function say(text, err) {
+  const r = $('reply');
+  r.textContent = text;
+  r.className = err ? 'err' : '';
+}
+function handle(raw, quiet) {
+  raw = raw.trim();
+  if (!raw) return;
+  $('heard').textContent = '« ' + raw + ' »';
+  const done = parse(raw);
+  if (done.length) {
+    say(done.join(' · ') + (ch ? '' : ' (aperçu : lumière pas connectée)'));
+    navigator.vibrate?.(25);
+  } else if (!quiet) {
+    say('Pas compris. Essaie « mets en bleu » ou « arc-en-ciel ».', true);
+  }
+  refresh();
+}
+
+const strip = $('strip');
+const N = 24;
+strip.innerHTML = '<b></b>'.repeat(N);
+const dots = [...strip.children];
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const light = (h, s) => `hsl(${h} ${s}% ${50 + (100 - s) * 0.45}%)`;
+const hash = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5; return x - Math.floor(x); };
+
+function draw(now) {
+  const T = still.matches ? 0 : now / 1000 * (0.35 + S.speed / 45);
+  const fx = S.fx, multi = fx && fx.hue == null;
+  dots.forEach((d, i) => {
+    let h = S.hue, s = S.sat, l = S.on ? 1 : 0;
+    if (S.on && fx) {
+      switch (fx.kind) {
+        case 'rainbow': h = (T * 60 + i * 360 / N) % 360; s = 100; break;
+        case 'jump': h = Math.floor(T * 2) % 7 * 51; s = 100; break;
+        case 'strobe': if (multi) { h = Math.floor(T * 6) % 7 * 51; s = 100; } l = Math.floor(T * 12) % 2 ? 1 : 0.05; break;
+        case 'breathe': if (multi) { h = Math.floor(T / 3.14) % 7 * 51; s = 100; } l = 0.1 + 0.9 * (0.5 + 0.5 * Math.sin(T * 2)); break;
+        case 'run': case 'tail': {
+          const p = (T * 8) % N, k = (p - i + N) % N;
+          if (multi) { h = Math.floor(T * 8 / N) * 51 % 360; s = 100; }
+          if (fx.alt != null && Math.floor(i / 3) % 2) h = fx.alt;
+          l = fx.kind === 'tail' ? Math.max(0.05, 1 - k / 7) : (k < 4 ? 1 : 0.12);
+          if (fx.alt != null) l = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(T * 3 - i * 0.6));
+          break;
+        }
+        case 'open': { const c = (N - 1) / 2, r = (T * 5) % (c + 5); if (multi) { h = Math.floor(T * 5 / (c + 5)) * 51 % 360; s = 100; } l = Math.abs(i - c) <= r ? 1 : 0.06; break; }
+        case 'twinkle': { const z = hash(i, Math.floor(T * 7)); if (multi) { h = z * 360; s = 100; } l = z > 0.55 ? 1 : 0.1; break; }
+      }
+    }
+    const b = l * (0.25 + 0.75 * S.bri / 100);
+    const c = light(h, s);
+    d.style.background = l ? c : '#22222c';
+    d.style.opacity = (0.15 + 0.85 * b).toFixed(3);
+    d.style.boxShadow = l ? `0 0 ${(4 + 18 * b).toFixed(1)}px ${c}` : 'none';
+  });
+  requestAnimationFrame(draw);
+}
+
+function refresh() {
+  const multi = S.fx && S.fx.hue == null;
+  document.documentElement.style.setProperty('--led', !S.on ? 'hsl(250 8% 45%)' : multi ? 'hsl(200 90% 60%)' : light(S.hue, S.sat));
+  $('bri').value = S.bri; $('briV').textContent = S.bri + ' %';
+  $('spd').value = S.speed; $('spdV').textContent = S.speed;
+  document.querySelectorAll('#colors button').forEach(b => b.classList.toggle('sel', !S.fx && S.on && b.dataset.n === S.name));
+  document.querySelectorAll('#fxs button').forEach(b => b.classList.toggle('sel', !!S.fx && S.on && S.fx.name === b.dataset.n));
+}
+
+// ---------- Pastilles ----------
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+$('colors').innerHTML = CHIP_COLORS.map(n => {
+  const c = COLORS.find(x => x[1] === n);
+  return `<button type="button" data-n="${esc(n)}"><span style="background:${light(c[2], c[3])}"></span>${esc(cap(n))}</button>`;
+}).join('');
+$('fxs').innerHTML = FX.map(f => `<button type="button" data-n="${esc(f.name)}">${esc(f.name)}</button>`).join('');
+$('moods').innerHTML = MOODS.map(m => `<button type="button" data-n="${esc(m.name)}">${esc(m.name)}</button>`).join('');
+$('says').innerHTML = SAYS.map(s => `<li><button type="button">« ${esc(s)} »</button></li>`).join('');
+
+$('colors').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const c = COLORS.find(x => x[1] === b.dataset.n);
+  setColor(c[2], c[3], c[1]); say(cap(c[1])); refresh();
+});
+$('fxs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  setFx({ ...fxByName(b.dataset.n), hue: null }); say(b.dataset.n); refresh();
+});
+$('moods').addEventListener('click', e => { const b = e.target.closest('button'); if (b) handle('ambiance ' + b.dataset.n); });
+$('says').addEventListener('click', e => { const b = e.target.closest('button'); if (b) handle(b.textContent.replace(/[«»]/g, '')); });
+$('onBtn').addEventListener('click', () => { power(true); say('Allumée'); refresh(); });
+$('offBtn').addEventListener('click', () => { power(false); say('Lumière éteinte'); refresh(); });
+$('conn').addEventListener('click', () => connect(false));
+$('any').addEventListener('click', () => connect(true));
+$('typed').addEventListener('submit', e => { e.preventDefault(); handle($('cmd').value); $('cmd').value = ''; });
+
+let briT, spdT;
+$('bri').addEventListener('input', e => { S.bri = +e.target.value; refresh(); clearTimeout(briT); briT = setTimeout(() => setBri(S.bri), 90); });
+$('spd').addEventListener('input', e => { S.speed = +e.target.value; refresh(); clearTimeout(spdT); spdT = setTimeout(() => setSpeed(S.speed), 90); });
+
+// ---------- Voix ----------
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let rec = null, live = false, free = false, lock = null;
+
+function listen() {
+  if (!SR) { say('La reconnaissance vocale ne marche pas dans ce navigateur. Utilise Chrome, ou écris ta commande.', true); return; }
+  if (live) { stop(); return; }
+  rec = new SR();
+  rec.lang = 'fr-FR';
+  rec.interimResults = true;
+  rec.continuous = false; // une phrase par écoute ; en mains libres on relance après chaque phrase
+  rec.onresult = e => {
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const r = e.results[i], text = r[0].transcript;
+      if (r.isFinal) handle(text, free);
+      else $('heard').textContent = '« ' + text + '… »';
+    }
+  };
+  rec.onerror = e => {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { free = false; $('free').checked = false; say('Autorise le micro pour cette page dans Chrome.', true); }
+    else if (e.error === 'network') say('La reconnaissance vocale a besoin d\'Internet.', true);
+  };
+  rec.onend = () => {
+    live = false; ui();
+    if (free && document.visibilityState === 'visible') setTimeout(() => { if (free && !live) listen(); }, 250);
+  };
+  try { rec.start(); live = true; ui(); } catch {}
+}
+function stop() { free = false; $('free').checked = false; keepAwake(); rec?.stop(); live = false; ui(); }
+function ui() {
+  $('mic').classList.toggle('live', live);
+  $('mic').setAttribute('aria-label', live ? 'Arrêter l\'écoute' : 'Parler');
+  $('hint').textContent = live ? (free ? 'J\'écoute en continu… parle quand tu veux' : 'Je t\'écoute…') : 'Appuie sur le micro et dis « mets en rouge »';
+}
+async function keepAwake() {
+  try { lock = free ? await navigator.wakeLock?.request('screen') : (lock?.release(), null); } catch {}
+}
+$('mic').addEventListener('click', listen);
+$('free').addEventListener('change', e => {
+  free = e.target.checked; keepAwake();
+  if (free && !live) listen();
+  if (!free && live) rec?.stop();
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && free) { keepAwake(); if (!live) listen(); }
+});
+
+if (!navigator.bluetooth) setConn('', 'Bluetooth indisponible ici');
+window.ledParse = parse; // pratique pour tester
+refresh();
+requestAnimationFrame(draw);
+}
+</script>
+</body>
+</html>
