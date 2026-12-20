@@ -188,6 +188,14 @@ cd android
 ./gradlew testDebugUnitTest assembleRelease   # → app/build/outputs/apk/release/app-release.apk
 ```
 
+Voix réaliste (ElevenLabs) : chaque phrase que Jarvis peut dire (129, ≈ 3 000
+caractères, liste donnée par `Talk.catalog()`) est enregistrée une fois et rangée
+dans `app/src/main/assets/voice/<nom>.mp3` ; l'appli les enchaîne (« Bien sûr. »
++ « Je la mets en rouge. » + « Autre chose, monsieur ? »). Sans ce dossier, elle
+utilise la voix du téléphone. Préparer les fichiers : `tools/voice/voice.py`
+(liste à enregistrer, silence retiré, volume égalisé, vérification par la
+reconnaissance vocale) ; un test vérifie qu'il ne manque aucune phrase.
+
 `app/jarvis-debug.keystore` (mots de passe `jarvis-led`) n'a rien de secret :
 il sert seulement à ce que chaque nouvelle version s'installe par-dessus
 l'ancienne. Test de la chaîne vocale sur de vrais enregistrements :

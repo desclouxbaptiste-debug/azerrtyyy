@@ -201,7 +201,7 @@ class MainActivity : Activity() {
         voiceRow.addView(button("Changer de voix") {
             val v = voice ?: return@button
             v.next()
-            v.say("Voici ma voix, ${Talk.SIR}. Elle vous convient ?")
+            v.say(Talk.sample())
             refresh()
         }, LinearLayout.LayoutParams(0, -2, 1f))
         voiceRow.addView(View(this), LinearLayout.LayoutParams(px(8), 1))
@@ -260,7 +260,7 @@ class MainActivity : Activity() {
         if (phrase.isBlank()) return
         val p = Parser.parse(phrase, Led.state)
         Bus.heard = phrase
-        val talk = speak && Voice.talkOn(this) && voice?.french == true
+        val talk = speak && Voice.talkOn(this) && voice?.canSpeak() == true
         if (p.summary.isEmpty()) {
             Bus.reply = "Pas compris"; Bus.changed()
             if (talk) voice?.say(Talk.pardon())
@@ -310,15 +310,17 @@ class MainActivity : Activity() {
         forgetBtn.visibility = if (learned.isEmpty()) View.GONE else View.VISIBLE
 
         val v = voice
-        val count = v?.voices()?.size ?: 0
+        val count = v?.options()?.size ?: 0
         voiceInfo.text = when {
-            v == null || !v.ready -> "Préparation de la voix…"
+            v == null -> ""
+            v.usingHd() -> "Voix réaliste de Jarvis (enregistrée, ${v.index() + 1} sur $count). Elle passe par le volume des médias."
+            !v.ready -> "Préparation de la voix…"
             !v.french -> "Aucune voix française sur ce téléphone : installe-la (gratuit, elle marche sans Internet)."
-            count > 1 -> "Voix ${v.index() + 1} sur $count. Elle passe par le volume des médias."
+            count > 1 -> "Voix du téléphone, ${v.index() + 1} sur $count. Elle passe par le volume des médias."
             else -> "Voix du téléphone. Elle passe par le volume des médias."
         }
-        voiceRow.visibility = if (v?.french == true) View.VISIBLE else View.GONE
-        installBtn.visibility = if (v?.ready == true && !v.french) View.VISIBLE else View.GONE
+        voiceRow.visibility = if (v?.canSpeak() == true) View.VISIBLE else View.GONE
+        installBtn.visibility = if (v != null && v.ready && !v.french && !v.hd) View.VISIBLE else View.GONE
 
         val pm = getSystemService(POWER_SERVICE) as PowerManager
         batteryBox.visibility = if (pm.isIgnoringBatteryOptimizations(packageName)) View.GONE else View.VISIBLE

@@ -45,7 +45,7 @@ class MainActivityTest {
         tts.onInitListener.onInit(TextToSpeech.SUCCESS)
         ShadowLooper.idleMainLooper()
         assertEquals("fr-fr-x-frd-local", tts.currentVoice?.name)   // la voix d'homme d'abord
-        assertTrue(all(root).filterIsInstance<TextView>().any { it.text.startsWith("Voix 1 sur 2") })
+        assertTrue(all(root).filterIsInstance<TextView>().any { it.text.startsWith("Voix du téléphone, 1 sur 2") })
 
         // Activer Jarvis sans la voix téléchargée : un message l'explique
         root.find<Button>("Activer Jarvis").performClick()

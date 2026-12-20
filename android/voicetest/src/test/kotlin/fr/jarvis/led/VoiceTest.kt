@@ -52,20 +52,20 @@ class VoiceTest {
             }
             val ev = object : Events {
                 override fun wake() { log += "bip" }
-                override fun ready() = speak(Talk.yes(), 1500, true)
+                override fun ready() = speak(Talk.yes().text, 1500, true)
                 override fun idle() {}
                 override fun partial(text: String) {}
                 override fun command(text: String): Boolean {
                     val r = Parser.parse(text, state)
                     if (r.summary.isEmpty()) {
                         val a = Talk.social(text) ?: run { log += "?« $text »"; return false }
-                        done += a.line
-                        speak(a.line, 1200, a.listen)
+                        done += a.line.text
+                        speak(a.line.text, 1200, a.listen)
                         return true
                     }
                     done += r.summary
                     log += "« $text » → ${r.summary}"
-                    speak(Talk.done(r, true), 4000, true)
+                    speak(Talk.done(r, true).text, 4000, true)
                     return true
                 }
                 override fun failed(lastText: String) { if (lastText.isNotBlank()) log += "pas compris « $lastText »" }

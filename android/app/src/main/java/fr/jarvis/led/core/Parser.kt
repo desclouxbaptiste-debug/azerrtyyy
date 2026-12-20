@@ -13,9 +13,12 @@ sealed class Action {
 
 /**
  * Résultat d'une phrase : les commandes à envoyer, un résumé à afficher (vide = pas compris)
- * et ce que Jarvis dit qu'il fait (« je la mets en rouge, à 40 % »).
+ * et ce que Jarvis dit qu'il fait, en morceaux ([parts] : « je la mets en rouge », « à 40 % »)
+ * et en une phrase ([speech] : « je la mets en rouge, à 40 % »).
  */
-class Parsed(val actions: List<Action>, val summary: String, val speech: String = "")
+class Parsed(val actions: List<Action>, val summary: String, val parts: List<String> = emptyList()) {
+    val speech: String get() = Parser.spoken(parts)
+}
 
 /** Comprend les phrases en français : couleurs, effets, ambiances, luminosité, vitesse, marche/arrêt. */
 object Parser {
@@ -179,7 +182,7 @@ object Parser {
     fun parse(raw: String, st: LedState): Parsed {
         var t = norm(raw).replace(" pour cent ", " % ").replace(" pourcent ", " % ").replace(" pourcents ", " % ")
         t = numbersToDigits(t)
-        if (has(t, OFF)) return Parsed(listOf(Action.Power(false)), "Lumière éteinte", "j'éteins la lumière")
+        if (has(t, OFF)) return Parsed(listOf(Action.Power(false)), "Lumière éteinte", listOf(OFF_SAY))
 
         val acts = ArrayList<Action>()
         val done = ArrayList<String>()
@@ -187,14 +190,14 @@ object Parser {
         var on = st.on
         fun ensureOn() { if (!on) { acts += Action.Power(true); on = true } }
 
-        if (has(t, ON)) { acts += Action.Power(true); on = true; done += "Allumée"; say += "j'allume la lumière" }
+        if (has(t, ON)) { acts += Action.Power(true); on = true; done += "Allumée"; say += ON_SAY }
 
         // Vitesse des effets
         var speedDone = false
         if (has(t, "plus vite|accelere\\w*|plus rapide|vitesse max\\w*")) {
-            acts += Action.Speed(pct(st.speed + 25)); speedDone = true; done += "Plus vite"; say += "j'accélère l'effet"
+            acts += Action.Speed(pct(st.speed + 25)); speedDone = true; done += "Plus vite"; say += FASTER
         } else if (has(t, "moins vite|ralenti\\w*|plus lent|plus lentement|vitesse min\\w*")) {
-            acts += Action.Speed(pct(st.speed - 25)); speedDone = true; done += "Plus lent"; say += "je ralentis l'effet"
+            acts += Action.Speed(pct(st.speed - 25)); speedDone = true; done += "Plus lent"; say += SLOWER
         }
 
         // Luminosité
@@ -221,7 +224,7 @@ object Parser {
         if (fx != null) {
             ensureOn()
             val id = if (col?.base != null && fx.variant != null) VAR[fx.variant]?.get(col.base) else null
-            if (id != null && col != null) { acts += Action.Effect(id); done += fx.name + " " + col.name; say += "je lance ${fx.say} en ${col.name}" }
+            if (id != null && col != null) { acts += Action.Effect(id); done += fx.name + " " + col.name; say += "je lance ${fx.say} en ${col.base}" }
             else { acts += Action.Effect(fx.id); done += fx.name; say += "je lance ${fx.say}" }
         } else if (mood != null) {
             ensureOn()
@@ -238,31 +241,57 @@ object Parser {
             ensureOn()
             acts += Action.Color(Random.nextInt(360), 100)
             done += "Couleur surprise"
-            say += "je choisis une couleur au hasard"
+            say += SURPRISE
         }
 
         if (bri != null) {
             val b = pct(bri)
             acts += Action.Brightness(b)
             done += "luminosité $b %"
-            if (!moodBri) say += when {
-                say.isNotEmpty() -> "à $b %"
-                b == 100 -> "je mets la lumière à fond"
-                b > st.bri -> "j'augmente la lumière à $b %"
-                b < st.bri -> "je baisse la lumière à $b %"
-                else -> "je règle la lumière à $b %"
+            if (!moodBri) {
+                if (say.isEmpty()) say += when {
+                    b == 100 -> FULL
+                    b > st.bri -> BRI_VERBS[0]
+                    b < st.bri -> BRI_VERBS[1]
+                    else -> BRI_VERBS[2]
+                }
+                if (say.last() != FULL) say += "à $b %"
             }
         }
-        return Parsed(acts, done.joinToString(" · "), spoken(say))
+        return Parsed(acts, done.joinToString(" · "), say)
     }
 
+    private const val OFF_SAY = "j'éteins la lumière"
+    private const val ON_SAY = "j'allume la lumière"
+    private const val FASTER = "j'accélère l'effet"
+    private const val SLOWER = "je ralentis l'effet"
+    private const val SURPRISE = "je choisis une couleur au hasard"
+    private const val FULL = "je mets la lumière à fond"
+    private val BRI_VERBS = listOf("j'augmente la lumière", "je baisse la lumière", "je règle la lumière")
+    /** Les pourcentages enregistrés pour la voix de Jarvis (les autres sont seulement affichés). */
+    val SPOKEN_PERCENTS = (5..100 step 5).toList()
+
     /** « j'allume la lumière » + « je la mets en rouge » + « à 40 % » → « j'allume la lumière et je la mets en rouge, à 40 % ». */
-    private fun spoken(parts: List<String>): String {
+    fun spoken(parts: List<String>): String {
         val out = StringBuilder()
         for ((i, part) in parts.withIndex()) {
-            if (i > 0) out.append(if (part.startsWith("à ")) ", " else " et ")
+            if (i > 0) out.append(if (!part.startsWith("à ")) " et " else if (parts[i - 1] in BRI_VERBS) " " else ", ")
             out.append(part)
         }
         return out.toString()
+    }
+
+    /** Tous les morceaux que Jarvis peut dire après une commande (pour enregistrer sa voix). */
+    fun allParts(): List<String> {
+        val out = ArrayList<String>()
+        out += listOf(OFF_SAY, ON_SAY, FASTER, SLOWER, SURPRISE, FULL) + BRI_VERBS
+        for (fx in FX) {
+            out += "je lance ${fx.say}"
+            VAR[fx.variant]?.keys?.forEach { out += "je lance ${fx.say} en $it" }
+        }
+        MOODS.forEach { out += "je passe en ambiance " + it.name.lowercase() }
+        COLORS.forEach { out += "je la mets en ${it.name}" }
+        SPOKEN_PERCENTS.forEach { out += "à $it %" }
+        return out.distinct()
     }
 }

@@ -128,11 +128,11 @@ class JarvisService : Service() {
     }
 
     /** Jarvis parle si sa voix est activée et prête ; sinon l'appli fait des bips. */
-    private fun talking() = Voice.talkOn(this) && voice?.ready == true && voice?.french == true
+    private fun talking() = Voice.talkOn(this) && voice?.canSpeak() == true
 
     /** Après la phrase : écouter une commande sans « OK Jarvis », ou revenir à l'attente du nom. */
-    private fun say(line: String, thenListen: Boolean) {
-        show("Jarvis : «\u00A0$line\u00A0»")
+    private fun say(line: Talk.Line, thenListen: Boolean) {
+        show("Jarvis : «\u00A0${line.text}\u00A0»")
         val next = {
             if (thenListen) {
                 pipe?.listen(SystemClock.elapsedRealtime())

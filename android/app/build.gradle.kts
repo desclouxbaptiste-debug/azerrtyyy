@@ -64,4 +64,5 @@ dependencies {
 tasks.withType<Test>().configureEach {
     // Capture d'écran de l'appli pendant le test de l'écran (facultatif)
     providers.gradleProperty("shot").orNull?.let { systemProperty("shot", it) }
+    providers.gradleProperty("catalog").orNull?.let { systemProperty("catalog", it) }
 }
