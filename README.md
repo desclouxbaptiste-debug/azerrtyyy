@@ -158,3 +158,31 @@ Bluetooth **MR Star** à la voix depuis Chrome sur Android : « mets en rouge »
 - Ouvre-la en HTTPS dans Chrome (pas dans une appli) et ferme l'appli MR Star
   avant de connecter : la lumière n'accepte qu'une connexion à la fois.
 - Une fois déployée avec le site Next.js, elle est servie à `/leds.html`.
+
+## Appli Android Jarvis LED (`android/`)
+
+La vraie appli : Jarvis écoute même **écran éteint** (service au premier plan
+avec une notification « Arrêter ») et pilote la lumière MR Star en Bluetooth.
+
+- « OK Jarvis » → bip → « mets la LED en rouge », ou tout d'une traite.
+- Reconnaissance **hors ligne** avec Vosk : deux petits modèles (anglais pour
+  repérer « Jarvis », français pour vérifier le nom puis comprendre la commande),
+  ≈ 80 Mo téléchargés une fois depuis alphacephei.com au premier lancement.
+  Aucun son ne quitte le téléphone.
+- Si Jarvis ne réagit pas à ta façon de dire son nom, l'appli montre ce qu'il a
+  entendu et peut l'apprendre comme surnom.
+- Code : `core/` (protocole, analyse des phrases, chaîne de reconnaissance) est
+  du Kotlin pur, testé sur ordinateur ; `Led.kt` (Bluetooth), `JarvisService.kt`
+  (micro), `MainActivity.kt` (écran, sans fichiers de mise en page).
+
+Compiler (JDK 17 + SDK Android 35) :
+
+```
+cd android
+./gradlew testDebugUnitTest assembleRelease   # → app/build/outputs/apk/release/app-release.apk
+```
+
+`app/jarvis-debug.keystore` (mots de passe `jarvis-led`) n'a rien de secret :
+il sert seulement à ce que chaque nouvelle version s'installe par-dessus
+l'ancienne. Test de la chaîne vocale sur de vrais enregistrements :
+`./gradlew :voicetest:test -PvoskModels=<dossier des modèles> -PvoskAudio=<dossier avec cases.tsv>`.

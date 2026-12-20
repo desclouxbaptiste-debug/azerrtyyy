@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Micro blanc au-dessus d'un petit ruban de LED de couleurs -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFF" android:pathData="M47,36 a7,7 0 0 1 14,0 v13 a7,7 0 0 1 -14,0 z" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="3.2" android:strokeLineCap="round"
+        android:pathData="M41,48 a13,13 0 0 0 26,0 M54,61 v6" />
+    <path android:fillColor="#FF3B3B" android:pathData="M31,76 a3.5,3.5 0 1 0 7,0 a3.5,3.5 0 1 0 -7,0 z" />
+    <path android:fillColor="#FFB400" android:pathData="M41.5,76 a3.5,3.5 0 1 0 7,0 a3.5,3.5 0 1 0 -7,0 z" />
+    <path android:fillColor="#2EE07A" android:pathData="M52,76 a3.5,3.5 0 1 0 7,0 a3.5,3.5 0 1 0 -7,0 z" />
+    <path android:fillColor="#3D8BFF" android:pathData="M62.5,76 a3.5,3.5 0 1 0 7,0 a3.5,3.5 0 1 0 -7,0 z" />
+    <path android:fillColor="#B45CFF" android:pathData="M73,76 a3.5,3.5 0 1 0 7,0 a3.5,3.5 0 1 0 -7,0 z" />
+</vector>
