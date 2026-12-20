@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LED à la voix</title>
-<meta name="claude:search" content="Télécommande vocale pour ruban LED Bluetooth MR Star. On connecte la lumière, on appuie sur le micro et on dit « mets en rouge », « arc-en-ciel » ou « baisse la lumière ». Page sombre avec un ruban de LED lumineux qui prend la couleur choisie, un gros bouton micro, des pastilles de couleurs, d'effets et d'ambiances.">
+<meta name="claude:search" content="Télécommande vocale pour ruban LED Bluetooth MR Star, avec un mot d'activation « OK Jarvis ». On connecte la lumière, on active l'écoute permanente et on dit « OK Jarvis, mets la LED en rouge », « arc-en-ciel » ou « baisse la lumière ». Page sombre avec un ruban de LED lumineux qui prend la couleur choisie, un gros bouton micro, des pastilles de couleurs, d'effets et d'ambiances.">
 <meta name="theme-color" content="#07070b">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,6 +61,15 @@ input[type=range]{width:100%;accent-color:var(--led);height:32px}
 .help{padding-left:20px;margin:0}
 #any{background:none;border:0;color:color-mix(in srgb,var(--led) 50%,white);text-decoration:underline;padding:10px 0;min-height:44px}
 .note{color:var(--mute);font-size:14px;margin-top:10px}
+#mic.idle::after{animation-duration:2.8s}
+#mic.armed{background:color-mix(in srgb,var(--led) 55%,#101018);box-shadow:0 0 44px var(--led)}
+.lead{color:#d6d4e4}
+.field{display:grid;gap:6px;margin:16px 0 4px;max-width:420px}
+.field input{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--panel);padding:0 14px;font-size:16px}
+#night{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;color:#4a4858}
+#night[hidden]{display:none}
+#night p{margin:0;font-size:22px;color:#77748a}
+#night.armed p{color:var(--led)}
 @media (prefers-reduced-motion:reduce){#mic.live::after{animation:none;opacity:.6}}
 </style>
 </head>
@@ -82,12 +91,21 @@ input[type=range]{width:100%;accent-color:var(--led);height:32px}
     <p id="hint">Appuie sur le micro et dis « mets en rouge »</p>
     <p id="heard"></p>
     <p id="reply" role="status" aria-live="polite"></p>
-    <label class="free"><input type="checkbox" id="free"> Écoute continue (mains libres)</label>
+    <label class="free"><input type="checkbox" id="jarvis"> Jarvis toujours à l'écoute</label>
     <form id="typed" autocomplete="off">
       <input id="cmd" placeholder="Ou écris : bleu ciel à 40 %" aria-label="Commande écrite">
       <button>Envoyer</button>
     </form>
   </div>
+
+  <section>
+    <h2>Jarvis</h2>
+    <p class="lead">Active « Jarvis toujours à l'écoute » : la page écoute en permanence, mais n'obéit que si ta phrase commence par le mot d'activation, par exemple « OK Jarvis, mets la LED en rouge ». Tu peux aussi dire juste « OK Jarvis », attendre le bip, puis donner ta commande.</p>
+    <label class="field">Mot d'activation <input id="wake" autocomplete="off" spellcheck="false"></label>
+    <label class="free"><input type="checkbox" id="beeps"> Bips de confirmation</label>
+    <div class="chips" style="margin-top:8px"><button type="button" id="nightBtn">Écran noir (Jarvis continue d'écouter)</button></div>
+    <p class="note">La page doit rester ouverte dans Chrome : elle garde l'écran allumé. Si tu verrouilles le téléphone ou changes d'appli, Jarvis s'arrête, puis reprend quand tu reviens sur la page. Tant que Jarvis écoute, ta voix passe par la reconnaissance vocale de Google.</p>
+  </section>
 
   <section>
     <h2>Couleurs</h2>
@@ -117,7 +135,7 @@ input[type=range]{width:100%;accent-color:var(--led);height:32px}
   <section>
     <h2>Ce que tu peux dire</h2>
     <ul class="says" id="says"></ul>
-    <p class="note">Tu peux mélanger : « bleu qui respire », « allume en vert à 30 % », « rouge plus vite ». Touche une phrase pour l'essayer.</p>
+    <p class="note">Tu peux mélanger : « bleu qui respire », « allume en vert à 30 % », « rouge plus vite ». Touche une phrase pour l'essayer. Sans Jarvis, touche le micro et parle directement, sans mot d'activation.</p>
   </section>
 
   <section>
@@ -127,11 +145,13 @@ input[type=range]{width:100%;accent-color:var(--led);height:32px}
       <li><b>Ferme complètement l'appli MR Star</b> : la lumière n'accepte qu'une connexion à la fois.</li>
       <li>Active le Bluetooth et la localisation, puis touche « Connecter la lumière ». Elle s'appelle souvent <b>GATT--DEMO</b>.</li>
       <li>Si elle n'apparaît pas dans la liste, débranche-la et rebranche-la, puis réessaie.</li>
+      <li>Si Jarvis ne réagit pas : vérifie que le micro est autorisé (touche l'icône à gauche de l'adresse dans Chrome) et que tu as Internet.</li>
     </ul>
     <button type="button" id="any">Ma lumière n'apparaît pas : montrer tous les appareils Bluetooth</button>
     <p class="note">Protocole MR Star d'après le travail de la communauté (projets mr-star-ble et cheap-leds). Les couleurs, la luminosité et les effets sont vérifiés sur de vrais contrôleurs ; la vitesse ne l'est pas encore.</p>
   </section>
 </main>
+<div id="night" hidden><p id="nightTxt">Jarvis écoute</p><small>Touche l'écran pour revenir</small></div>
 
 <script>
 {
@@ -217,8 +237,8 @@ const MOODS = [
   { re: 'noel', name: 'Noël', fx: { id: 58, name: 'Noël', kind: 'run', hue: 0, sat: 100, alt: 120 } },
 ];
 const SAYS = [
-  'Mets en rouge', 'Bleu ciel', 'Arc-en-ciel', 'Violet qui respire', 'Baisse la lumière',
-  'Luminosité 30 %', 'À fond', 'Plus vite', 'Ambiance chill', 'Mode fête', 'Couleur au hasard', 'Éteins',
+  'mets la LED en rouge', 'bleu ciel', 'arc-en-ciel', 'violet qui respire', 'baisse la lumière',
+  'luminosité 30 %', 'à fond', 'plus vite', 'ambiance chill', 'mode fête', 'change de couleur', 'éteins la LED',
 ];
 
 // ---------- État ----------
@@ -226,6 +246,7 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('led-' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
   set(k, v) { try { localStorage.setItem('led-' + k, JSON.stringify(v)); } catch {} },
 };
+let wake = store.get('wake', 'OK Jarvis') || 'OK Jarvis';
 const S = { on: true, hue: 0, sat: 100, bri: store.get('bri', 80), speed: store.get('spd', 50), fx: null, name: 'rouge' };
 
 // ---------- Bluetooth ----------
@@ -289,14 +310,14 @@ function power(on) {
   S.on = on;
   send(P.power(on));
 }
-function wake() { if (!S.on) power(true); }
+function ensureOn() { if (!S.on) power(true); }
 function setColor(h, s, name) {
-  wake();
+  ensureOn();
   Object.assign(S, { hue: h, sat: s, fx: null, name });
   send(P.color(h, s));
 }
 function setFx(fx) {
-  wake();
+  ensureOn();
   S.fx = fx;
   if (fx.hue != null) Object.assign(S, { hue: fx.hue, sat: fx.sat ?? 100 });
   send(P.effect(fx.id));
@@ -367,7 +388,7 @@ function parse(raw) {
   } else if (col) {
     setColor(col.h, col.s, col.name);
     done.push(cap(col.name));
-  } else if (has(t, 'hasard|surprise|aleatoire|n importe|au pif')) {
+  } else if (has(t, 'hasard|surprise|aleatoire|n importe|au pif|change de couleur|autre couleur')) {
     const h = Math.floor(Math.random() * 360);
     setColor(h, 100, 'couleur surprise');
     done.push('Couleur surprise');
@@ -377,23 +398,32 @@ function parse(raw) {
 }
 
 // ---------- Affichage ----------
+let nightT;
 function say(text, err) {
   const r = $('reply');
   r.textContent = text;
   r.className = err ? 'err' : '';
+  if (!$('night').hidden) { $('nightTxt').textContent = text; clearTimeout(nightT); nightT = setTimeout(ui, 3000); }
 }
-function handle(raw, quiet) {
+function handle(raw, quiet, shown) {
   raw = raw.trim();
   if (!raw) return;
-  $('heard').textContent = '« ' + raw + ' »';
+  $('heard').textContent = '« ' + (shown || raw) + ' »';
   const done = parse(raw);
   if (done.length) {
     say(done.join(' · ') + (ch ? '' : ' (aperçu : lumière pas connectée)'));
     navigator.vibrate?.(25);
+    beep([660, 990]);
   } else if (!quiet) {
     say('Pas compris. Essaie « mets en bleu » ou « arc-en-ciel ».', true);
+    beep([240]);
   }
   refresh();
+}
+// Commande écrite : on enlève le mot d'activation s'il y est
+function command(text) {
+  const t = norm(text), m = t.match(wakeRe());
+  handle(m ? t.slice(m.index + m[0].length) : text, false, text.trim());
 }
 
 const strip = $('strip');
@@ -453,7 +483,10 @@ $('colors').innerHTML = CHIP_COLORS.map(n => {
 }).join('');
 $('fxs').innerHTML = FX.map(f => `<button type="button" data-n="${esc(f.name)}">${esc(f.name)}</button>`).join('');
 $('moods').innerHTML = MOODS.map(m => `<button type="button" data-n="${esc(m.name)}">${esc(m.name)}</button>`).join('');
-$('says').innerHTML = SAYS.map(s => `<li><button type="button">« ${esc(s)} »</button></li>`).join('');
+function renderSays() {
+  $('says').innerHTML = SAYS.map(s => `<li><button type="button" data-c="${esc(s)}">« ${esc(wake)}, ${esc(s)} »</button></li>`).join('');
+}
+renderSays();
 
 $('colors').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
@@ -465,63 +498,169 @@ $('fxs').addEventListener('click', e => {
   setFx({ ...fxByName(b.dataset.n), hue: null }); say(b.dataset.n); refresh();
 });
 $('moods').addEventListener('click', e => { const b = e.target.closest('button'); if (b) handle('ambiance ' + b.dataset.n); });
-$('says').addEventListener('click', e => { const b = e.target.closest('button'); if (b) handle(b.textContent.replace(/[«»]/g, '')); });
+$('says').addEventListener('click', e => { const b = e.target.closest('button'); if (b) handle(b.dataset.c, false, wake + ', ' + b.dataset.c); });
 $('onBtn').addEventListener('click', () => { power(true); say('Allumée'); refresh(); });
 $('offBtn').addEventListener('click', () => { power(false); say('Lumière éteinte'); refresh(); });
 $('conn').addEventListener('click', () => connect(false));
 $('any').addEventListener('click', () => connect(true));
-$('typed').addEventListener('submit', e => { e.preventDefault(); handle($('cmd').value); $('cmd').value = ''; });
+$('typed').addEventListener('submit', e => { e.preventDefault(); command($('cmd').value); $('cmd').value = ''; });
 
 let briT, spdT;
 $('bri').addEventListener('input', e => { S.bri = +e.target.value; refresh(); clearTimeout(briT); briT = setTimeout(() => setBri(S.bri), 90); });
 $('spd').addEventListener('input', e => { S.speed = +e.target.value; refresh(); clearTimeout(spdT); spdT = setTimeout(() => setSpeed(S.speed), 90); });
 
-// ---------- Voix ----------
+// ---------- Voix et Jarvis ----------
+// Jarvis écoute en boucle (une phrase par écoute, relancée aussitôt) et n'obéit qu'aux
+// phrases qui commencent par le mot d'activation. « OK Jarvis » seul ouvre 7 secondes d'écoute.
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let rec = null, live = false, free = false, lock = null;
+const JARVIS = 'jarvis|jarviss|jarvisse|jarvys|jarvi|jervis|djarvis|jarvice|jar vis|charvis|garvis|gervais';
+let rec = null, live = false, jarvis = false, oneShot = false, armedUntil = 0, armT, lock = null, ac = null, startedAt = 0;
+let beeps = store.get('beeps', true);
 
-function listen() {
+function wakeRe() {
+  const w = norm(wake).trim().replace(/^(ok|okay|hey|he|dis|eh) /, '');
+  const core = !w || w === 'jarvis' ? JARVIS : w;
+  return new RegExp(' (?:(?:ok|okay|o k|hey|he|dis|eh) )?(?:' + core + ') ');
+}
+const armed = () => Date.now() < armedUntil;
+function arm() {
+  armedUntil = Date.now() + 7000;
+  clearTimeout(armT);
+  armT = setTimeout(() => { armedUntil = 0; ui(); }, 7000);
+  beep([880]);
+  navigator.vibrate?.(30);
+  say('Oui ? Je t\'écoute…');
+  ui();
+}
+function heard(text, final) {
+  const t = norm(text), m = t.match(wakeRe());
+  if (!final) {
+    if (m || armed() || oneShot) $('heard').textContent = '« ' + text.trim() + '… »';
+    if (m) $('mic').classList.add('armed');
+    return;
+  }
+  const cmd = m ? t.slice(m.index + m[0].length) : armed() || oneShot ? t : null;
+  if (cmd == null) return; // phrase qui ne commence pas par « OK Jarvis » : ignorée
+  if (!cmd.trim()) { arm(); return; } // juste « OK Jarvis »
+  armedUntil = 0;
+  clearTimeout(armT);
+  oneShot = false;
+  handle(cmd, false, text.trim());
+  ui();
+}
+
+function startRec() {
   if (!SR) { say('La reconnaissance vocale ne marche pas dans ce navigateur. Utilise Chrome, ou écris ta commande.', true); return; }
-  if (live) { stop(); return; }
+  if (live) return;
   rec = new SR();
   rec.lang = 'fr-FR';
   rec.interimResults = true;
-  rec.continuous = false; // une phrase par écoute ; en mains libres on relance après chaque phrase
+  rec.continuous = false;
+  rec.maxAlternatives = 3;
   rec.onresult = e => {
     for (let i = e.resultIndex; i < e.results.length; i++) {
-      const r = e.results[i], text = r[0].transcript;
-      if (r.isFinal) handle(text, free);
-      else $('heard').textContent = '« ' + text + '… »';
+      const r = e.results[i], alts = Array.from({ length: r.length }, (_, k) => r[k].transcript);
+      heard(alts.find(a => wakeRe().test(norm(a))) ?? alts[0], r.isFinal);
     }
   };
   rec.onerror = e => {
-    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { free = false; $('free').checked = false; say('Autorise le micro pour cette page dans Chrome.', true); }
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { setJarvis(false); say('Autorise le micro pour cette page dans Chrome.', true); }
     else if (e.error === 'network') say('La reconnaissance vocale a besoin d\'Internet.', true);
   };
   rec.onend = () => {
-    live = false; ui();
-    if (free && document.visibilityState === 'visible') setTimeout(() => { if (free && !live) listen(); }, 250);
+    live = false;
+    oneShot = false;
+    // relance aussitôt ; si l'écoute s'arrête tout de suite (erreur), on attend un peu
+    if (jarvis && document.visibilityState === 'visible') setTimeout(startRec, Date.now() - startedAt < 1000 ? 1500 : 100);
+    ui();
   };
-  try { rec.start(); live = true; ui(); } catch {}
+  try { rec.start(); live = true; startedAt = Date.now(); } catch {}
+  ui();
 }
-function stop() { free = false; $('free').checked = false; keepAwake(); rec?.stop(); live = false; ui(); }
-function ui() {
-  $('mic').classList.toggle('live', live);
-  $('mic').setAttribute('aria-label', live ? 'Arrêter l\'écoute' : 'Parler');
-  $('hint').textContent = live ? (free ? 'J\'écoute en continu… parle quand tu veux' : 'Je t\'écoute…') : 'Appuie sur le micro et dis « mets en rouge »';
+
+function setJarvis(on) {
+  jarvis = on;
+  store.set('jarvis', on);
+  $('jarvis').checked = on;
+  unlockAudio();
+  keepAwake();
+  if (on) { startRec(); say('Jarvis écoute. Dis « ' + wake + ' », puis ta commande.'); }
+  else { armedUntil = 0; rec?.stop(); night(false); }
+  ui();
+}
+function unlockAudio() {
+  try { ac ??= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch {}
+}
+function beep(freqs) {
+  if (!beeps || !ac || ac.state !== 'running') return;
+  let t0 = ac.currentTime;
+  for (const f of freqs) {
+    const o = ac.createOscillator(), g = ac.createGain();
+    o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(0.25, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.15);
+    o.connect(g).connect(ac.destination);
+    o.start(t0);
+    o.stop(t0 + 0.16);
+    t0 += 0.17;
+  }
 }
 async function keepAwake() {
-  try { lock = free ? await navigator.wakeLock?.request('screen') : (lock?.release(), null); } catch {}
+  try {
+    if (jarvis && document.visibilityState === 'visible') { if (!lock || lock.released) lock = await navigator.wakeLock?.request('screen'); }
+    else if (lock) { await lock.release(); lock = null; }
+  } catch {}
 }
-$('mic').addEventListener('click', listen);
-$('free').addEventListener('change', e => {
-  free = e.target.checked; keepAwake();
-  if (free && !live) listen();
-  if (!free && live) rec?.stop();
+function night(on) {
+  $('night').hidden = !on;
+  if (on) document.documentElement.requestFullscreen?.().catch(() => {});
+  else if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+  ui();
+}
+function ui() {
+  const a = armed(), mic = $('mic');
+  mic.classList.toggle('live', live);
+  mic.classList.toggle('armed', a);
+  mic.classList.toggle('idle', jarvis && !a);
+  mic.setAttribute('aria-label', jarvis ? 'Parler à Jarvis sans mot d\'activation' : live ? 'Arrêter l\'écoute' : 'Parler');
+  $('hint').textContent = a ? 'Oui ? Je t\'écoute…'
+    : jarvis ? `Jarvis écoute · dis « ${wake}, mets la LED en rouge »`
+    : live ? 'Je t\'écoute…' : 'Touche le micro et parle, ou active Jarvis';
+  $('night').classList.toggle('armed', a);
+  $('nightTxt').textContent = a ? 'Oui ?' : 'Jarvis écoute';
+}
+
+$('mic').addEventListener('click', () => {
+  unlockAudio();
+  if (jarvis) { arm(); return; } // Jarvis écoute déjà : toucher le micro remplace « OK Jarvis »
+  if (live) { rec?.stop(); return; }
+  oneShot = true;
+  startRec();
 });
+$('jarvis').addEventListener('change', e => setJarvis(e.target.checked));
+$('wake').value = wake;
+$('wake').addEventListener('change', e => {
+  wake = e.target.value.trim() || 'OK Jarvis';
+  e.target.value = wake;
+  store.set('wake', wake);
+  renderSays();
+  ui();
+});
+$('beeps').checked = beeps;
+$('beeps').addEventListener('change', e => { beeps = e.target.checked; store.set('beeps', beeps); unlockAudio(); beep([880]); });
+$('nightBtn').addEventListener('click', () => { if (!jarvis) setJarvis(true); night(true); });
+$('night').addEventListener('click', () => night(false));
+document.addEventListener('pointerdown', unlockAudio, { once: true });
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && free) { keepAwake(); if (!live) listen(); }
+  keepAwake();
+  if (document.visibilityState === 'visible' && jarvis && !live) startRec();
 });
+// Si Jarvis était allumé la dernière fois et que le micro est déjà autorisé, il reprend tout seul
+if (SR && store.get('jarvis', false)) {
+  navigator.permissions?.query({ name: 'microphone' }).then(p => { if (p.state === 'granted') setJarvis(true); }).catch(() => {});
+}
+ui();
 
 if (!navigator.bluetooth) setConn('', 'Bluetooth indisponible ici');
 window.ledParse = parse; // pratique pour tester

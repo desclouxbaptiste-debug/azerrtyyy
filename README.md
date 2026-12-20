@@ -150,6 +150,9 @@ Page autonome (un seul fichier HTML, sans build) pour piloter un ruban LED
 Bluetooth **MR Star** à la voix depuis Chrome sur Android : « mets en rouge »,
 « bleu qui respire », « baisse la lumière », « ambiance chill », « éteins »…
 
+- Mode **Jarvis** : la page écoute en permanence (écran allumé, page ouverte)
+  et n'obéit qu'aux phrases qui commencent par le mot d'activation
+  (« OK Jarvis », modifiable). « OK Jarvis » seul ouvre 7 s d'écoute après un bip.
 - Reconnaissance vocale du navigateur (`fr-FR`) + Web Bluetooth (service
   `0xFFF0`, écriture `0xFFF3`, trames `BC <op> <len> <args> 55`).
 - Ouvre-la en HTTPS dans Chrome (pas dans une appli) et ferme l'appli MR Star
