@@ -164,16 +164,22 @@ Bluetooth **MR Star** à la voix depuis Chrome sur Android : « mets en rouge »
 La vraie appli : Jarvis écoute même **écran éteint** (service au premier plan
 avec une notification « Arrêter ») et pilote la lumière MR Star en Bluetooth.
 
-- « OK Jarvis » → bip → « mets la LED en rouge », ou tout d'une traite.
+- « OK Jarvis » → « Oui, monsieur ? » → « mets la LED en rouge » → « Bien sûr.
+  Je la mets en rouge. Autre chose, monsieur ? » : on peut enchaîner une autre
+  commande sans redire son nom, ou répondre « non merci ». D'une traite aussi.
+- Jarvis parle avec la synthèse vocale du téléphone (hors ligne, voix française
+  au choix dans l'appli). Pendant qu'il parle, le micro est ignoré : sinon il
+  s'entendrait (« je vous écoute » devient « jaune coupe »). Il ne répond
+  « Oui ? » que si l'on se tait après son nom (silence et volume du micro).
 - Reconnaissance **hors ligne** avec Vosk : deux petits modèles (anglais pour
   repérer « Jarvis », français pour vérifier le nom puis comprendre la commande),
   ≈ 80 Mo téléchargés une fois depuis alphacephei.com au premier lancement.
   Aucun son ne quitte le téléphone.
 - Si Jarvis ne réagit pas à ta façon de dire son nom, l'appli montre ce qu'il a
   entendu et peut l'apprendre comme surnom.
-- Code : `core/` (protocole, analyse des phrases, chaîne de reconnaissance) est
+- Code : `core/` (protocole, analyse des phrases, réponses, chaîne de reconnaissance) est
   du Kotlin pur, testé sur ordinateur ; `Led.kt` (Bluetooth), `JarvisService.kt`
-  (micro), `MainActivity.kt` (écran, sans fichiers de mise en page).
+  (micro), `Voice.kt` (voix), `MainActivity.kt` (écran, sans fichiers de mise en page).
 
 Compiler (JDK 17 + SDK Android 35) :
 

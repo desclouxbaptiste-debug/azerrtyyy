@@ -39,20 +39,39 @@ class VoiceTest {
             val (file, expected) = line.split("\t").let { it[0] to it.getOrElse(1) { "" } }
             val log = ArrayList<String>()
             val state = LedState()
-            var done = ""
+            val done = ArrayList<String>()
+            // Comme sur le téléphone : pendant que Jarvis parle, le micro est coupé, puis l'écoute reprend
+            var t = 0L
+            var muteUntil = 0L
+            var after: (() -> Unit)? = null
+            lateinit var p: Pipeline
+            fun speak(line: String, ms: Long, listen: Boolean) {
+                log += "Jarvis « $line »"
+                muteUntil = t + ms
+                after = if (listen) ({ p.listen(t) }) else null
+            }
             val ev = object : Events {
                 override fun wake() { log += "bip" }
+                override fun ready() = speak(Talk.yes(), 1500, true)
                 override fun idle() {}
                 override fun partial(text: String) {}
                 override fun command(text: String): Boolean {
-                    val p = Parser.parse(text, state)
-                    if (p.summary.isEmpty()) { log += "?« $text »"; return false }
-                    done = p.summary; log += "« $text » → ${p.summary}"; return true
+                    val r = Parser.parse(text, state)
+                    if (r.summary.isEmpty()) {
+                        val a = Talk.social(text) ?: run { log += "?« $text »"; return false }
+                        done += a.line
+                        speak(a.line, 1200, a.listen)
+                        return true
+                    }
+                    done += r.summary
+                    log += "« $text » → ${r.summary}"
+                    speak(Talk.done(r, true), 4000, true)
+                    return true
                 }
-                override fun failed(lastText: String) { log += "pas compris « $lastText »" }
+                override fun failed(lastText: String) { if (lastText.isNotBlank()) log += "pas compris « $lastText »" }
                 override fun miss(heard: String) { log += "fausse alerte « $heard »" }
             }
-            val p = Pipeline(
+            p = Pipeline(
                 DesktopRec(Recognizer(en, rate, Vocab.WAKE_GRAMMAR)),
                 { DesktopRec(Recognizer(fr, rate)) },
                 { DesktopRec(Recognizer(fr, rate, Vocab.CMD_GRAMMAR)) },
@@ -60,16 +79,18 @@ class VoiceTest {
                 ev,
             )
             val samples = pcm(File(audio, file)) + ShortArray(Pipeline.RATE * 8)   // 8 s de silence après
-            var t = 0L
             for (i in samples.indices step Pipeline.CHUNK) {
-                p.feed(samples.copyOfRange(i, minOf(i + Pipeline.CHUNK, samples.size)), t)
+                if (t >= muteUntil) {
+                    after?.let { after = null; it() }
+                    p.feed(samples.copyOfRange(i, minOf(i + Pipeline.CHUNK, samples.size)), t)
+                }
                 t += 100
             }
             p.close()
-            val ok = if (expected.isEmpty()) "bip" !in log else done == expected
+            val ok = if (expected.isEmpty()) "bip" !in log else done.joinToString(" / ") == expected
             total++
             if (ok) good++
-            report.append(String.format("%-4s %-34s attendu %-32s | %s%n", if (ok) "OK" else "RATÉ", file, "« $expected »", log.joinToString(" · ")))
+            report.append(String.format("%-4s %-22s attendu %-36s | %s%n", if (ok) "OK" else "RATÉ", file, "« $expected »", log.joinToString(" · ")))
         }
         println(report)
         println("$good / $total cas réussis")

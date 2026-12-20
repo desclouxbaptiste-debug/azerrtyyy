@@ -21,6 +21,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.provider.Settings
+import android.speech.tts.TextToSpeech
 import android.text.InputType
 import android.view.Gravity
 import android.view.View
@@ -56,6 +57,10 @@ class MainActivity : Activity() {
     private lateinit var learnBtn: Button
     private lateinit var namesText: TextView
     private lateinit var forgetBtn: Button
+    private lateinit var voiceInfo: TextView
+    private lateinit var voiceRow: LinearLayout
+    private lateinit var installBtn: Button
+    private var voice: Voice? = null
     private val refresher: () -> Unit = { refresh() }
     private val main = Handler(Looper.getMainLooper())
 
@@ -65,6 +70,7 @@ class MainActivity : Activity() {
         @Suppress("DEPRECATION")
         window.statusBarColor = BG
         setContentView(build())
+        voice = Voice(this) { main.post { refresh() } }
         Bus.listen(refresher)
         askPermissions()
         if (Led.allowed()) Led.connectSaved()
@@ -72,7 +78,7 @@ class MainActivity : Activity() {
     }
 
     override fun onResume() { super.onResume(); refresh() }
-    override fun onDestroy() { Bus.unlisten(refresher); super.onDestroy() }
+    override fun onDestroy() { Bus.unlisten(refresher); voice?.shutdown(); super.onDestroy() }
 
     // ---------- Petits outils d'interface ----------
     private fun px(v: Int) = (v * resources.displayMetrics.density).toInt()
@@ -108,7 +114,8 @@ class MainActivity : Activity() {
         val col = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(px(20), px(28), px(20), px(40)) }
         col.addView(label(34f, bold = true).apply { text = "Jarvis LED" })
         col.addView(label(15f, MUTE).apply {
-            text = "Dis «\u00A0OK Jarvis\u00A0», attends le bip, puis ta commande : «\u00A0mets la LED en rouge\u00A0». Jarvis t'entend même écran éteint."
+            text = "Dis «\u00A0OK Jarvis\u00A0», il te répond «\u00A0Oui, monsieur\u00A0?\u00A0», puis donne ta commande : " +
+                "«\u00A0mets la LED en rouge\u00A0». Jarvis t'entend même écran éteint."
         })
         col.gap(18)
 
@@ -161,7 +168,7 @@ class MainActivity : Activity() {
             background = box(PANEL, LINE); setPadding(px(14), 0, px(14), 0); minHeight = px(50)
             inputType = InputType.TYPE_CLASS_TEXT; imeOptions = EditorInfo.IME_ACTION_SEND; isSingleLine = true
         }
-        val go = { run(input.text.toString()); input.setText("") }
+        val go = { run(input.text.toString(), speak = true); input.setText("") }
         input.setOnEditorActionListener { _, _, _ -> go(); true }
         row.addView(input, LinearLayout.LayoutParams(0, -2, 1f))
         row.addView(View(this), LinearLayout.LayoutParams(px(8), 1))
@@ -181,10 +188,36 @@ class MainActivity : Activity() {
             col.gap(8)
         }
 
-        col.section("Réglages")
+        col.section("Voix de Jarvis")
         val prefs = getSharedPreferences("led", MODE_PRIVATE)
         col.addView(CheckBox(this).apply {
-            text = "Bips de confirmation"; textSize = 16f; setTextColor(INK); minHeight = px(48)
+            text = "Jarvis répond à voix haute"; textSize = 16f; setTextColor(INK); minHeight = px(48)
+            isChecked = prefs.getBoolean("talk", true)
+            setOnCheckedChangeListener { _, on -> prefs.edit().putBoolean("talk", on).apply() }
+        })
+        voiceInfo = label(14f, MUTE)
+        col.addView(voiceInfo)
+        voiceRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        voiceRow.addView(button("Changer de voix") {
+            val v = voice ?: return@button
+            v.next()
+            v.say("Voici ma voix, ${Talk.SIR}. Elle vous convient ?")
+            refresh()
+        }, LinearLayout.LayoutParams(0, -2, 1f))
+        voiceRow.addView(View(this), LinearLayout.LayoutParams(px(8), 1))
+        voiceRow.addView(button("Écouter") {
+            voice?.say(Talk.done(Parser.parse("rouge", LedState()), true))
+        }, LinearLayout.LayoutParams(0, -2, 1f))
+        col.addView(voiceRow, LinearLayout.LayoutParams(-1, -2))
+        installBtn = button("Installer une voix française") {
+            try { startActivity(Intent(TextToSpeech.Engine.ACTION_INSTALL_TTS_DATA)) }
+            catch (_: Exception) { try { startActivity(Intent("com.android.settings.TTS_SETTINGS")) } catch (_: Exception) {} }
+        }
+        col.addView(installBtn, LinearLayout.LayoutParams(-1, -2))
+
+        col.section("Réglages")
+        col.addView(CheckBox(this).apply {
+            text = "Bips (quand Jarvis ne parle pas)"; textSize = 16f; setTextColor(INK); minHeight = px(48)
             isChecked = prefs.getBoolean("beeps", true)
             setOnCheckedChangeListener { _, on -> prefs.edit().putBoolean("beeps", on).apply() }
         })
@@ -202,7 +235,9 @@ class MainActivity : Activity() {
         col.section("Ce que tu peux dire")
         col.addView(label(15f, Color.rgb(214, 212, 228)).apply {
             text = listOf(
-                "«\u00A0OK Jarvis, mets la LED en rouge\u00A0»",
+                "«\u00A0OK Jarvis\u00A0» … «\u00A0Oui, monsieur\u00A0?\u00A0» … «\u00A0mets la LED en rouge\u00A0»",
+                "Ou d'une traite : «\u00A0OK Jarvis, mets la LED en rouge\u00A0»",
+                "Après «\u00A0Autre chose, monsieur\u00A0?\u00A0» : une autre commande, ou «\u00A0non merci\u00A0»",
                 "«\u00A0OK Jarvis, bleu ciel à quarante pour cent\u00A0»",
                 "«\u00A0OK Jarvis, arc-en-ciel\u00A0» · «\u00A0violet qui respire\u00A0»",
                 "«\u00A0OK Jarvis, baisse la lumière\u00A0» · «\u00A0à fond\u00A0»",
@@ -220,14 +255,21 @@ class MainActivity : Activity() {
         return ScrollView(this).apply { setBackgroundColor(BG); addView(col) }
     }
 
-    private fun run(phrase: String) {
+    /** Exécute une phrase écrite ou un bouton ; [speak] : Jarvis répond à voix haute. */
+    private fun run(phrase: String, speak: Boolean = false) {
         if (phrase.isBlank()) return
         val p = Parser.parse(phrase, Led.state)
         Bus.heard = phrase
-        if (p.summary.isEmpty()) { Bus.reply = "Pas compris"; Bus.changed(); return }
+        val talk = speak && Voice.talkOn(this) && voice?.french == true
+        if (p.summary.isEmpty()) {
+            Bus.reply = "Pas compris"; Bus.changed()
+            if (talk) voice?.say(Talk.pardon())
+            return
+        }
         Led.apply(p.actions)
         Bus.reply = p.summary + if (Led.connected) "" else " (lumière pas connectée)"
         Bus.changed()
+        if (talk) voice?.say(Talk.done(p, Led.connected, ask = false))
     }
 
     private fun refresh() {
@@ -266,6 +308,17 @@ class MainActivity : Activity() {
         namesText.text = if (learned.isEmpty()) "" else "Surnoms appris : " + learned.joinToString(", ")
         namesText.visibility = if (learned.isEmpty()) View.GONE else View.VISIBLE
         forgetBtn.visibility = if (learned.isEmpty()) View.GONE else View.VISIBLE
+
+        val v = voice
+        val count = v?.voices()?.size ?: 0
+        voiceInfo.text = when {
+            v == null || !v.ready -> "Préparation de la voix…"
+            !v.french -> "Aucune voix française sur ce téléphone : installe-la (gratuit, elle marche sans Internet)."
+            count > 1 -> "Voix ${v.index() + 1} sur $count. Elle passe par le volume des médias."
+            else -> "Voix du téléphone. Elle passe par le volume des médias."
+        }
+        voiceRow.visibility = if (v?.french == true) View.VISIBLE else View.GONE
+        installBtn.visibility = if (v?.ready == true && !v.french) View.VISIBLE else View.GONE
 
         val pm = getSystemService(POWER_SERVICE) as PowerManager
         batteryBox.visibility = if (pm.isIgnoringBatteryOptimizations(packageName)) View.GONE else View.VISIBLE

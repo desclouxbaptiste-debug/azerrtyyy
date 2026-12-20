@@ -23,11 +23,13 @@ import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.Vibrator
 import org.vosk.Recognizer
+import java.util.Calendar
 import kotlin.concurrent.thread
 
 /**
  * Service au premier plan : Jarvis écoute en permanence, même écran éteint.
  * Le micro alimente [Pipeline] ; les phrases comprises par [Parser] partent à la lumière via [Led].
+ * Jarvis répond à voix haute avec [Voice] (« Oui, monsieur ? »), ou par des bips si sa voix est coupée.
  */
 class JarvisService : Service() {
     companion object {
@@ -36,6 +38,7 @@ class JarvisService : Service() {
         private const val STOP = "fr.jarvis.led.STOP"
         private const val CHANNEL = "jarvis"
         private const val ID = 1
+        private const val IDLE_TEXT = "Dis «\u00A0OK Jarvis\u00A0»"
 
         fun start(c: Context) { c.startForegroundService(Intent(c, JarvisService::class.java)) }
         fun stop(c: Context) { c.startService(Intent(c, JarvisService::class.java).setAction(STOP)) }
@@ -46,6 +49,11 @@ class JarvisService : Service() {
     private var worker: Thread? = null
     private var wakeLock: PowerManager.WakeLock? = null
     private var tones: ToneGenerator? = null
+    private var voice: Voice? = null
+    private var pipe: Pipeline? = null     // utilisé seulement par le fil d'écoute
+    private var retried = false            // « Pardon ? » déjà demandé pour cette commande
+    private var followUp = false           // Jarvis vient de demander « Autre chose ? »
+    private var later: (() -> Unit)? = null // suite à faire au prochain tour d'écoute (hors du pipeline)
     private val main = Handler(Looper.getMainLooper())
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -56,13 +64,14 @@ class JarvisService : Service() {
         getSystemService(NotificationManager::class.java)
             .createNotificationChannel(NotificationChannel(CHANNEL, "Jarvis", NotificationManager.IMPORTANCE_LOW))
         tones = try { ToneGenerator(AudioManager.STREAM_MUSIC, 80) } catch (_: Exception) { null }
+        voice = Voice(this)
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == STOP) { stopSelf(); return START_NOT_STICKY }
         try {
-            if (Build.VERSION.SDK_INT >= 29) startForeground(ID, note("Dis «\u00A0OK Jarvis\u00A0»"), ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
-            else startForeground(ID, note("Dis «\u00A0OK Jarvis\u00A0»"))
+            if (Build.VERSION.SDK_INT >= 29) startForeground(ID, note(IDLE_TEXT), ServiceInfo.FOREGROUND_SERVICE_TYPE_MICROPHONE)
+            else startForeground(ID, note(IDLE_TEXT))
         } catch (_: Exception) {
             // Android refuse de relancer l'écoute sans que l'appli soit ouverte : on s'arrête proprement
             stopSelf()
@@ -87,6 +96,7 @@ class JarvisService : Service() {
         worker = null
         wakeLock?.release()
         tones?.release()
+        voice?.shutdown()
         running = false
         Bus.state = ""
         Bus.changed()
@@ -117,6 +127,21 @@ class JarvisService : Service() {
         if (beepsOn(this)) try { tones?.startTone(type, ms) } catch (_: Exception) {}
     }
 
+    /** Jarvis parle si sa voix est activée et prête ; sinon l'appli fait des bips. */
+    private fun talking() = Voice.talkOn(this) && voice?.ready == true && voice?.french == true
+
+    /** Après la phrase : écouter une commande sans « OK Jarvis », ou revenir à l'attente du nom. */
+    private fun say(line: String, thenListen: Boolean) {
+        show("Jarvis : «\u00A0$line\u00A0»")
+        val next = {
+            if (thenListen) {
+                pipe?.listen(SystemClock.elapsedRealtime())
+                show("Je t'écoute…")
+            } else show(IDLE_TEXT)
+        }
+        if (voice?.say(line, next) != true) later = next
+    }
+
     @Suppress("DEPRECATION")
     private fun buzz() {
         try { getSystemService(Vibrator::class.java)?.vibrate(VibrationEffect.createOneShot(40, VibrationEffect.DEFAULT_AMPLITUDE)) } catch (_: Exception) {}
@@ -136,12 +161,17 @@ class JarvisService : Service() {
         override fun wake() {
             Bus.heard = ""
             Bus.miss = ""
-            tone(ToneGenerator.TONE_PROP_BEEP, 120)
+            retried = false
+            followUp = false
+            if (!talking()) tone(ToneGenerator.TONE_PROP_BEEP, 120)
             buzz()
             show("Oui ? Je t'écoute…")
         }
 
-        override fun idle() = show("Dis «\u00A0OK Jarvis\u00A0»")
+        override fun ready() { if (talking()) say(Talk.yes(), true) }
+
+        // Si Jarvis parle encore, l'affichage suivra la fin de sa phrase
+        override fun idle() { if (voice?.busy(SystemClock.elapsedRealtime()) != true) show(IDLE_TEXT) }
 
         override fun partial(text: String) {
             if (text != Bus.heard) { Bus.heard = text; Bus.changed() }
@@ -150,10 +180,16 @@ class JarvisService : Service() {
         override fun command(text: String) = execute(text)
 
         override fun failed(lastText: String) {
+            if (lastText.isBlank() && followUp) return   // rien d'autre à faire : Jarvis se tait
             Bus.heard = lastText
             Bus.reply = if (lastText.isBlank()) "Je n'ai rien entendu" else "Pas compris"
             Bus.changed()
-            tone(ToneGenerator.TONE_PROP_NACK, 200)
+            when {
+                !talking() -> tone(ToneGenerator.TONE_PROP_NACK, 200)
+                lastText.isBlank() -> {}
+                !retried -> { retried = true; say(Talk.pardon(), true) }
+                else -> say(Talk.sorry(), false)
+            }
         }
 
         override fun miss(heard: String) { if (heard.isNotBlank()) { Bus.miss = heard; Bus.changed() } }
@@ -181,13 +217,21 @@ class JarvisService : Service() {
                 ev = events,
             )
             pipeline = p
+            pipe = p
             val buf = ShortArray(Pipeline.CHUNK)
             r.startRecording()
-            show("Dis «\u00A0OK Jarvis\u00A0»")
+            show(IDLE_TEXT)
+            if (talking()) say(Talk.hello(Calendar.getInstance().get(Calendar.HOUR_OF_DAY)), false)
             while (!stopping) {
                 val n = r.read(buf, 0, buf.size)
                 if (n <= 0) { Thread.sleep(20); continue }
-                p.feed(buf.copyOf(n), SystemClock.elapsedRealtime())
+                val now = SystemClock.elapsedRealtime()
+                val v = voice
+                // Jarvis parle : on n'écoute pas (il s'entendrait lui-même)
+                if (v != null && v.busy(now)) continue
+                v?.takeAfter(now)?.invoke()
+                later?.let { later = null; it() }
+                p.feed(buf.copyOf(n), now)
             }
         } catch (e: Throwable) {
             Bus.state = "Erreur : ${e.message}"
@@ -196,18 +240,32 @@ class JarvisService : Service() {
         } finally {
             try { rec?.stop() } catch (_: Exception) {}
             rec?.release()
+            pipe = null
             pipeline?.close()
         }
     }
 
     private fun execute(text: String): Boolean {
         val p = Parser.parse(text, Led.state)
-        if (p.summary.isEmpty()) return false
+        if (p.summary.isEmpty()) {
+            // « merci », « non merci », « oui »… : Jarvis répond poliment
+            val a = (if (talking()) Talk.social(text) else null) ?: return false
+            Bus.heard = text
+            Bus.changed()
+            followUp = false
+            say(a.line, a.listen)
+            return true
+        }
         Led.apply(p.actions)
+        val connected = Led.connected
         Bus.heard = text
-        Bus.reply = p.summary + if (Led.connected) "" else " (lumière pas connectée)"
+        Bus.reply = p.summary + if (connected) "" else " (lumière pas connectée)"
         Bus.changed()
-        tone(ToneGenerator.TONE_PROP_ACK, 150)
+        if (talking()) {
+            retried = false
+            followUp = connected
+            say(Talk.done(p, connected), connected)
+        } else tone(ToneGenerator.TONE_PROP_ACK, 150)
         return true
     }
 }

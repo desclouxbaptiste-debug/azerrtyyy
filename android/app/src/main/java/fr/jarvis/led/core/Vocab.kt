@@ -8,6 +8,7 @@ object Vocab {
     /**
      * Vocabulaire des commandes. Le limiter rend la reconnaissance bien plus fiable.
      * « elle », « eux », « dé » captent « LED » épelé à la française (L-E-D).
+     * « oui », « non merci », « c'est tout »… servent à répondre à Jarvis quand il demande « Autre chose ? ».
      */
     val CMD_WORDS = """
         ok okay jarvis hé elle eux dé aide
@@ -18,6 +19,7 @@ object Vocab {
         turquoise cyan indigo mauve lavande lilas magenta fuchsia saumon corail pêche ambre doré citron pastel
         arc multicolore flash clignote respire respiration court tourne comète vague rideau scintille paillettes saute boucle automatique dégradé
         coucher soleil chill détente calme zen romantique veilleuse lecture travail cinéma film océan mer forêt nature feu cheminée fête soirée gaming noël
+        oui non merci c'est tout rien ça ira parfait stop laisse tomber
         zéro deux trois quatre cinq six sept huit neuf dix onze douze treize quatorze quinze seize vingt trente quarante cinquante soixante
     """.trim().split(Regex("\\s+"))
     val CMD_GRAMMAR = (CMD_WORDS + "[unk]").joinToString(",", "[", "]") { "\"$it\"" }

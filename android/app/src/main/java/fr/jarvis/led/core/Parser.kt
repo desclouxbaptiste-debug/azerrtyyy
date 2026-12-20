@@ -11,13 +11,16 @@ sealed class Action {
     data class Speed(val percent: Int) : Action()
 }
 
-/** Résultat d'une phrase : les commandes à envoyer et un résumé à afficher (vide = pas compris). */
-class Parsed(val actions: List<Action>, val summary: String)
+/**
+ * Résultat d'une phrase : les commandes à envoyer, un résumé à afficher (vide = pas compris)
+ * et ce que Jarvis dit qu'il fait (« je la mets en rouge, à 40 % »).
+ */
+class Parsed(val actions: List<Action>, val summary: String, val speech: String = "")
 
 /** Comprend les phrases en français : couleurs, effets, ambiances, luminosité, vitesse, marche/arrêt. */
 object Parser {
     class Col(val re: String, val name: String, val hue: Int, val sat: Int, val base: String?)
-    class Fx(val re: String, val id: Int, val name: String, val variant: String? = null)
+    class Fx(val re: String, val id: Int, val name: String, val say: String, val variant: String? = null)
     class Mood(val re: String, val name: String, val hue: Int = 0, val sat: Int = 100, val bri: Int? = null, val fx: Int? = null)
 
     // Les noms composés d'abord : « bleu ciel » avant « bleu ».
@@ -63,16 +66,16 @@ object Parser {
     )
 
     val FX = listOf(
-        Fx("arc en ciel|arc ciel|multicolore|toutes les couleurs|degrade|fondu", 10, "Arc-en-ciel"),
-        Fx("strob\\w*|flash\\w*|clignot\\w*", 7, "Stroboscope"),
-        Fx("respir\\w*|pulse|pulsation|battement|souffle", 45, "Respiration", "breathe"),
-        Fx("chenillard|course|defil\\w*|qui court|qui tourne", 91, "Chenillard", "run"),
-        Fx("trainee|etoile filante|comete", 76, "Comète", "tail"),
-        Fx("vague|vagues|cascade|riviere", 55, "Vague"),
-        Fx("rideau|ouverture", 35, "Rideau", "open"),
-        Fx("scintill\\w*|paillette\\w*|petill\\w*|etincel\\w*", 26, "Scintillement"),
-        Fx("saut\\w*|sautill\\w*", 4, "Sauts de couleur"),
-        Fx("boucle|automatique|mode auto|demo", 1, "Boucle auto"),
+        Fx("arc en ciel|arc ciel|multicolore|toutes les couleurs|degrade|fondu", 10, "Arc-en-ciel", "l'arc-en-ciel"),
+        Fx("strob\\w*|flash\\w*|clignot\\w*", 7, "Stroboscope", "le stroboscope"),
+        Fx("respir\\w*|pulse|pulsation|battement|souffle", 45, "Respiration", "la respiration", "breathe"),
+        Fx("chenillard|course|defil\\w*|qui court|qui tourne", 91, "Chenillard", "le chenillard", "run"),
+        Fx("trainee|etoile filante|comete", 76, "Comète", "la comète", "tail"),
+        Fx("vague|vagues|cascade|riviere", 55, "Vague", "la vague"),
+        Fx("rideau|ouverture", 35, "Rideau", "le rideau", "open"),
+        Fx("scintill\\w*|paillette\\w*|petill\\w*|etincel\\w*", 26, "Scintillement", "le scintillement"),
+        Fx("saut\\w*|sautill\\w*", 4, "Sauts de couleur", "les sauts de couleur"),
+        Fx("boucle|automatique|mode auto|demo", 1, "Boucle auto", "la boucle automatique"),
     )
 
     val MOODS = listOf(
@@ -176,21 +179,22 @@ object Parser {
     fun parse(raw: String, st: LedState): Parsed {
         var t = norm(raw).replace(" pour cent ", " % ").replace(" pourcent ", " % ").replace(" pourcents ", " % ")
         t = numbersToDigits(t)
-        if (has(t, OFF)) return Parsed(listOf(Action.Power(false)), "Lumière éteinte")
+        if (has(t, OFF)) return Parsed(listOf(Action.Power(false)), "Lumière éteinte", "j'éteins la lumière")
 
         val acts = ArrayList<Action>()
         val done = ArrayList<String>()
+        val say = ArrayList<String>()
         var on = st.on
         fun ensureOn() { if (!on) { acts += Action.Power(true); on = true } }
 
-        if (has(t, ON)) { acts += Action.Power(true); on = true; done += "Allumée" }
+        if (has(t, ON)) { acts += Action.Power(true); on = true; done += "Allumée"; say += "j'allume la lumière" }
 
         // Vitesse des effets
         var speedDone = false
         if (has(t, "plus vite|accelere\\w*|plus rapide|vitesse max\\w*")) {
-            acts += Action.Speed(pct(st.speed + 25)); speedDone = true; done += "Plus vite"
+            acts += Action.Speed(pct(st.speed + 25)); speedDone = true; done += "Plus vite"; say += "j'accélère l'effet"
         } else if (has(t, "moins vite|ralenti\\w*|plus lent|plus lentement|vitesse min\\w*")) {
-            acts += Action.Speed(pct(st.speed - 25)); speedDone = true; done += "Plus lent"
+            acts += Action.Speed(pct(st.speed - 25)); speedDone = true; done += "Plus lent"; say += "je ralentis l'effet"
         }
 
         // Luminosité
@@ -208,6 +212,7 @@ object Parser {
 
         // Effet, ambiance ou couleur. Une couleur l'emporte sur une ambiance,
         // sauf si on dit « ambiance » ou « mode » (« bleu nuit » est une couleur, « ambiance nuit » non).
+        var moodBri = false
         val color = findColor(t)
         var mood = MOODS.firstOrNull { has(t, it.re) }
         if (mood != null && color != null && !has(t, "ambiance|mode")) mood = null
@@ -216,28 +221,48 @@ object Parser {
         if (fx != null) {
             ensureOn()
             val id = if (col?.base != null && fx.variant != null) VAR[fx.variant]?.get(col.base) else null
-            if (id != null && col != null) { acts += Action.Effect(id); done += fx.name + " " + col.name }
-            else { acts += Action.Effect(fx.id); done += fx.name }
+            if (id != null && col != null) { acts += Action.Effect(id); done += fx.name + " " + col.name; say += "je lance ${fx.say} en ${col.name}" }
+            else { acts += Action.Effect(fx.id); done += fx.name; say += "je lance ${fx.say}" }
         } else if (mood != null) {
             ensureOn()
             acts += if (mood.fx != null) Action.Effect(mood.fx) else Action.Color(mood.hue, mood.sat)
-            if (mood.bri != null && bri == null) bri = mood.bri
+            if (mood.bri != null && bri == null) { bri = mood.bri; moodBri = true }
             done += "Ambiance " + mood.name.lowercase()
+            say += "je passe en ambiance " + mood.name.lowercase()
         } else if (col != null) {
             ensureOn()
             acts += Action.Color(col.hue, col.sat)
             done += col.name.replaceFirstChar { it.uppercase() }
+            say += "je la mets en ${col.name}"
         } else if (has(t, RANDOM)) {
             ensureOn()
             acts += Action.Color(Random.nextInt(360), 100)
             done += "Couleur surprise"
+            say += "je choisis une couleur au hasard"
         }
 
         if (bri != null) {
             val b = pct(bri)
             acts += Action.Brightness(b)
             done += "luminosité $b %"
+            if (!moodBri) say += when {
+                say.isNotEmpty() -> "à $b %"
+                b == 100 -> "je mets la lumière à fond"
+                b > st.bri -> "j'augmente la lumière à $b %"
+                b < st.bri -> "je baisse la lumière à $b %"
+                else -> "je règle la lumière à $b %"
+            }
         }
-        return Parsed(acts, done.joinToString(" · "))
+        return Parsed(acts, done.joinToString(" · "), spoken(say))
+    }
+
+    /** « j'allume la lumière » + « je la mets en rouge » + « à 40 % » → « j'allume la lumière et je la mets en rouge, à 40 % ». */
+    private fun spoken(parts: List<String>): String {
+        val out = StringBuilder()
+        for ((i, part) in parts.withIndex()) {
+            if (i > 0) out.append(if (part.startsWith("à ")) ", " else " et ")
+            out.append(part)
+        }
+        return out.toString()
     }
 }
