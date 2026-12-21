@@ -1,0 +1,1694 @@
+{
+ "duration": 91.575,
+ "speed": 1.0,
+ "reveals": [],
+ "segments": [
+  {
+   "id": "matin",
+   "start": 0.4,
+   "sentences": [
+    {
+     "text": "Ce matin, chez moi...",
+     "spoken": "Ce matin, chez moi...",
+     "start": 1.03,
+     "end": 1.6,
+     "words": [
+      {
+       "w": "Ce",
+       "s": 1.03,
+       "e": 1.08
+      },
+      {
+       "w": "matin,",
+       "s": 1.075,
+       "e": 1.189
+      },
+      {
+       "w": "chez",
+       "s": 1.189,
+       "e": 1.28
+      },
+      {
+       "w": "moi...",
+       "s": 1.28,
+       "e": 1.6
+      }
+     ]
+    },
+    {
+     "text": "plus de Wi-Fi.",
+     "spoken": "plus de wifi.",
+     "start": 1.6,
+     "end": 2.494,
+     "words": [
+      {
+       "w": "plus",
+       "s": 1.6,
+       "e": 1.958
+      },
+      {
+       "w": "de",
+       "s": 1.958,
+       "e": 2.136
+      },
+      {
+       "w": "Wi-Fi.",
+       "s": 2.136,
+       "e": 2.494
+      }
+     ]
+    },
+    {
+     "text": "Pas en panne.",
+     "spoken": "Pas en panne.",
+     "start": 2.494,
+     "end": 3.388,
+     "words": [
+      {
+       "w": "Pas",
+       "s": 2.494,
+       "e": 2.762
+      },
+      {
+       "w": "en",
+       "s": 2.762,
+       "e": 2.941
+      },
+      {
+       "w": "panne.",
+       "s": 2.941,
+       "e": 3.388
+      }
+     ]
+    },
+    {
+     "text": "Parti.",
+     "spoken": "Parti.",
+     "start": 3.388,
+     "end": 3.835,
+     "words": [
+      {
+       "w": "Parti.",
+       "s": 3.388,
+       "e": 3.835
+      }
+     ]
+    }
+   ],
+   "end": 3.995
+  },
+  {
+   "id": "lettre",
+   "start": 3.995,
+   "sentences": [
+    {
+     "text": "Sur la box vide, il y avait un petit mot.",
+     "spoken": "Sur la box vide, il y avait un petit mot.",
+     "start": 3.995,
+     "end": 6.455,
+     "words": [
+      {
+       "w": "Sur",
+       "s": 3.995,
+       "e": 4.235
+      },
+      {
+       "w": "la",
+       "s": 4.235,
+       "e": 4.315
+      },
+      {
+       "w": "box",
+       "s": 4.315,
+       "e": 4.635
+      },
+      {
+       "w": "vide,",
+       "s": 4.635,
+       "e": 5.035
+      },
+      {
+       "w": "il",
+       "s": 5.035,
+       "e": 5.195
+      },
+      {
+       "w": "y",
+       "s": 5.195,
+       "e": 5.355
+      },
+      {
+       "w": "avait",
+       "s": 5.355,
+       "e": 5.515
+      },
+      {
+       "w": "un",
+       "s": 5.515,
+       "e": 5.595
+      },
+      {
+       "w": "petit",
+       "s": 5.595,
+       "e": 5.915
+      },
+      {
+       "w": "mot.",
+       "s": 5.915,
+       "e": 6.455
+      }
+     ]
+    },
+    {
+     "text": "« Tu me regardes jusqu'à trois heures du matin.",
+     "spoken": "« Tu me regardes jusqu'à trois heures du matin.",
+     "start": 6.455,
+     "end": 9.275,
+     "words": [
+      {
+       "w": "«",
+       "s": 6.455,
+       "e": 6.635
+      },
+      {
+       "w": "Tu",
+       "s": 6.635,
+       "e": 6.875
+      },
+      {
+       "w": "me",
+       "s": 6.875,
+       "e": 7.035
+      },
+      {
+       "w": "regardes",
+       "s": 7.035,
+       "e": 7.435
+      },
+      {
+       "w": "jusqu'à",
+       "s": 7.435,
+       "e": 7.835
+      },
+      {
+       "w": "trois",
+       "s": 7.835,
+       "e": 8.155
+      },
+      {
+       "w": "heures",
+       "s": 8.155,
+       "e": 8.475
+      },
+      {
+       "w": "du",
+       "s": 8.475,
+       "e": 8.635
+      },
+      {
+       "w": "matin.",
+       "s": 8.635,
+       "e": 9.275
+      }
+     ]
+    },
+    {
+     "text": "Je pars.",
+     "spoken": "Je pars.",
+     "start": 9.275,
+     "end": 10.395,
+     "words": [
+      {
+       "w": "Je",
+       "s": 9.275,
+       "e": 9.515
+      },
+      {
+       "w": "pars.",
+       "s": 9.515,
+       "e": 10.395
+      }
+     ]
+    },
+    {
+     "text": "Signé : le Wi-Fi.",
+     "spoken": "Signé : le wifi.",
+     "start": 10.395,
+     "end": 11.95,
+     "words": [
+      {
+       "w": "Signé:",
+       "s": 10.395,
+       "e": 11.195
+      },
+      {
+       "w": "le",
+       "s": 11.195,
+       "e": 11.355
+      },
+      {
+       "w": "Wi-Fi.",
+       "s": 11.355,
+       "e": 11.95
+      }
+     ]
+    },
+    {
+     "text": "»",
+     "spoken": "»",
+     "start": 11.95,
+     "end": 12.099,
+     "words": [
+      {
+       "w": "»",
+       "s": 11.95,
+       "e": 12.099
+      }
+     ]
+    }
+   ],
+   "end": 12.759
+  },
+  {
+   "id": "regle",
+   "start": 12.759,
+   "sentences": [
+    {
+     "text": "Pour retrouver un Wi-Fi perdu, il n'y a qu'une seule méthode.",
+     "spoken": "Pour retrouver un wifi perdu, il n'y a qu'une seule méthode.",
+     "start": 12.759,
+     "end": 15.879,
+     "words": [
+      {
+       "w": "Pour",
+       "s": 12.759,
+       "e": 12.919
+      },
+      {
+       "w": "retrouver",
+       "s": 12.919,
+       "e": 13.239
+      },
+      {
+       "w": "un",
+       "s": 13.239,
+       "e": 13.399
+      },
+      {
+       "w": "Wi-Fi",
+       "s": 13.399,
+       "e": 13.959
+      },
+      {
+       "w": "perdu,",
+       "s": 13.959,
+       "e": 14.439
+      },
+      {
+       "w": "il",
+       "s": 14.439,
+       "e": 14.519
+      },
+      {
+       "w": "n'y",
+       "s": 14.519,
+       "e": 14.679
+      },
+      {
+       "w": "a",
+       "s": 14.679,
+       "e": 14.759
+      },
+      {
+       "w": "qu'une",
+       "s": 14.759,
+       "e": 15.079
+      },
+      {
+       "w": "seule",
+       "s": 15.079,
+       "e": 15.319
+      },
+      {
+       "w": "méthode.",
+       "s": 15.319,
+       "e": 15.879
+      }
+     ]
+    },
+    {
+     "text": "On crie...",
+     "spoken": "On crie...",
+     "start": 15.879,
+     "end": 16.618,
+     "words": [
+      {
+       "w": "On",
+       "s": 15.879,
+       "e": 16.199
+      },
+      {
+       "w": "crie...",
+       "s": 16.199,
+       "e": 16.618
+      }
+     ]
+    }
+   ],
+   "end": 16.778
+  },
+  {
+   "id": "s1",
+   "start": 16.778,
+   "sentences": [
+    {
+     "text": "Huss huss !",
+     "spoken": "Huss huss !",
+     "start": 16.778,
+     "end": 17.787,
+     "words": [
+      {
+       "w": "Huss",
+       "s": 16.778,
+       "e": 17.287
+      },
+      {
+       "w": "huss!",
+       "s": 17.287,
+       "e": 17.787
+      }
+     ]
+    }
+   ],
+   "end": 17.955
+  },
+  {
+   "id": "regle2",
+   "start": 17.955,
+   "sentences": [
+    {
+     "text": "Et s'il est assez près...",
+     "spoken": "Et s'il est assez près...",
+     "start": 17.955,
+     "end": 19.155,
+     "words": [
+      {
+       "w": "Et",
+       "s": 17.955,
+       "e": 18.035
+      },
+      {
+       "w": "s'il",
+       "s": 18.035,
+       "e": 18.275
+      },
+      {
+       "w": "est",
+       "s": 18.275,
+       "e": 18.435
+      },
+      {
+       "w": "assez",
+       "s": 18.435,
+       "e": 18.675
+      },
+      {
+       "w": "près...",
+       "s": 18.675,
+       "e": 19.155
+      }
+     ]
+    },
+    {
+     "text": "il répond.",
+     "spoken": "il répond.",
+     "start": 19.155,
+     "end": 19.812,
+     "words": [
+      {
+       "w": "il",
+       "s": 19.155,
+       "e": 19.315
+      },
+      {
+       "w": "répond.",
+       "s": 19.315,
+       "e": 19.812
+      }
+     ]
+    }
+   ],
+   "end": 19.972
+  },
+  {
+   "id": "r1",
+   "start": 19.972,
+   "sentences": [
+    {
+     "text": "huss huss…",
+     "spoken": "huss huss…",
+     "start": 19.972,
+     "end": 21.348,
+     "words": [
+      {
+       "w": "huss",
+       "s": 19.972,
+       "e": 20.848
+      },
+      {
+       "w": "huss…",
+       "s": 20.848,
+       "e": 21.348
+      }
+     ]
+    }
+   ],
+   "end": 22.484
+  },
+  {
+   "id": "loin",
+   "start": 22.484,
+   "sentences": [
+    {
+     "text": "Très loin.",
+     "spoken": "Très loin.",
+     "start": 22.484,
+     "end": 23.364,
+     "words": [
+      {
+       "w": "Très",
+       "s": 22.484,
+       "e": 22.804
+      },
+      {
+       "w": "loin.",
+       "s": 22.804,
+       "e": 23.364
+      }
+     ]
+    },
+    {
+     "text": "Une seule barre.",
+     "spoken": "Une seule barre.",
+     "start": 23.364,
+     "end": 24.244,
+     "words": [
+      {
+       "w": "Une",
+       "s": 23.364,
+       "e": 23.524
+      },
+      {
+       "w": "seule",
+       "s": 23.524,
+       "e": 23.764
+      },
+      {
+       "w": "barre.",
+       "s": 23.764,
+       "e": 24.244
+      }
+     ]
+    },
+    {
+     "text": "Je sors en pyjama.",
+     "spoken": "Je sors en pyjama.",
+     "start": 24.244,
+     "end": 25.464,
+     "words": [
+      {
+       "w": "Je",
+       "s": 24.244,
+       "e": 24.484
+      },
+      {
+       "w": "sors",
+       "s": 24.484,
+       "e": 24.804
+      },
+      {
+       "w": "en",
+       "s": 24.804,
+       "e": 24.964
+      },
+      {
+       "w": "pyjama.",
+       "s": 24.964,
+       "e": 25.464
+      }
+     ]
+    }
+   ],
+   "end": 26.04
+  },
+  {
+   "id": "ville",
+   "start": 26.04,
+   "sentences": [
+    {
+     "text": "Dehors, toute la rue a perdu le Wi-Fi.",
+     "spoken": "Dehors, toute la rue a perdu le wifi.",
+     "start": 26.91,
+     "end": 28.04,
+     "words": [
+      {
+       "w": "Dehors,",
+       "s": 26.91,
+       "e": 26.998
+      },
+      {
+       "w": "toute",
+       "s": 26.998,
+       "e": 27.072
+      },
+      {
+       "w": "la",
+       "s": 27.072,
+       "e": 27.122
+      },
+      {
+       "w": "rue",
+       "s": 27.101,
+       "e": 27.151
+      },
+      {
+       "w": "a",
+       "s": 27.145,
+       "e": 27.195
+      },
+      {
+       "w": "perdu",
+       "s": 27.16,
+       "e": 27.56
+      },
+      {
+       "w": "le",
+       "s": 27.56,
+       "e": 27.72
+      },
+      {
+       "w": "Wi-Fi.",
+       "s": 27.72,
+       "e": 28.04
+      }
+     ]
+    },
+    {
+     "text": "Tout le monde cherche.",
+     "spoken": "Tout le monde cherche.",
+     "start": 28.04,
+     "end": 29.418,
+     "words": [
+      {
+       "w": "Tout",
+       "s": 28.04,
+       "e": 28.359
+      },
+      {
+       "w": "le",
+       "s": 28.359,
+       "e": 28.519
+      },
+      {
+       "w": "monde",
+       "s": 28.519,
+       "e": 28.918
+      },
+      {
+       "w": "cherche.",
+       "s": 28.918,
+       "e": 29.418
+      }
+     ]
+    }
+   ],
+   "end": 29.637
+  },
+  {
+   "id": "c1",
+   "start": 29.637,
+   "sentences": [
+    {
+     "text": "Huss huss huss !",
+     "spoken": "Huss huss huss !",
+     "start": 29.637,
+     "end": 32.079,
+     "words": [
+      {
+       "w": "Huss",
+       "s": 29.637,
+       "e": 30.608
+      },
+      {
+       "w": "huss",
+       "s": 30.608,
+       "e": 31.579
+      },
+      {
+       "w": "huss!",
+       "s": 31.579,
+       "e": 32.079
+      }
+     ]
+    }
+   ],
+   "end": 33.01
+  },
+  {
+   "id": "carrefour",
+   "start": 33.01,
+   "sentences": [
+    {
+     "text": "Au carrefour, j'essaie encore.",
+     "spoken": "Au carrefour, j'essaie encore.",
+     "start": 33.72,
+     "end": 34.462,
+     "words": [
+      {
+       "w": "Au",
+       "s": 33.72,
+       "e": 33.77
+      },
+      {
+       "w": "carrefour,",
+       "s": 33.748,
+       "e": 33.873
+      },
+      {
+       "w": "j'essaie",
+       "s": 33.873,
+       "e": 33.97
+      },
+      {
+       "w": "encore.",
+       "s": 33.97,
+       "e": 34.462
+      }
+     ]
+    }
+   ],
+   "end": 34.623
+  },
+  {
+   "id": "s2",
+   "start": 34.623,
+   "sentences": [
+    {
+     "text": "Huss huss !",
+     "spoken": "Huss huss !",
+     "start": 34.623,
+     "end": 35.847,
+     "words": [
+      {
+       "w": "Huss",
+       "s": 34.623,
+       "e": 35.347
+      },
+      {
+       "w": "huss!",
+       "s": 35.347,
+       "e": 35.847
+      }
+     ]
+    }
+   ],
+   "end": 36.231
+  },
+  {
+   "id": "r2",
+   "start": 36.231,
+   "sentences": [
+    {
+     "text": "huss huss…",
+     "spoken": "huss huss…",
+     "start": 36.231,
+     "end": 37.388,
+     "words": [
+      {
+       "w": "huss",
+       "s": 36.231,
+       "e": 36.888
+      },
+      {
+       "w": "huss…",
+       "s": 36.888,
+       "e": 37.388
+      }
+     ]
+    }
+   ],
+   "end": 38.005
+  },
+  {
+   "id": "gauche",
+   "start": 38.005,
+   "sentences": [
+    {
+     "text": "Deux barres.",
+     "spoken": "Deux barres.",
+     "start": 38.005,
+     "end": 38.645,
+     "words": [
+      {
+       "w": "Deux",
+       "s": 38.005,
+       "e": 38.245
+      },
+      {
+       "w": "barres.",
+       "s": 38.245,
+       "e": 38.645
+      }
+     ]
+    },
+    {
+     "text": "À gauche !",
+     "spoken": "À gauche !",
+     "start": 38.645,
+     "end": 39.3,
+     "words": [
+      {
+       "w": "À",
+       "s": 38.645,
+       "e": 38.805
+      },
+      {
+       "w": "gauche!",
+       "s": 38.805,
+       "e": 39.3
+      }
+     ]
+    }
+   ],
+   "end": 39.46
+  },
+  {
+   "id": "s3",
+   "start": 39.46,
+   "sentences": [
+    {
+     "text": "Huss huss !",
+     "spoken": "Huss huss !",
+     "start": 39.46,
+     "end": 40.679,
+     "words": [
+      {
+       "w": "Huss",
+       "s": 39.46,
+       "e": 40.179
+      },
+      {
+       "w": "huss!",
+       "s": 40.179,
+       "e": 40.679
+      }
+     ]
+    }
+   ],
+   "end": 41.058
+  },
+  {
+   "id": "pigeon",
+   "start": 41.058,
+   "sentences": [
+    {
+     "text": "Quelqu'un répond...",
+     "spoken": "Quelqu'un répond...",
+     "start": 41.058,
+     "end": 41.858,
+     "words": [
+      {
+       "w": "Quelqu'un",
+       "s": 41.058,
+       "e": 41.458
+      },
+      {
+       "w": "répond...",
+       "s": 41.458,
+       "e": 41.858
+      }
+     ]
+    },
+    {
+     "text": "juste à côté.",
+     "spoken": "juste à côté.",
+     "start": 41.858,
+     "end": 42.545,
+     "words": [
+      {
+       "w": "juste",
+       "s": 41.858,
+       "e": 42.098
+      },
+      {
+       "w": "à",
+       "s": 42.098,
+       "e": 42.178
+      },
+      {
+       "w": "côté.",
+       "s": 42.178,
+       "e": 42.545
+      }
+     ]
+    }
+   ],
+   "end": 42.704
+  },
+  {
+   "id": "h1",
+   "start": 42.704,
+   "sentences": [
+    {
+     "text": "Toi, t'es pas le Wi-Fi.",
+     "spoken": "Toi, t'es pas le wifi.",
+     "start": 42.704,
+     "end": 43.749,
+     "words": [
+      {
+       "w": "Toi,",
+       "s": 42.704,
+       "e": 42.864
+      },
+      {
+       "w": "t'es",
+       "s": 42.864,
+       "e": 43.024
+      },
+      {
+       "w": "pas",
+       "s": 43.024,
+       "e": 43.184
+      },
+      {
+       "w": "le",
+       "s": 43.184,
+       "e": 43.264
+      },
+      {
+       "w": "Wi-Fi.",
+       "s": 43.264,
+       "e": 43.749
+      }
+     ]
+    }
+   ],
+   "end": 43.91
+  },
+  {
+   "id": "p1",
+   "start": 43.91,
+   "sentences": [
+    {
+     "text": "Huss huss huss.",
+     "spoken": "Huss huss huss.",
+     "start": 43.91,
+     "end": 46.223,
+     "words": [
+      {
+       "w": "Huss",
+       "s": 43.91,
+       "e": 44.816
+      },
+      {
+       "w": "huss",
+       "s": 44.816,
+       "e": 45.723
+      },
+      {
+       "w": "huss.",
+       "s": 45.723,
+       "e": 46.223
+      }
+     ]
+    }
+   ],
+   "end": 46.989
+  },
+  {
+   "id": "s4",
+   "start": 46.989,
+   "sentences": [
+    {
+     "text": "Huss huss huss !",
+     "spoken": "Huss huss huss !",
+     "start": 46.989,
+     "end": 48.701,
+     "words": [
+      {
+       "w": "Huss",
+       "s": 46.989,
+       "e": 47.595
+      },
+      {
+       "w": "huss",
+       "s": 47.595,
+       "e": 48.201
+      },
+      {
+       "w": "huss!",
+       "s": 48.201,
+       "e": 48.701
+      }
+     ]
+    }
+   ],
+   "end": 48.967
+  },
+  {
+   "id": "r4",
+   "start": 48.967,
+   "sentences": [
+    {
+     "text": "Huss huss !",
+     "spoken": "Huss huss !",
+     "start": 48.967,
+     "end": 49.81,
+     "words": [
+      {
+       "w": "Huss",
+       "s": 48.967,
+       "e": 49.389
+      },
+      {
+       "w": "huss!",
+       "s": 49.389,
+       "e": 49.81
+      }
+     ]
+    }
+   ],
+   "end": 50.47
+  },
+  {
+   "id": "cinq",
+   "start": 50.47,
+   "sentences": [
+    {
+     "text": "Cinq barres.",
+     "spoken": "Cinq barres.",
+     "start": 50.47,
+     "end": 51.51,
+     "words": [
+      {
+       "w": "Cinq",
+       "s": 50.47,
+       "e": 50.886
+      },
+      {
+       "w": "barres.",
+       "s": 50.886,
+       "e": 51.51
+      }
+     ]
+    },
+    {
+     "text": "La dernière maison de la rue.",
+     "spoken": "La dernière maison de la rue.",
+     "start": 51.51,
+     "end": 52.95,
+     "words": [
+      {
+       "w": "La",
+       "s": 51.51,
+       "e": 51.67
+      },
+      {
+       "w": "dernière",
+       "s": 51.67,
+       "e": 51.99
+      },
+      {
+       "w": "maison",
+       "s": 51.99,
+       "e": 52.31
+      },
+      {
+       "w": "de",
+       "s": 52.31,
+       "e": 52.39
+      },
+      {
+       "w": "la",
+       "s": 52.39,
+       "e": 52.55
+      },
+      {
+       "w": "rue.",
+       "s": 52.55,
+       "e": 52.95
+      }
+     ]
+    },
+    {
+     "text": "Chez Mamie Josette.",
+     "spoken": "Chez Mamie Josette.",
+     "start": 52.95,
+     "end": 54.09,
+     "words": [
+      {
+       "w": "Chez",
+       "s": 52.95,
+       "e": 53.234
+      },
+      {
+       "w": "Mamie",
+       "s": 53.234,
+       "e": 53.59
+      },
+      {
+       "w": "Josette.",
+       "s": 53.59,
+       "e": 54.09
+      }
+     ]
+    }
+   ],
+   "end": 54.394
+  },
+  {
+   "id": "fenetre",
+   "start": 54.394,
+   "sentences": [
+    {
+     "text": "Par la fenêtre, je le vois.",
+     "spoken": "Par la fenêtre, je le vois.",
+     "start": 54.394,
+     "end": 55.754,
+     "words": [
+      {
+       "w": "Par",
+       "s": 54.394,
+       "e": 54.634
+      },
+      {
+       "w": "la",
+       "s": 54.634,
+       "e": 54.714
+      },
+      {
+       "w": "fenêtre,",
+       "s": 54.714,
+       "e": 55.114
+      },
+      {
+       "w": "je",
+       "s": 55.114,
+       "e": 55.274
+      },
+      {
+       "w": "le",
+       "s": 55.274,
+       "e": 55.354
+      },
+      {
+       "w": "vois.",
+       "s": 55.354,
+       "e": 55.754
+      }
+     ]
+    },
+    {
+     "text": "Mon Wi-Fi.",
+     "spoken": "Mon wifi.",
+     "start": 55.754,
+     "end": 56.874,
+     "words": [
+      {
+       "w": "Mon",
+       "s": 55.754,
+       "e": 55.994
+      },
+      {
+       "w": "Wi-Fi.",
+       "s": 55.994,
+       "e": 56.874
+      }
+     ]
+    },
+    {
+     "text": "Sur le canapé.",
+     "spoken": "Sur le canapé.",
+     "start": 56.874,
+     "end": 57.754,
+     "words": [
+      {
+       "w": "Sur",
+       "s": 56.874,
+       "e": 57.034
+      },
+      {
+       "w": "le",
+       "s": 57.034,
+       "e": 57.114
+      },
+      {
+       "w": "canapé.",
+       "s": 57.114,
+       "e": 57.754
+      }
+     ]
+    },
+    {
+     "text": "Avec un thé.",
+     "spoken": "Avec un thé.",
+     "start": 57.754,
+     "end": 58.678,
+     "words": [
+      {
+       "w": "Avec",
+       "s": 57.754,
+       "e": 57.994
+      },
+      {
+       "w": "un",
+       "s": 57.994,
+       "e": 58.267
+      },
+      {
+       "w": "thé.",
+       "s": 58.267,
+       "e": 58.678
+      }
+     ]
+    }
+   ],
+   "end": 59.038
+  },
+  {
+   "id": "h2",
+   "start": 59.038,
+   "sentences": [
+    {
+     "text": "Reviens !",
+     "spoken": "Reviens !",
+     "start": 59.038,
+     "end": 59.678,
+     "words": [
+      {
+       "w": "Reviens!",
+       "s": 59.038,
+       "e": 59.678
+      }
+     ]
+    },
+    {
+     "text": "J'ai besoin de toi !",
+     "spoken": "J'ai besoin de toi !",
+     "start": 59.678,
+     "end": 60.717,
+     "words": [
+      {
+       "w": "J'ai",
+       "s": 59.678,
+       "e": 59.998
+      },
+      {
+       "w": "besoin",
+       "s": 59.998,
+       "e": 60.238
+      },
+      {
+       "w": "de",
+       "s": 60.238,
+       "e": 60.318
+      },
+      {
+       "w": "toi!",
+       "s": 60.318,
+       "e": 60.717
+      }
+     ]
+    }
+   ],
+   "end": 60.877
+  },
+  {
+   "id": "w1",
+   "start": 60.877,
+   "sentences": [
+    {
+     "text": "Huss huss huss huss.",
+     "spoken": "Huss huss huss huss.",
+     "start": 60.877,
+     "end": 64.104,
+     "words": [
+      {
+       "w": "Huss",
+       "s": 60.877,
+       "e": 61.786
+      },
+      {
+       "w": "huss",
+       "s": 61.786,
+       "e": 62.695
+      },
+      {
+       "w": "huss",
+       "s": 62.695,
+       "e": 63.604
+      },
+      {
+       "w": "huss.",
+       "s": 63.604,
+       "e": 64.104
+      }
+     ]
+    }
+   ],
+   "end": 64.673
+  },
+  {
+   "id": "m1",
+   "start": 64.673,
+   "sentences": [
+    {
+     "text": "Il reste ici.",
+     "spoken": "Il reste ici.",
+     "start": 64.673,
+     "end": 65.553,
+     "words": [
+      {
+       "w": "Il",
+       "s": 64.673,
+       "e": 64.913
+      },
+      {
+       "w": "reste",
+       "s": 64.913,
+       "e": 65.233
+      },
+      {
+       "w": "ici.",
+       "s": 65.233,
+       "e": 65.553
+      }
+     ]
+    },
+    {
+     "text": "Il m'aide à tricoter.",
+     "spoken": "Il m'aide à tricoter.",
+     "start": 65.553,
+     "end": 66.693,
+     "words": [
+      {
+       "w": "Il",
+       "s": 65.553,
+       "e": 65.713
+      },
+      {
+       "w": "m'aide",
+       "s": 65.713,
+       "e": 66.113
+      },
+      {
+       "w": "à",
+       "s": 66.113,
+       "e": 66.193
+      },
+      {
+       "w": "tricoter.",
+       "s": 66.193,
+       "e": 66.693
+      }
+     ]
+    }
+   ],
+   "par": "mamie",
+   "end": 67.072
+  },
+  {
+   "id": "w2",
+   "start": 67.072,
+   "sentences": [
+    {
+     "text": "Huss huss huss.",
+     "spoken": "Huss huss huss.",
+     "start": 67.072,
+     "end": 69.54,
+     "words": [
+      {
+       "w": "Huss",
+       "s": 67.072,
+       "e": 68.056
+      },
+      {
+       "w": "huss",
+       "s": 68.056,
+       "e": 69.04
+      },
+      {
+       "w": "huss.",
+       "s": 69.04,
+       "e": 69.54
+      }
+     ]
+    }
+   ],
+   "end": 70.184
+  },
+  {
+   "id": "h3",
+   "start": 70.184,
+   "sentences": [
+    {
+     "text": "D'accord...",
+     "spoken": "D'accord...",
+     "start": 70.184,
+     "end": 70.824,
+     "words": [
+      {
+       "w": "D'accord...",
+       "s": 70.184,
+       "e": 70.824
+      }
+     ]
+    },
+    {
+     "text": "Je vais dormir à dix heures.",
+     "spoken": "Je vais dormir à dix heures.",
+     "start": 70.824,
+     "end": 72.422,
+     "words": [
+      {
+       "w": "Je",
+       "s": 70.824,
+       "e": 70.984
+      },
+      {
+       "w": "vais",
+       "s": 70.984,
+       "e": 71.144
+      },
+      {
+       "w": "dormir",
+       "s": 71.144,
+       "e": 71.464
+      },
+      {
+       "w": "à",
+       "s": 71.464,
+       "e": 71.544
+      },
+      {
+       "w": "dix",
+       "s": 71.544,
+       "e": 71.837
+      },
+      {
+       "w": "heures.",
+       "s": 71.837,
+       "e": 72.422
+      }
+     ]
+    },
+    {
+     "text": "Promis.",
+     "spoken": "Promis.",
+     "start": 72.422,
+     "end": 72.922,
+     "words": [
+      {
+       "w": "Promis.",
+       "s": 72.422,
+       "e": 72.922
+      }
+     ]
+    }
+   ],
+   "end": 73.167
+  },
+  {
+   "id": "w3",
+   "start": 73.167,
+   "sentences": [
+    {
+     "text": "Huss...",
+     "spoken": "Huss...",
+     "start": 73.167,
+     "end": 74.058,
+     "words": [
+      {
+       "w": "Huss...",
+       "s": 73.167,
+       "e": 74.058
+      }
+     ]
+    },
+    {
+     "text": "huss.",
+     "spoken": "huss.",
+     "start": 74.058,
+     "end": 74.558,
+     "words": [
+      {
+       "w": "huss.",
+       "s": 74.058,
+       "e": 74.558
+      }
+     ]
+    }
+   ],
+   "end": 75.609
+  },
+  {
+   "id": "retour",
+   "start": 75.609,
+   "sentences": [
+    {
+     "text": "Le soir même, il est rentré à la maison.",
+     "spoken": "Le soir même, il est rentré à la maison.",
+     "start": 75.609,
+     "end": 78.249,
+     "words": [
+      {
+       "w": "Le",
+       "s": 75.609,
+       "e": 75.849
+      },
+      {
+       "w": "soir",
+       "s": 75.849,
+       "e": 76.169
+      },
+      {
+       "w": "même,",
+       "s": 76.169,
+       "e": 76.649
+      },
+      {
+       "w": "il",
+       "s": 76.649,
+       "e": 76.809
+      },
+      {
+       "w": "est",
+       "s": 76.809,
+       "e": 76.969
+      },
+      {
+       "w": "rentré",
+       "s": 76.969,
+       "e": 77.449
+      },
+      {
+       "w": "à",
+       "s": 77.449,
+       "e": 77.529
+      },
+      {
+       "w": "la",
+       "s": 77.529,
+       "e": 77.689
+      },
+      {
+       "w": "maison.",
+       "s": 77.689,
+       "e": 78.249
+      }
+     ]
+    },
+    {
+     "text": "Toutes les barres.",
+     "spoken": "Toutes les barres.",
+     "start": 78.249,
+     "end": 79.229,
+     "words": [
+      {
+       "w": "Toutes",
+       "s": 78.249,
+       "e": 78.569
+      },
+      {
+       "w": "les",
+       "s": 78.569,
+       "e": 78.729
+      },
+      {
+       "w": "barres.",
+       "s": 78.729,
+       "e": 79.229
+      }
+     ]
+    }
+   ],
+   "end": 79.692
+  },
+  {
+   "id": "fin",
+   "start": 79.692,
+   "sentences": [
+    {
+     "text": "Depuis, je dors à dix heures.",
+     "spoken": "Depuis, je dors à dix heures.",
+     "start": 79.692,
+     "end": 81.852,
+     "words": [
+      {
+       "w": "Depuis,",
+       "s": 79.692,
+       "e": 80.252
+      },
+      {
+       "w": "je",
+       "s": 80.252,
+       "e": 80.492
+      },
+      {
+       "w": "dors",
+       "s": 80.492,
+       "e": 80.972
+      },
+      {
+       "w": "à",
+       "s": 80.972,
+       "e": 81.132
+      },
+      {
+       "w": "dix",
+       "s": 81.132,
+       "e": 81.372
+      },
+      {
+       "w": "heures.",
+       "s": 81.372,
+       "e": 81.852
+      }
+     ]
+    },
+    {
+     "text": "Mais Mamie Josette vient chez moi...",
+     "spoken": "Mais Mamie Josette vient chez moi...",
+     "start": 81.852,
+     "end": 84.012,
+     "words": [
+      {
+       "w": "Mais",
+       "s": 81.852,
+       "e": 82.172
+      },
+      {
+       "w": "Mamie",
+       "s": 82.172,
+       "e": 82.572
+      },
+      {
+       "w": "Josette",
+       "s": 82.572,
+       "e": 83.039
+      },
+      {
+       "w": "vient",
+       "s": 83.039,
+       "e": 83.372
+      },
+      {
+       "w": "chez",
+       "s": 83.372,
+       "e": 83.532
+      },
+      {
+       "w": "moi...",
+       "s": 83.532,
+       "e": 84.012
+      }
+     ]
+    },
+    {
+     "text": "regarder des vidéos jusqu'à trois heures du matin.",
+     "spoken": "regarder des vidéos jusqu'à trois heures du matin.",
+     "start": 84.012,
+     "end": 86.672,
+     "words": [
+      {
+       "w": "regarder",
+       "s": 84.012,
+       "e": 84.572
+      },
+      {
+       "w": "des",
+       "s": 84.572,
+       "e": 84.732
+      },
+      {
+       "w": "vidéos",
+       "s": 84.732,
+       "e": 85.132
+      },
+      {
+       "w": "jusqu'à",
+       "s": 85.132,
+       "e": 85.452
+      },
+      {
+       "w": "trois",
+       "s": 85.452,
+       "e": 85.772
+      },
+      {
+       "w": "heures",
+       "s": 85.772,
+       "e": 86.012
+      },
+      {
+       "w": "du",
+       "s": 86.012,
+       "e": 86.172
+      },
+      {
+       "w": "matin.",
+       "s": 86.172,
+       "e": 86.672
+      }
+     ]
+    }
+   ],
+   "end": 86.949
+  },
+  {
+   "id": "w4",
+   "start": 86.949,
+   "sentences": [
+    {
+     "text": "Huss huss.",
+     "spoken": "Huss huss.",
+     "start": 86.949,
+     "end": 88.382,
+     "words": [
+      {
+       "w": "Huss",
+       "s": 86.949,
+       "e": 87.882
+      },
+      {
+       "w": "huss.",
+       "s": 87.882,
+       "e": 88.382
+      }
+     ]
+    }
+   ],
+   "end": 91.575
+  }
+ ]
+}

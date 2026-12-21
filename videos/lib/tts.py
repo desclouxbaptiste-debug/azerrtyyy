@@ -22,6 +22,7 @@ reveal (silence before it, slower read, listed in timings.json "reveals" for the
 silence, <l> a long one. The segment is still synthesised in one go; the sentences are cut apart afterwards and reshaped.
 "apres": 1.5 on a segment adds that much silence after it (a scene change the picture tells alone).
 "engine": "fichiers" takes one ready-made audio file per segment from <folder>/<dossier_fichiers>/<id>.mp3 (ElevenLabs...).
+"fichier": "<path>" on a segment (any engine) takes that ready-made audio file, relative to the folder, at its own level.
 "par": "<voice name>" on a segment has it read by one of the dialogue voices of "voix" (see voice_synth).
 "emph": ["trois", ...] on a segment lifts those words (prefix match on the subtitle word) a few dB in the final mix.
 """
@@ -383,8 +384,8 @@ def synth_segments(speed):
         from difflib import SequenceMatcher
     clips = []
     for seg in cfg["segments"]:
-        if ENGINE == "fichiers":
-            src = f"{folder}/{cfg.get('dossier_fichiers', 'voix')}/{seg['id']}.mp3"
+        if ENGINE == "fichiers" or seg.get("fichier"):
+            src = f"{folder}/{seg['fichier']}" if seg.get("fichier") else f"{folder}/{cfg.get('dossier_fichiers', 'voix')}/{seg['id']}.mp3"
             raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", src, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], check=True, capture_output=True).stdout
             clips.append((seg["id"], seg["text"], trim(np.frombuffer(raw, dtype=np.float32).copy())))
             continue
@@ -421,7 +422,7 @@ def synth_segments(speed):
         def niveau(x):
             a = x[np.abs(x) > 0.01]
             return float(np.sqrt(np.mean(a ** 2))) if len(a) else 0.0
-        ref = float(np.median([niveau(c[2]) for c, s in zip(clips, cfg["segments"]) if not s.get("par")]))
+        ref = float(np.median([niveau(c[2]) for c, s in zip(clips, cfg["segments"]) if not s.get("par") and not s.get("fichier")]))
         clips = [(i, tx, a * (ref / niveau(a)) if s.get("par") and niveau(a) > 0 else a) for (i, tx, a), s in zip(clips, cfg["segments"])]
     total = LEAD + sum(len(c[2]) / SR for c in clips) + GAP_SEG * len(clips)
     return clips, total
