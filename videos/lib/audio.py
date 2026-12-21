@@ -473,6 +473,66 @@ def style_drive(n, cfg):
     return mixL, mixR
 
 
+def _niveau(n, pts):
+    """Intensity curve 0..1 from [[t, level], ...] keyframes (linear between them)."""
+    t = np.arange(n) / SR
+    ts, vs = zip(*pts)
+    return np.interp(t, ts, vs)
+
+
+def style_combat(n, cfg):
+    """Anime fight score: taiko and snare drive, a sidechained bass ostinato, power chords and a heroic brass-like lead.
+    cfg["niveau"] = [[t, 0..1], ...] sets how much of the band plays; cfg["majeur"] = t switches to a D major resolution."""
+    beat = 60 / cfg.get("bpm", 140)
+    bar = 4 * beat
+    dur = n / SR
+    lv = _niveau(n, cfg.get("niveau", [[0, 1], [dur, 1]]))
+    maj = cfg.get("majeur", dur + 1)
+    prog = [(38, [62, 65, 69]), (34, [58, 62, 65]), (36, [60, 64, 67]), (33, [57, 61, 64])]   # Dm Bb C A
+    motif = [74, 72, 74, 77, 76, 74, 72, 69]
+    taiko, snare_, hats, bass, chords, lead = (np.zeros(n) for _ in range(6))
+    tk, sn, hh = kick(120, 42, 6, 0.2, 0.6), snare(200, 14, 1800, 0.3), hat(cut=8500)
+    hits = []
+    b = 0
+    while b * bar < min(dur, maj):
+        t0 = b * bar
+        root, ch = prog[b % 4]
+        for off in (0, 1.5, 2, 3, 3.5):
+            add(taiko, tk, t0 + off * beat, 1.0 if off in (0, 2) else 0.7)
+            hits.append(t0 + off * beat)
+        for q in (1, 3):
+            add(snare_, sn, t0 + q * beat, 0.8)
+        for e in range(16):
+            add(hats, hh, t0 + e * beat / 4, 0.16 if e % 2 else 0.1)
+        for e in range(8):
+            nt = root - 12 + (12 if e in (3, 6) else 0)
+            add(bass, saw(midi(nt), t_axis(beat / 2)) * np.exp(-t_axis(beat / 2) * 6), t0 + e * beat / 2, 1)
+        add(chords, supersaw(ch + [ch[0] - 12], bar + 0.2) * env_adsr(int((bar + 0.2) * SR), 0.02, 10, 1, 0.2), t0, 1)
+        for i, nt in enumerate(motif if b % 2 == 0 else motif[::-1]):
+            d = beat / 2
+            tl = t_axis(d * 1.1)
+            tone = saw(midi(nt - (0 if b % 4 < 2 else 2)), tl) * env_adsr(len(tl), 0.01, 10, 1, 0.05)
+            add(lead, tone, t0 + i * d, 1)
+        b += 1
+    if maj < dur:  # D major resolution: one long warm chord and a soft rising line
+        d = dur - maj + 1
+        add(chords, supersaw([50, 57, 62, 66, 69], d, (0.996, 1.0, 1.004)) * env_adsr(int(d * SR), 0.6, 10, 1, 2.5), maj, 1.2)
+        for i, nt in enumerate((69, 74, 78, 81)):
+            add(lead, bell(midi(nt), 2.5) * 3, maj + 0.6 + i * 0.7, 1)
+    side = _sidechain(n, hits, 0.6, 10, beat)
+    bass = lp(bass, 700) * side
+    chords = lp(chords, 2400) * (0.55 + 0.45 * side)
+    lead = lp(lead, 2600)
+    lead = reverb(lead, 1.6, 0.3, seed=21)[:n]
+    drums = taiko * 1.0 + snare_ * np.clip((lv - 0.45) * 3, 0, 1) + hats * np.clip((lv - 0.6) * 3, 0, 1)
+    tonal = bass * 0.55 * np.clip(lv * 1.6, 0, 1) + chords * 0.32 * (0.35 + 0.65 * lv) + lead * 0.16 * np.clip((lv - 0.7) * 4, 0, 1)
+    tt = np.arange(n) / SR
+    after = np.clip((tt - maj) / 0.4, 0, 1)
+    drums = drums * lv * (1 - after)
+    mix = reverb(drums * 0.9 + tonal, 1.8, 0.18, seed=22)[:n]
+    return mix, np.roll(mix, int(0.012 * SR))
+
+
 def style_dark(n, cfg):
     """Dark documentary bed: breathing low drone, slow minor pad, eerie high tone and sparse low piano.
     Options: "heart": [[t0, t1, bpm0, bpm1], ...] heartbeat windows, "musicbox": true (detuned lullaby),
@@ -535,7 +595,7 @@ def style_dark(n, cfg):
     return (L + extra) * swell, (R + extra) * swell
 
 
-STYLES = {"dark": style_dark, "drive": style_drive, "suspense": style_suspense, "lofi": style_lofi, "trap": style_trap, "synthwave": style_synthwave, "cinematic": style_cinematic, "ukulele": style_ukulele}
+STYLES = {"combat": style_combat, "dark": style_dark, "drive": style_drive, "suspense": style_suspense, "lofi": style_lofi, "trap": style_trap, "synthwave": style_synthwave, "cinematic": style_cinematic, "ukulele": style_ukulele}
 
 
 # ---------------------------------------------------------------- sound effects
@@ -768,6 +828,31 @@ def fx(kind, dur=None):
         hum = sum(np.sin(2 * np.pi * 42 * h * t + h) / h for h in (1, 2, 3, 4)) * (0.85 + 0.15 * np.sin(2 * np.pi * 7 * t))
         fade = np.clip(np.minimum(t / 2.0, (d - t) / 2.0), 0, 1)
         return lp(hum, 300) * 0.18 * fade
+    if kind == "aura":  # a power-up: low engine hum that swells, a rising roar of air on top, then settles
+        d = dur or 1.6
+        t = t_axis(d)
+        x = t / t[-1]
+        env = np.clip(x / 0.35, 0, 1) ** 2 * np.clip((1 - x) / 0.35, 0, 1)
+        hum = lp(saw(55, t) + saw(55.6, t) + saw(82.5, t) * 0.5, 320) * (0.8 + 0.2 * np.sin(2 * np.pi * 9 * t))
+        air = bp_sweep(rng.normal(0, 1, len(t)), 200, 3500, 1.5)
+        return np.tanh((hum * 0.7 + air * 0.6) * env * 1.5) * 0.55
+    if kind == "kicharge":  # an energy ball charging: a whine rising an octave and a half with a shimmer
+        d = dur or 2.4
+        t = t_axis(d)
+        x = t / t[-1]
+        f = 260 * 2 ** (1.5 * x) * (1 + 0.01 * np.sin(2 * np.pi * 6 * t))
+        ph = sweep_phase(f)
+        tone = np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.25 * np.sin(3 * ph)
+        shim = hp(rng.normal(0, 1, len(t)), 5000) * 0.25 * x
+        return lp(tone, 3000) * (0.15 + 0.85 * x ** 1.5) * 0.22 + shim * 0.3
+    if kind == "beam":  # the energy beam: a wide roar with a low body, steady then fading
+        d = dur or 2.2
+        t = t_axis(d)
+        x = t / t[-1]
+        env = np.clip(t / 0.08, 0, 1) * np.clip((1 - x) / 0.3, 0, 1)
+        roar = bp(rng.normal(0, 1, len(t)), 150, 4000) * (0.8 + 0.2 * np.sin(2 * np.pi * 13 * t))
+        body = np.sin(sweep_phase(70 + 10 * np.sin(2 * np.pi * 3 * t))) * 0.8
+        return np.tanh((roar * 0.7 + body) * env * 1.3) * 0.6
     raise ValueError(kind)
 
 
