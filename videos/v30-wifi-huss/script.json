@@ -33,40 +33,51 @@
  "segments": [
   {
    "id": "matin",
-   "text": "Ce matin, chez moi... plus de {Wi-Fi|wifi}. Pas en panne. Parti."
+   "text": "Ce matin, chez moi... plus de {Wi-Fi|wifi}. Pas en panne. Parti.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
   },
   {
    "id": "lettre",
    "text": "Sur la box vide, il y avait un petit mot. « Tu me regardes jusqu'à trois heures du matin. Je pars. Signé : le {Wi-Fi|wifi}. »",
-   "apres": 0.5
+   "apres": 0.4,
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
+  },
+  {
+   "id": "sans",
+   "text": "J'ai essayé de vivre sans. J'ai ouvert un livre. J'ai cherché le bouton pour passer l'intro.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
   },
   {
    "id": "regle",
-   "text": "Pour retrouver un {Wi-Fi|wifi} perdu, il n'y a qu'une seule méthode. On crie..."
+   "text": "Bon. Pour retrouver un {Wi-Fi|wifi} perdu, il n'y a qu'une seule méthode. On crie...",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
   },
   {
    "id": "s1",
-   "text": "Huss huss !",
+   "text": "Huss huss huss !",
    "fichier": "huss/s1.wav"
   },
   {
    "id": "regle2",
-   "text": "Et s'il est assez près... il répond."
+   "text": "Et s'il est assez près... il répond.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
   },
   {
    "id": "r1",
-   "text": "huss huss…",
+   "text": "huss huss huss…",
    "fichier": "huss/r1.wav",
-   "apres": 0.6
+   "apres": 0.5
   },
   {
    "id": "loin",
    "text": "Très loin. Une seule barre. Je sors en pyjama.",
-   "apres": 0.3
+   "apres": 0.2,
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
   },
   {
    "id": "ville",
-   "text": "Dehors, toute la rue a perdu le {Wi-Fi|wifi}. Tout le monde cherche."
+   "text": "Dehors, toute la rue a perdu le {Wi-Fi|wifi}. Tout le monde cherche.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
   },
   {
    "id": "c1",
@@ -76,35 +87,39 @@
   },
   {
    "id": "carrefour",
-   "text": "Au carrefour, j'essaie encore."
+   "text": "Au carrefour, j'essaie encore.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
   },
   {
    "id": "s2",
-   "text": "Huss huss !",
+   "text": "Huss huss huss !",
    "fichier": "huss/s2.wav"
   },
   {
    "id": "r2",
-   "text": "huss huss…",
+   "text": "huss huss huss…",
    "fichier": "huss/r2.wav",
    "apres": 0.3
   },
   {
    "id": "gauche",
-   "text": "Deux barres. À gauche !"
+   "text": "Deux barres. À gauche !",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
   },
   {
    "id": "s3",
-   "text": "Huss huss !",
+   "text": "Huss huss huss !",
    "fichier": "huss/s3.wav"
   },
   {
    "id": "pigeon",
-   "text": "Quelqu'un répond... juste à côté."
+   "text": "Quelqu'un répond... juste à côté.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
   },
   {
    "id": "h1",
-   "text": "Toi, t'es pas le {Wi-Fi|wifi}."
+   "text": "Toi, t'es pas le {Wi-Fi|wifi}.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
   },
   {
    "id": "p1",
@@ -113,28 +128,52 @@
    "apres": 0.2
   },
   {
-   "id": "s4",
+   "id": "s3b",
    "text": "Huss huss huss !",
+   "fichier": "huss/s3b.wav"
+  },
+  {
+   "id": "frigo",
+   "text": "Cette fois, ça vient d'un frigo. Posé sur le trottoir, pour les encombrants.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
+  },
+  {
+   "id": "f1",
+   "text": "Huss huss huss.",
+   "fichier": "huss/f1.wav"
+  },
+  {
+   "id": "h1b",
+   "text": "Non merci.",
+   "apres": 0.2,
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
+  },
+  {
+   "id": "s4",
+   "text": "Huss huss huss ! Huss huss huss !",
    "fichier": "huss/s4.wav"
   },
   {
    "id": "r4",
-   "text": "Huss huss !",
+   "text": "Huss huss huss !",
    "fichier": "huss/r4.wav",
-   "apres": 0.5
+   "apres": 0.4
   },
   {
    "id": "cinq",
-   "text": "Cinq barres. La dernière maison de la rue. Chez Mamie Josette."
+   "text": "Cinq barres. La dernière maison de la rue. Chez Mamie Josette.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
   },
   {
    "id": "fenetre",
    "text": "Par la fenêtre, je le vois. Mon {Wi-Fi|wifi}. Sur le canapé. Avec un thé.",
-   "apres": 0.2
+   "apres": 0.2,
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
   },
   {
    "id": "h2",
-   "text": "Reviens ! J'ai besoin de toi !"
+   "text": "Reviens ! J'ai besoin de toi !",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
   },
   {
    "id": "w1",
@@ -144,7 +183,8 @@
   {
    "id": "m1",
    "text": "Il reste ici. Il m'aide à tricoter.",
-   "par": "mamie"
+   "par": "mamie",
+   "voix_el": "EMuO6fFLrXKOryHzij6K"
   },
   {
    "id": "w2",
@@ -153,22 +193,56 @@
   },
   {
    "id": "h3",
-   "text": "D'accord... Je vais dormir à dix heures. Promis."
+   "text": "D'accord... Qu'est-ce que tu veux ?",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
+  },
+  {
+   "id": "d1",
+   "text": "Huss huss huss.",
+   "fichier": "huss/d1.wav"
+  },
+  {
+   "id": "d2",
+   "text": "Huss huss huss.",
+   "fichier": "huss/d2.wav"
+  },
+  {
+   "id": "h4",
+   "text": "Même le samedi ?!",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
+  },
+  {
+   "id": "d3",
+   "text": "Huss huss huss huss.",
+   "fichier": "huss/d3.wav"
+  },
+  {
+   "id": "m2",
+   "text": "Avec des petits gâteaux.",
+   "par": "mamie",
+   "voix_el": "EMuO6fFLrXKOryHzij6K"
+  },
+  {
+   "id": "h5",
+   "text": "... D'accord. Promis.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
   },
   {
    "id": "w3",
    "text": "Huss... huss.",
    "fichier": "huss/w3.wav",
-   "apres": 0.5
+   "apres": 0.4
   },
   {
    "id": "retour",
    "text": "Le soir même, il est rentré à la maison. Toutes les barres.",
-   "apres": 0.3
+   "apres": 0.2,
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
   },
   {
    "id": "fin",
-   "text": "Depuis, je dors à dix heures. Mais Mamie Josette vient chez moi... regarder des vidéos jusqu'à trois heures du matin."
+   "text": "Depuis, je dors à dix heures. Mais Mamie Josette vient chez moi... regarder des vidéos jusqu'à trois heures du matin.",
+   "voix_el": "xU6On3LjUXqeTQyn96xT"
   },
   {
    "id": "w4",
@@ -176,5 +250,6 @@
    "fichier": "huss/w4.wav",
    "apres": 2.6
   }
- ]
+ ],
+ "_elevenlabs": "Pour passer aux voix ElevenLabs : générer chaque segment sans \"fichier\" avec sa voix_el (Zak pour le héros/narrateur, Grandma Clo pour Mamie) dans voix_el/<id>.mp3, puis \"engine\": \"fichiers\", \"dossier_fichiers\": \"voix_el\", retirer \"par\" et relancer lib/tts.py."
 }

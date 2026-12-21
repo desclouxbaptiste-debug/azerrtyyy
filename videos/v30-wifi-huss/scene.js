@@ -186,6 +186,40 @@ const PIGEON = (() => {
 const BORNE_P = [-12.2, ZC + 3.0];
 cylindre(ville, M("#5A5E6A"), 0.22, 0.25, 1.0, BORNE_P[0], 0.5, BORNE_P[1], 10);
 
+/** A face painted on an object: eyes (closed, open, wide), a mouth (shut, open). */
+function faceObjet(fond, o = {}) {
+  return toile2d(96, 96, (x, w, h) => {
+    x.fillStyle = fond; x.fillRect(0, 0, w, h);
+    if (o.yeux === "fermes") { x.fillStyle = "#1A1A22"; x.fillRect(18, 38, 20, 5); x.fillRect(58, 38, 20, 5); }
+    else { const R = o.yeux === "grands" ? 15 : 12; x.fillStyle = "#FFFFFF"; x.fillRect(28 - R, 40 - R, 2 * R, 2 * R); x.fillRect(68 - R, 40 - R, 2 * R, 2 * R); x.fillStyle = "#1A1A22"; x.fillRect(24, 36, 10, 12); x.fillRect(64, 36, 10, 12); x.fillStyle = "#1A1A22"; x.fillRect(14, 18, 26, 4); x.fillRect(56, 18, 26, 4); }
+    x.fillStyle = "#3A1A1A"; if (o.bouche) { x.fillRect(38, 60, 20, 18); x.fillStyle = "#C85A5A"; x.fillRect(42, 70, 12, 6); } else x.fillRect(36, 66, 24, 4);
+  });
+}
+function jeuFaces(fond) { return { dort: faceObjet(fond, { yeux: "fermes" }), voit: faceObjet(fond, {}), cri: faceObjet(fond, { yeux: "grands", bouche: true }) }; }
+// the fridge: white, two little legs, little arms, a face on its door; the door opens on a yoghurt
+const FRIGO = (() => {
+  const g = new THREE.Group(); persos.add(g); const blanc = M("#EEF2F4");
+  const corps = new THREE.Group(); g.add(corps);
+  boite(corps, blanc, 1.2, 2.2, 1.0, 0, 1.45, 0); boite(corps, M("#D8DEE2"), 1.22, 0.05, 1.02, 0, 1.05, 0);
+  boite(corps, M("#F6F2E0"), 1.08, 2.06, 0.05, 0, 1.45, 0.47); const lum = boite(corps, new THREE.MeshBasicMaterial({ color: "#FFF8E0" }), 1.0, 0.04, 0.8, 0, 2.3, 0.05);
+  const yaourt = cylindre(corps, M("#F8F8F4"), 0.13, 0.11, 0.24, 0, 1.6, 0.25, 12); cylindre(corps, M("#F08AB0"), 0.14, 0.14, 0.03, 0, 1.73, 0.25, 12);
+  boite(corps, M("#C8D0D4"), 1.0, 0.04, 0.8, 0, 1.47, 0.05);
+  const faces = jeuFaces("#EEF2F4"), fm = new THREE.MeshLambertMaterial({ map: faces.dort });
+  const porte = new THREE.Group(); porte.position.set(-0.6, 1.45, 0.52); corps.add(porte);
+  const p = new THREE.Mesh(new THREE.BoxGeometry(1.2, 2.2, 0.08), [blanc, blanc, blanc, blanc, fm, blanc]); p.position.set(0.6, 0, 0.0); porte.add(p);
+  boite(porte, M("#9AA0A6"), 0.08, 0.6, 0.1, 1.08, 0.1, 0.08);
+  const jambes = [-1, 1].map(s => { const j = new THREE.Group(); j.position.set(s * 0.32, 0.36, 0); g.add(j); boite(j, M("#8A9096"), 0.22, 0.36, 0.22, 0, -0.18, 0); boite(j, M("#5A6066"), 0.3, 0.1, 0.36, 0, -0.34, 0.05); return j; });
+  const bras = [-1, 1].map(s => { const b = new THREE.Group(); b.position.set(s * 0.66, 1.7, 0); corps.add(b); boite(b, M("#8A9096"), 0.12, 0.6, 0.12, 0, -0.28, 0); return b; });
+  const yaourtMain = new THREE.Group(); yaourtMain.position.set(0, -0.62, 0.12); bras[1].add(yaourtMain);
+  cylindre(yaourtMain, M("#F8F8F4"), 0.24, 0.2, 0.42, 0, 0, 0, 12); cylindre(yaourtMain, M("#F08AB0"), 0.26, 0.26, 0.06, 0, 0.23, 0, 12);
+  yaourtMain.visible = false;
+  return { g, corps, porte, jambes, bras, fm, faces, yaourt, yaourtMain };
+})();
+const FRIGO_P = [-13.4, ZC - 4.4];   // out on the pavement for the bulky-waste collection
+const LIVRE = new THREE.Group(); persos.add(LIVRE);
+LIVRE.scale.setScalar(0.5);
+{ boite(LIVRE, M("#C83A4A"), 0.5, 0.06, 0.7, -0.27, 0, 0).rotation.z = 0.25; boite(LIVRE, M("#C83A4A"), 0.5, 0.06, 0.7, 0.27, 0, 0).rotation.z = -0.25; boite(LIVRE, M("#FFFDF4"), 0.46, 0.05, 0.64, -0.26, 0.04, 0).rotation.z = 0.25; boite(LIVRE, M("#FFFDF4"), 0.46, 0.05, 0.64, 0.26, 0.04, 0).rotation.z = -0.25; }
+
 // ---------------------------------------------------------------- the Wi-Fi: a white box, two antennas, five green lights, a face, little legs
 function visageWifi(mode) {
   return toile2d(128, 48, (x, w, h) => {
@@ -327,7 +361,7 @@ function herosRue(t) {
   if (t < S("s2")) { const u = clamp((t - S("carrefour")) / (S("s2") - S("carrefour"))); return { x: 0.6, z: lerp(-24, ZC + 0.5, doux(u)), ry: Math.PI, course: 1 }; }
   if (t < S("gauche") + 0.15) return { x: 0.6, z: ZC + 0.5, ry: t > S("r2") + 0.3 ? Math.PI - lerp(0, Math.PI / 2, clamp((t - S("r2") - 0.3) / 0.5)) : Math.PI, course: 0 };
   if (t < S("s3")) { const u = clamp((t - S("gauche") - 0.15) / (S("s3") - S("gauche") - 0.15)); return { x: lerp(0.6, -10, u), z: ZC - 0.3, ry: -Math.PI / 2, course: 1 }; }
-  if (t < S("s4")) return { x: -10, z: ZC - 0.3, ry: t >= S("h1") - 0.2 && t < S("s4") - 0.1 ? -Math.PI / 2 + 0.9 : -Math.PI / 2, course: 0 };
+  if (t < S("s4")) return { x: -10, z: ZC - 0.3, ry: t >= S("h1") - 0.2 && t < S("s3b") ? -Math.PI / 2 + 0.9 : t >= S("frigo") + 0.5 && t < S("s4") - 0.1 ? -2.48 : -Math.PI / 2, course: 0 };
   if (t < S("cinq") + 0.6) return { x: -16, z: ZC - 0.3, ry: -Math.PI / 2, course: 0 };
   const u = clamp((t - S("cinq") - 0.6) / (S("fenetre") - S("cinq") - 0.6)); return { x: lerp(-30, MAMIE_X + 4.4, u), z: ZC - 0.3, ry: -Math.PI / 2, course: u < 1 ? 1 : 0 };
 }
@@ -343,16 +377,20 @@ function scene3d(t) {
   if (nuit) { st.ciel.intensity = 0.5; st.ciel.color.set("#8A9ACF"); st.key.intensity = 0.12; st.contre.intensity = 0.15; LAMPE_CH.intensity = 1.6; FEN_CH.color.set("#1A2450"); HORLOGE_CH.map = HORLOGE[1]; }
   else { FEN_CH.color.set("#BFE4FF"); HORLOGE_CH.map = HORLOGE[0]; }
   MOT.visible = t < S("retour");
-  [HEROS, MAMIE, ...VOISINS].forEach(q => (q.g.visible = false)); WIFI.g.visible = false; PIGEON.g.visible = false; TRICOT.visible = false; TABLETTE.visible = false;
+  [HEROS, MAMIE, ...VOISINS].forEach(q => (q.g.visible = false)); WIFI.g.visible = false; PIGEON.g.visible = false; TRICOT.visible = false; TABLETTE.visible = false; LIVRE.visible = false; FRIGO.g.visible = false;
   const nb = barres(t);
   // ---- the hero
   if (salon) {
-    const triste = dans(t, "h3"), parleH = parle("h2", t) || parle("h3", t);
-    jouer(HEROS, t, { x: SA + 1.2, z: -4.1, ry: 0, bouche: parleH, surpris: dans(t, "fenetre", "w1", "w2"), teteZ: triste ? 0.2 : 0, teteX: triste ? 0.15 : 0, mainBouche: false });
+    const triste = dans(t, "h3", "h5"), parleH = ["h2", "h3", "h4", "h5"].some(id => parle(id, t));
+    jouer(HEROS, t, { x: SA + 1.2, z: -4.1, ry: 0, bouche: parleH, surpris: dans(t, "fenetre", "w1", "w2", "h4"), teteZ: triste ? 0.2 : 0, teteX: triste ? 0.15 : 0, mainBouche: false });
   } else if (nuit) {
     jouer(HEROS, t, { x: CH - 3.2, y: 0.95, z: 0.3, rx: -Math.PI / 2, ry: 0, dort: true });
   } else if (chambre && t >= S("retour")) {
     jouer(HEROS, t, { x: CH - 0.4, z: -0.4, ry: 0.3, brasLeves: true, saut: 0.25 * Math.abs(Math.sin(t * 7)), bouche: 1 });
+  } else if (chambre && dans(t, "sans")) {
+    jouer(HEROS, t, { x: CH - 2.6, y: -0.25, z: -0.2, ry: 0.5, assis: true, teteX: 0.35, teteY: 0.25 * Math.sin(t * 2.2), surpris: t > mot("sans", "bouton", 4) - 0.2 });
+    HEROS.bras[0].rotation.set(-1.2, 0, 0.35); HEROS.bras[1].rotation.set(-1.2 + (t > mot("sans", "cherché", 3) ? 0.25 * Math.sin(t * 9) : 0), 0, -0.35);
+    LIVRE.visible = true; LIVRE.position.set(CH - 2.6 + 0.4, 1.3, -0.2 + 0.72); LIVRE.rotation.set(-0.9, 0.5, 0);
   } else if (chambre) {
     const cri = crie("s1", t);
     const avant = t < S("regle"); jouer(HEROS, t, { x: avant ? CH - 1.0 : CH + 0.2, z: avant ? -1.0 : -0.5, ry: avant ? Math.PI - 0.42 : 0.15, surpris: dans(t, "matin", "lettre") || t >= S("r1"), bouche: cri ? 2 : 0, mainBouche: cri, oreille: dans(t, "regle2"), teteY: t < S("regle") ? 0 : 0 });
@@ -361,8 +399,8 @@ function scene3d(t) {
     jouer(HEROS, t, { x: 1.6, z, ry: 0, course: 0.6, bouche: Math.sin(t * 3) > 0.7 ? 1 : 0 });
     animerWifi(t, { x: -0.2, z: z + 0.3, ry: 0, marche: true, mode: "content", barres: 5 });
   } else if (t >= S("loin")) {
-    const h = herosRue(t), cri = crie("s2", t) || crie("s3", t) || crie("s4", t);
-    jouer(HEROS, t, { x: h.x, z: h.z, ry: h.ry, course: h.course, cadence: h.course > 0.8 ? 11 : 8, bouche: cri ? 2 : parle("h1", t), mainBouche: cri, surpris: dans(t, "r4", "pigeon", "c1"), oreille: dans(t, "r2", "gauche") && t < S("gauche") + 0.2, teteY: dans(t, "c1") ? 0.6 * Math.sin(t * 2) : 0 });
+    const h = herosRue(t), cri = crie("s2", t) || crie("s3", t) || crie("s3b", t) || crie("s4", t);
+    jouer(HEROS, t, { x: h.x, z: h.z, ry: h.ry, course: h.course, cadence: h.course > 0.8 ? 11 : 8, bouche: cri ? 2 : parle("h1", t) || parle("h1b", t), mainBouche: cri, surpris: dans(t, "r4", "pigeon", "c1", "frigo"), oreille: dans(t, "r2", "gauche") && t < S("gauche") + 0.2, teteY: dans(t, "c1") ? 0.6 * Math.sin(t * 2) : 0 });
   }
   // ---- the neighbours (the street scene only)
   if (t >= S("ville") - 0.3 && t < S("carrefour")) {
@@ -376,11 +414,19 @@ function scene3d(t) {
     const b = parle("p1", t) || crie("s3", t - 0.5); p.becB.rotation.x = b ? 0.35 * Math.abs(Math.sin(t * 20)) : 0; p.tete.rotation.x = b ? -0.15 : 0.1 * Math.sin(t * 3);
     p.ailes.forEach((a, i) => (a.rotation.z = (i ? -1 : 1) * (b ? 0.25 * Math.abs(Math.sin(t * 12)) : 0)));
   }
+  if (t >= S("gauche") && t < S("cinq")) {
+    const F2 = FRIGO; F2.g.visible = true; F2.g.position.set(FRIGO_P[0], 0.18, FRIGO_P[1]); F2.g.rotation.y = 0.55;
+    const reveil = t >= huss("s3b")[0] + 0.3, b = parle("f1", t);
+    F2.fm.map = !reveil ? F2.faces.dort : b && Math.sin(t * 20) > -0.2 ? F2.faces.cri : F2.faces.voit;
+    F2.corps.position.y = b ? 0.04 * Math.abs(Math.sin(t * 14)) : 0; F2.jambes.forEach(j => (j.rotation.x = 0)); F2.bras.forEach(bb => bb.rotation.set(0, 0, 0));
+    const offre = t >= mot("f1", "huss", 0.3) + 0.8 && t < S("s4"); F2.yaourtMain.visible = offre; if (offre) F2.bras[1].rotation.x = -1.45; F2.porte.rotation.y = 0;
+  }
   // ---- the living room: the Wi-Fi on the sofa with its tea, Mamie knitting
   if (salon) {
     const debout = t >= mot("w3", "huss", 0.5) + 0.6, k = clamp((t - mot("w3", "huss", 0.5) - 0.6) / 0.5);
-    animerWifi(t, { x: SA + 1.5 + 0.2 * k, y: debout ? (1 - k) * 0.3 + Math.sin(k * Math.PI) * 0.3 : 0.3, z: debout ? -2.0 + 0.9 * k : -2.15, ry: 0, assis: !debout, tasse: !debout, boit: dans(t, "fenetre") && Math.sin(t * 1.5) > 0.6, parle: parle("w1", t) || parle("w2", t) || parle("w3", t), mode: dans(t, "h3", "w3") ? "content" : dans(t, "h2") ? "fatigue" : "voit", barres: 5 });
-    jouer(MAMIE, t, { x: SA - 2.2, y: -0.48, z: -0.85, ry: 0.3, assis: true, bouche: parle("m1", t), teteY: dans(t, "m1") ? 0.3 : 0 });
+    animerWifi(t, { x: SA + 1.5 + 0.2 * k, y: debout ? (1 - k) * 0.3 + Math.sin(k * Math.PI) * 0.3 : 0.3, z: debout ? -2.0 + 0.9 * k : -2.15, ry: 0, assis: !debout, tasse: !debout, boit: dans(t, "fenetre") && Math.sin(t * 1.5) > 0.6, parle: ["w1", "w2", "d1", "d2", "d3", "w3"].some(id => parle(id, t)), mode: dans(t, "h5", "w3") ? "content" : dans(t, "h2", "h4") ? "fatigue" : "voit", barres: 5 });
+    if (!debout && dans(t, "d1", "d2", "h4", "d3")) WIFI.bras[1].rotation.set(0, 0, -2.5 + 0.15 * Math.sin(t * 6));
+    jouer(MAMIE, t, { x: SA - 2.2, y: -0.48, z: -0.85, ry: 0.3, assis: true, bouche: parle("m1", t) || parle("m2", t), teteY: dans(t, "m1", "m2") ? 0.3 : 0 });
     MAMIE.bras[0].rotation.set(-1.0 + 0.15 * Math.sin(t * 8), 0, 0.4); MAMIE.bras[1].rotation.set(-1.0 - 0.15 * Math.sin(t * 8), 0, -0.4);
     TRICOT.visible = true; TRICOT.position.set(SA - 2.2 + 0.25, 0.85, -0.85 + 0.7); TRICOT.rotation.y = 0.55;
   }
@@ -395,7 +441,7 @@ function scene3d(t) {
   // ---- the sonar rings
   const SRC = [];
   for (const id of ["s1"]) for (const s of huss(id)) SRC.push([s, CH + 0.2, -0.5, JAUNE, 5]);
-  for (const id of ["s2", "s3", "s4"]) for (const s of huss(id)) { const h = herosRue(s); SRC.push([s, h.x, h.z, JAUNE, id === "s4" ? 16 : 11]); }
+  for (const id of ["s2", "s3", "s3b", "s4"]) for (const s of huss(id)) { const h = herosRue(s); SRC.push([s, h.x, h.z, JAUNE, id === "s4" ? 16 : 11]); }
   for (const [id, r] of [["r1", 40], ["r2", 26], ["r4", 20]]) for (const s of huss(id)) SRC.push([s, MAMIE_X + 1, ZC, VERT, r]);
   let n = 0;
   for (const [t0, x, z, col, rmax] of SRC) { const u = (t - t0) / 1.6; if (u < 0 || u > 1 || !rmax || n >= ONDES.length) continue;
@@ -460,15 +506,17 @@ function hussPop(t, t0, txt, x, y, taille, couleur, o = {}) {
 }
 
 // ---------------------------------------------------------------- the scene
-const REPLIQUES = [["p1", "pigeon"], ["w1", "wifi"], ["w2", "wifi"], ["w3", "wifi"], ["w4", "wifi"]];
-const TRAD = { p1: "« NON. MAIS J'ADORE RÉPONDRE. »", w1: "« ICI, PERSONNE NE ME REGARDE À TROIS HEURES DU MATIN. »", w2: "« ET ELLE ME DIT MERCI, ELLE. »", w3: "« … MARCHÉ CONCLU. »", w4: "« JE REPARS. »" };
-const NOMS = { pigeon: "LE PIGEON :", wifi: "LE WI-FI :" };
+const REPLIQUES = [["p1", "pigeon"], ["f1", "frigo"], ["w1", "wifi"], ["w2", "wifi"], ["d1", "wifi"], ["d2", "wifi"], ["d3", "wifi"], ["w3", "wifi"], ["w4", "wifi"]];
+const TRAD = { p1: "« NON. MAIS J'ADORE RÉPONDRE. »", w1: "« ICI, PERSONNE NE ME REGARDE À TROIS HEURES DU MATIN. »", w2: "« ET ELLE ME DIT MERCI, ELLE. »", f1: "« NON. MAIS SI TU VEUX UN YAOURT… »", d1: "« UN : PAS DE TÉLÉPHONE AU LIT. »", d2: "« DEUX : DODO À DIX HEURES. »", d3: "« TROIS : LE THÉ CHEZ MAMIE, LE DIMANCHE. »", w3: "« … MARCHÉ CONCLU. »", w4: "« JE REPARS. »" };
+const NOMS = { pigeon: "LE PIGEON :", wifi: "LE WI-FI :", frigo: "LE FRIGO :" };
 scene("tout", {
   dessin(t) {
     const F = CH, A = SA, sortie = mot("loin", "sors", 1.5) - 0.25, toutes = mot("retour", "Toutes", 2.6) - 0.25;
     filmer(t, [
       P(-1, glisse({ pos: [F - 2.6, 3.0, 6.0], cible: [F + 0.1, 1.7, -2.4], fov: 54 }, { pos: [F - 2.2, 2.8, 5.0], cible: [F + 0.2, 1.7, -2.4], fov: 52 })),
       P(S("lettre") - 0.05, glisse({ pos: [F + 0.9, 2.1, 0.4], cible: [F + 0.9, 1.75, -2.7], fov: 42 }, { pos: [F + 0.9, 2.0, -0.4], cible: [F + 0.9, 1.75, -2.7], fov: 38 })),
+      P(S("sans") - 0.05, glisse({ pos: [F + 0.4, 2.7, 4.4], cible: [F - 2.2, 1.3, -0.4], fov: 48 }, { pos: [F + 0.1, 2.6, 3.8], cible: [F - 2.2, 1.35, -0.4], fov: 46 })),
+      P(mot("sans", "cherché", 3) - 0.2, glisse({ pos: [F - 0.9, 2.6, 2.9], cible: [F - 2.3, 1.45, 0.1], fov: 44 }, { pos: [F - 1.0, 2.55, 2.5], cible: [F - 2.3, 1.45, 0.1], fov: 42 })),
       P(S("regle") - 0.05, glisse({ pos: [F + 0.6, 2.3, 4.0], cible: [F + 0.2, 2.1, -0.5], fov: 46 }, { pos: [F + 0.5, 2.3, 3.0], cible: [F + 0.2, 2.2, -0.5], fov: 44 })),
       P(S("s1") - 0.08, glisse({ pos: [F + 0.4, 1.3, 2.6], cible: [F + 0.2, 2.6, -0.5], fov: 54 }, { pos: [F + 0.4, 1.2, 2.2], cible: [F + 0.2, 2.6, -0.5], fov: 54 })),
       P(S("regle2") - 0.05, glisse({ pos: [F - 1.6, 2.3, 1.8], cible: [F + 0.4, 2.3, -0.6], fov: 42 }, { pos: [F - 1.3, 2.3, 1.4], cible: [F + 0.4, 2.3, -0.6], fov: 38 })),
@@ -483,8 +531,11 @@ scene("tout", {
       P(S("gauche") + 0.1, suitRue(4.5, 2.6, 2.2, -6, 1.4, -0.6, 50)),
       P(S("s3") - 0.08, fixe([-14.2, 1.7, ZC - 2.6], [-10, 2.3, ZC - 0.3], 48)),
       P(S("pigeon") - 0.05, glisse({ pos: [-10.6, 1.9, ZC - 0.8], cible: [BORNE_P[0], 1.5, BORNE_P[1]], fov: 40 }, { pos: [-10.8, 1.85, ZC - 0.4], cible: [BORNE_P[0], 1.5, BORNE_P[1]], fov: 38 })),
-      P(S("h1") - 0.05, glisse({ pos: [-5.0, 2.3, ZC + 5.2], cible: [-11.1, 1.5, ZC + 1.35], fov: 54 }, { pos: [-5.6, 2.2, ZC + 4.8], cible: [-11.1, 1.5, ZC + 1.35], fov: 52 })),
+      P(S("h1") - 0.05, glisse({ pos: [-12.0, 1.8, ZC + 2.4], cible: [-10, 2.2, ZC - 0.3], fov: 46 }, { pos: [-11.8, 1.8, ZC + 2.2], cible: [-10, 2.25, ZC - 0.3], fov: 44 })),
       P(S("p1") - 0.05, glisse({ pos: [-10.9, 1.8, ZC - 0.2], cible: [BORNE_P[0], 1.55, BORNE_P[1]], fov: 36 }, { pos: [-11.1, 1.8, ZC + 0.2], cible: [BORNE_P[0], 1.55, BORNE_P[1]], fov: 34 })),
+      P(S("s3b") - 0.08, fixe([-14.5, 1.8, ZC - 1.0], [-10, 2.2, ZC - 0.6], 52)),
+      P(S("frigo") - 0.05, glisse({ pos: [-10.6, 2.4, ZC - 0.2], cible: [FRIGO_P[0], 1.5, FRIGO_P[1]], fov: 48 }, { pos: [-10.9, 2.3, ZC - 0.7], cible: [FRIGO_P[0], 1.5, FRIGO_P[1]], fov: 46 })),
+      P(S("h1b") - 0.05, glisse({ pos: [-13.0, 2.2, ZC - 3.7], cible: [-10, 2.25, ZC - 0.3], fov: 44 }, { pos: [-12.8, 2.2, ZC - 3.4], cible: [-10, 2.3, ZC - 0.3], fov: 42 })),
       P(S("s4") - 0.08, glisse({ pos: [-21, 0.9, ZC - 3.2], cible: [-15.5, 3.2, ZC - 0.3], fov: 56 }, { pos: [-20.4, 0.9, ZC - 2.8], cible: [-15.5, 3.4, ZC - 0.3], fov: 56 })),
       P(S("r4") - 0.08, glisse({ pos: [-38, 2.4, ZC + 1.5], cible: [MAMIE_X, 3.0, ZC], fov: 46 }, { pos: [-42, 2.6, ZC + 1.0], cible: [MAMIE_X, 3.2, ZC], fov: 44 })),
       P(S("cinq") + 0.6, suitRue(7, 3.0, 2.4, -10, 1.8, -0.4, 50)),
@@ -494,7 +545,12 @@ scene("tout", {
       P(S("w1") - 0.05, glisse({ pos: [A + 1.5, 1.5, 2.0], cible: [A + 1.5, 1.25, -2.2], fov: 42 }, { pos: [A + 1.5, 1.45, 1.6], cible: [A + 1.5, 1.25, -2.2], fov: 42 })),
       P(S("m1") - 0.05, glisse({ pos: [A - 0.4, 2.0, 2.8], cible: [A - 2.1, 1.35, -0.9], fov: 44 }, { pos: [A - 0.6, 1.95, 2.3], cible: [A - 2.1, 1.4, -0.9], fov: 44 })),
       P(S("w2") - 0.05, fixe([A + 2.2, 1.5, 1.9], [A + 1.4, 1.25, -2.2], 42)),
-      P(S("h3") - 0.05, glisse({ pos: [A + 1.0, 1.75, 1.2], cible: [A + 1.2, 2.2, -4.1], fov: 36 }, { pos: [A + 1.05, 1.8, 0.6], cible: [A + 1.2, 2.25, -4.1], fov: 34 })),
+      P(S("h3") - 0.05, glisse({ pos: [A + 1.0, 1.75, 1.2], cible: [A + 1.2, 2.2, -4.1], fov: 36 })),
+      P(S("d1") - 0.05, glisse({ pos: [A + 1.5, 1.5, 2.0], cible: [A + 1.5, 1.25, -2.2], fov: 42 }, { pos: [A + 1.5, 1.5, 1.6], cible: [A + 1.5, 1.25, -2.2], fov: 42 })),
+      P(S("h4") - 0.05, fixe([A + 1.05, 1.85, 0.4], [A + 1.2, 2.3, -4.1], 30)),
+      P(S("d3") - 0.05, fixe([A + 2.2, 1.5, 1.9], [A + 1.4, 1.25, -2.2], 42)),
+      P(S("m2") - 0.05, glisse({ pos: [A - 0.4, 2.0, 2.8], cible: [A - 2.1, 1.35, -0.9], fov: 44 }, { pos: [A - 0.6, 1.95, 2.3], cible: [A - 2.1, 1.4, -0.9], fov: 44 })),
+      P(S("h5") - 0.05, glisse({ pos: [A + 1.0, 1.75, 1.2], cible: [A + 1.2, 2.2, -4.1], fov: 36 }, { pos: [A + 1.05, 1.8, 0.6], cible: [A + 1.2, 2.25, -4.1], fov: 34 })),
       P(S("w3") - 0.05, glisse({ pos: [A + 1.6, 1.6, 2.8], cible: [A + 1.6, 1.1, -2.0], fov: 46 }, { pos: [A + 1.6, 1.6, 2.4], cible: [A + 1.6, 1.1, -1.6], fov: 46 })),
       P(S("retour") - 0.05, (u, t) => { const z = -8 + 3.0 * (t - S("retour")); return { pos: [0.6, 1.9, z + 6.5], cible: [0.7, 1.4, z], fov: 46 }; }),
       P(toutes, glisse({ pos: [F + 0.2, 2.7, 6.8], cible: [F + 0.3, 2.0, -2.0], fov: 52 }, { pos: [F + 0.2, 2.6, 6.0], cible: [F + 0.3, 2.0, -2.0], fov: 52 })),
@@ -504,13 +560,15 @@ scene("tout", {
     ], EP.DUREE);
     // the huss on screen: the hero's calls (yellow), the answers (green, bigger as the Wi-Fi gets nearer), the street, the pigeon
     const hs = id => huss(id)[0];
-    for (const id of ["s1", "s2", "s3"]) if (EP.SEG[id]) hussPop(t, hs(id), "HUSS HUSS !", CX, 1040, 130, JAUNE);
-    hussPop(t, hs("s4"), "HUSS HUSS HUSS !", CX, 1040, 140, JAUNE, { tremble: true });
-    hussPop(t, hs("r1"), "huss huss…", CX + 120, 720, 56, VERT, { d: 1.6, alpha: 0.85 });
-    hussPop(t, hs("r2"), "huss huss…", CX - 70, 880, 92, VERT, { d: 1.2, largeur: 540 });
-    hussPop(t, hs("r4"), "HUSS HUSS !", CX, 960, 160, VERT, { d: 1.0, tremble: true });
+    for (const id of ["s1", "s2", "s3"]) if (EP.SEG[id]) hussPop(t, hs(id), "HUSS HUSS HUSS !", CX, 1040, 130, JAUNE);
+    hussPop(t, hs("s4"), "HUSS HUSS HUSS !", CX, 1040, 140, JAUNE, { tremble: true }); hussPop(t, huss("s4")[3], "HUSS HUSS HUSS !", CX, 1000, 140, JAUNE, { tremble: true });
+    hussPop(t, hs("r1"), "huss huss huss…", CX + 120, 720, 56, VERT, { d: 1.6, alpha: 0.85 });
+    hussPop(t, hs("r2"), "huss huss huss…", CX - 70, 880, 92, VERT, { d: 1.2, largeur: 540 });
+    hussPop(t, hs("r4"), "HUSS HUSS HUSS !", CX, 960, 160, VERT, { d: 1.0, tremble: true });
     huss("c1").concat(huss("c1").map(x => x + 0.33)).forEach((t0, i) => hussPop(t, t0, "HUSS", CX + [-170, 160, -100, 180, 20, -180, 130, -50][i % 8], 900 + [0, 160, 300, -60, 220, 120, 360, 60][i % 8], 80 + (i % 3) * 16, ["#FFFFFF", JAUNE, "#FF9AC8", "#9AD8FF"][i % 4], { d: 0.8 }));
     hussPop(t, mot("pigeon", "répond", 1) - 0.05, "huss ?", CX + 160, 980, 90, "#D8DAE4", { d: 0.9 });
+    hussPop(t, hs("s3b"), "HUSS HUSS HUSS !", CX, 1040, 130, JAUNE);
+    hussPop(t, mot("frigo", "frigo", 1) - 0.1, "huss…", CX - 120, 1000, 90, "#BFE6FF", { d: 0.9 });
     const fin = va(t, EP.T.duration - 2.6, 0.6); if (fin > 0) { ctx.fillStyle = `rgba(10,14,30,${0.85 * fin})`; ctx.fillRect(0, 0, W, H); }
   },
   texte(t) {
@@ -519,6 +577,8 @@ scene("tout", {
     const nar = (id, l1, l2, m1, m2) => { texte(l1, CX, 360, ajuste(l1, 96), t, mot(id, m1, 0.5) - 0.2, { fin: E2(id) }); if (l2) texte(l2, CX, 470, ajuste(l2, 84), t, mot(id, m2, 1.5) - 0.2, { couleur: JAUNE, fin: E2(id) }); };
     nar("matin", "PLUS DE WI-FI.", "PAS EN PANNE. PARTI.", "matin", "Pas");
     texte("UN PETIT MOT…", CX, 360, ajuste("UN PETIT MOT…", 96), t, mot("lettre", "petit", 1) - 0.2, { fin: mot("lettre", "mot", 1.9) - 0.1 });
+    nar("sans", "J'AI OUVERT UN LIVRE.", "OÙ EST « PASSER L'INTRO » ?", "ouvert", "bouton");
+    nar("frigo", "UN FRIGO.", "SUR LE TROTTOIR.", "frigo.", "Posé");
     nar("regle", "POUR RETROUVER UN WI-FI :", "UNE SEULE MÉTHODE", "retrouver", "seule");
     nar("regle2", "S'IL EST ASSEZ PRÈS…", "IL RÉPOND", "Et", "répond");
     nar("loin", "TRÈS LOIN.", "UNE SEULE BARRE.", "Très", "Une");
@@ -533,7 +593,8 @@ scene("tout", {
     // the spoken lines (hero, Mamie)
     const lui = (id, qui, l1, l2) => { const a = S(id) + 0.05, b = E2(id); if (qui) texte(qui, CX, 300, ajuste(qui, 52), t, a, { fin: b, alpha: 0.8 }); texte(l1, CX, 390, ajuste(l1, 80), t, a + 0.05, { fin: b }); if (l2) texte(l2, CX, 485, ajuste(l2, 80), t, a + 0.2, { fin: b }); };
     lui("h1", null, "« TOI, T'ES PAS", "LE WI-FI. »"); lui("h2", null, "« REVIENS !", "J'AI BESOIN DE TOI ! »");
-    lui("m1", "MAMIE JOSETTE :", "« IL RESTE ICI. IL", "M'AIDE À TRICOTER. »"); lui("h3", null, "« D'ACCORD… DODO À 10 H.", "PROMIS. »");
+    lui("m1", "MAMIE JOSETTE :", "« IL RESTE ICI. IL", "M'AIDE À TRICOTER. »"); lui("h3", null, "« D'ACCORD…", "TU VEUX QUOI ? »");
+    lui("h1b", null, "« NON MERCI. »"); lui("h4", null, "« MÊME LE", "SAMEDI ?! »"); lui("m2", "MAMIE JOSETTE :", "« AVEC DES PETITS", "GÂTEAUX. »"); lui("h5", null, "« … D'ACCORD.", "PROMIS. »");
     // the huss lines, translated
     for (const [id, qui] of REPLIQUES) { if (!EP.SEG[id]) continue; const a = S(id) + 0.05, b = Math.min(E2(id), fin - 0.2);
       texte(NOMS[qui], CX, 300, ajuste(NOMS[qui], 52), t, a, { fin: b, alpha: 0.8 });
@@ -550,7 +611,7 @@ function couper(s) { const mots = s.split(" "), out = []; let l = ""; for (const
 
 // ---------------------------------------------------------------- sound
 lancer({
-  accent: JAUNE, boite: "#2A2E4A", motsCles: ["huss", "wi-fi", "barre", "mamie", "josette", "pigeon", "pyjama", "trois", "thé"],
+  accent: JAUNE, boite: "#2A2E4A", motsCles: ["huss", "wi-fi", "barre", "mamie", "josette", "pigeon", "pyjama", "trois", "thé", "frigo", "livre", "intro", "samedi", "gâteaux"],
   carteMots: 3, carteMax: 14,
   decors: Object.fromEntries(EP_IDS().map(id => [id, "tout"])),
   mention: [ZONE.x1 - 6, 176, "right"],
@@ -571,4 +632,4 @@ lancer({
   },
   voix: { bed: 0.2, duck: 0.6 },
 });
-function EP_IDS() { return ["matin", "lettre", "regle", "s1", "regle2", "r1", "loin", "ville", "c1", "carrefour", "s2", "r2", "gauche", "s3", "pigeon", "h1", "p1", "s4", "r4", "cinq", "fenetre", "h2", "w1", "m1", "w2", "h3", "w3", "retour", "fin", "w4"]; }
+function EP_IDS() { return ["matin", "lettre", "sans", "regle", "s1", "regle2", "r1", "loin", "ville", "c1", "carrefour", "s2", "r2", "gauche", "s3", "pigeon", "h1", "p1", "s3b", "frigo", "f1", "h1b", "s4", "r4", "cinq", "fenetre", "h2", "w1", "m1", "w2", "h3", "d1", "d2", "h4", "d3", "m2", "h5", "w3", "retour", "fin", "w4"]; }

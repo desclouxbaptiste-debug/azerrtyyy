@@ -1,5 +1,47 @@
-[["p1", "pigeon", "« NON. MAIS J'ADORE RÉPONDRE. »"],
- ["w1", "wifi", "« ICI, PERSONNE NE ME REGARDE À TROIS HEURES DU MATIN. »"],
- ["w2", "wifi", "« ET ELLE ME DIT MERCI, ELLE. »"],
- ["w3", "wifi", "« … MARCHÉ CONCLU. »"],
- ["w4", "wifi", "« JE REPARS. »"]]
+[
+ [
+  "p1",
+  "pigeon",
+  "« NON. MAIS J'ADORE RÉPONDRE. »"
+ ],
+ [
+  "f1",
+  "frigo",
+  "« NON. MAIS SI TU VEUX UN YAOURT… »"
+ ],
+ [
+  "w1",
+  "wifi",
+  "« ICI, PERSONNE NE ME REGARDE À TROIS HEURES DU MATIN. »"
+ ],
+ [
+  "w2",
+  "wifi",
+  "« ET ELLE ME DIT MERCI, ELLE. »"
+ ],
+ [
+  "d1",
+  "wifi",
+  "« UN : PAS DE TÉLÉPHONE AU LIT. »"
+ ],
+ [
+  "d2",
+  "wifi",
+  "« DEUX : DODO À DIX HEURES. »"
+ ],
+ [
+  "d3",
+  "wifi",
+  "« TROIS : LE THÉ CHEZ MAMIE, LE DIMANCHE. »"
+ ],
+ [
+  "w3",
+  "wifi",
+  "« … MARCHÉ CONCLU. »"
+ ],
+ [
+  "w4",
+  "wifi",
+  "« JE REPARS. »"
+ ]
+]
