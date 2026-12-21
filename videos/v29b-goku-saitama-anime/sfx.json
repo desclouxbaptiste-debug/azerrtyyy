@@ -1,0 +1,22 @@
+{"duration": 45,
+ "music": {"style": "combat", "bpm": 140, "majeur": 42, "gain": 0.85,
+  "niveau": [[0, 0.55], [3, 0.7], [6.4, 0.8], [9.8, 0.88], [15, 0.9], [18.5, 0.95], [24.5, 0.95], [25, 0.4], [27, 0.6], [30, 0.85], [33, 1], [38, 0.6], [45, 0.5]]},
+ "events": [
+  {"t": 0, "type": "vent", "dur": 10, "gain": 0.3}, {"t": 9, "type": "vent", "dur": 10, "gain": 0.3},
+  {"t": 18, "type": "vent", "dur": 10, "gain": 0.3}, {"t": 27, "type": "vent", "dur": 10, "gain": 0.3},
+  {"t": 36, "type": "vent", "dur": 9, "gain": 0.3},
+  {"t": 0.3, "type": "aura", "dur": 2.6, "gain": 0.8},
+  {"t": 2.9, "type": "aura", "dur": 3.0, "gain": 0.8}, {"t": 3.0, "type": "spark", "gain": 0.5},
+  {"t": 6.3, "type": "aura", "dur": 3.0, "gain": 0.85}, {"t": 6.5, "type": "spark", "gain": 0.6},
+  {"t": 9.7, "type": "aura", "dur": 3.5, "gain": 0.9}, {"t": 9.8, "type": "rumble", "gain": 0.5},
+  {"t": 15.2, "type": "aura", "dur": 2.8, "gain": 0.85},
+  {"t": 18.5, "type": "impact", "gain": 0.8}, {"t": 18.8, "type": "aura", "dur": 2.8, "gain": 0.8},
+  {"t": 20.0, "type": "impact_small", "gain": 0.7}, {"t": 22.0, "type": "impact_small", "gain": 0.7},
+  {"t": 23.5, "type": "impact_small", "gain": 0.7}, {"t": 24.0, "type": "impact", "gain": 0.8},
+  {"t": 26.8, "type": "braam", "gain": 0.7}, {"t": 27.0, "type": "aura", "dur": 2.5, "gain": 0.7},
+  {"t": 27.6, "type": "whoosh", "dur": 0.8, "gain": 0.8},
+  {"t": 30.1, "type": "kicharge", "dur": 2.9, "gain": 0.9},
+  {"t": 33.0, "type": "beam", "dur": 6.0, "gain": 0.9}, {"t": 33.0, "type": "impact", "gain": 0.8},
+  {"t": 39.1, "type": "whoosh", "dur": 0.6, "gain": 0.4},
+  {"t": 42.0, "type": "chime", "gain": 0.6}
+ ]}

@@ -1,0 +1,103 @@
+[
+ {
+  "txt": "KAIOKEN !",
+  "t0": 0.4,
+  "t1": 2.7,
+  "c1": "#E0141E",
+  "c2": "#FF5A3A",
+  "y": 330
+ },
+ {
+  "txt": "SUPER SAIYAN !",
+  "t0": 3.0,
+  "t1": 5.7,
+  "y": 330
+ },
+ {
+  "txt": "SUPER SAIYAN 2 !",
+  "t0": 6.4,
+  "t1": 8.9,
+  "c2": "#7ACBFF",
+  "y": 330
+ },
+ {
+  "txt": "SUPER SAIYAN 3 !",
+  "t0": 9.8,
+  "t1": 12.5,
+  "y": 330
+ },
+ {
+  "txt": "Saitama :\n« Oh. Pas mal. »",
+  "bulle": true,
+  "t0": 12.7,
+  "t1": 14.9,
+  "y": 600
+ },
+ {
+  "txt": "SUPER SAIYAN GOD !",
+  "t0": 15.3,
+  "t1": 17.9,
+  "c1": "#C8143A",
+  "c2": "#FF8A5A",
+  "y": 330
+ },
+ {
+  "txt": "SUPER SAIYAN BLUE !",
+  "t0": 18.9,
+  "t1": 21.6,
+  "c1": "#1A7AE0",
+  "c2": "#8AE8FF",
+  "y": 330
+ },
+ {
+  "txt": "Saitama :\n« Ok. Là, je suis sérieux. »",
+  "bulle": true,
+  "t0": 22.3,
+  "t1": 25.2,
+  "y": 300
+ },
+ {
+  "txt": "ULTRA INSTINCT",
+  "t0": 27.0,
+  "t1": 29.7,
+  "c1": "#5A6A8A",
+  "c2": "#E8F0FF",
+  "y": 330
+ },
+ {
+  "txt": "KA-MÉ-HA-MÉ…",
+  "t0": 30.3,
+  "t1": 32.9,
+  "c1": "#1A7AE0",
+  "c2": "#8AE8FF",
+  "y": 330
+ },
+ {
+  "txt": "HAAA !",
+  "t0": 33.0,
+  "t1": 35.4,
+  "c1": "#1A7AE0",
+  "c2": "#8AE8FF",
+  "y": 330
+ },
+ {
+  "txt": "Saitama :\n« Enfin…\nun vrai combat. »",
+  "bulle": true,
+  "t0": 38.9,
+  "t1": 41.2,
+  "y": 600
+ },
+ {
+  "txt": "Goku :\n« Hé hé ! On remet\nça demain ? »",
+  "bulle": true,
+  "t0": 41.3,
+  "t1": 43.8,
+  "y": 600
+ },
+ {
+  "txt": "VICTOIRE DE GOKU !",
+  "t0": 41.6,
+  "t1": 45.0,
+  "y": 330
+ }
+]
