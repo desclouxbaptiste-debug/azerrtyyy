@@ -416,6 +416,7 @@ def synth_segments(speed):
         par = seg.get("par")
         voix = f"|{par}|{json.dumps(cfg['voix'][par], sort_keys=True)}" if par else ""
         if seg.get("jeu"):
+            voix += "|bruit"
             voix += f"|{cfg.get('voice')}|{seg.get('pause')}|" + json.dumps(jeux_de(seg, len(sentences(text))), sort_keys=True)
         key = hashlib.sha1(f"{ENGINE}|{cfg.get('sid')}|{cfg.get('steps')}|{speed:.3f}|{n}|{text}{voix}".encode()).hexdigest()[:12]
         lire = voice_synth(par) if par else synth
@@ -430,8 +431,13 @@ def synth_segments(speed):
             if n == 1 or not have_asr:
                 best = audio
                 break
-            heard, _ = asr_align.transcribe(models, audio, SR)
-            score = SequenceMatcher(None, asr_align.norm_words(text), asr_align.norm_words(heard), autojunk=False).ratio()
+            def note(x):
+                return SequenceMatcher(None, asr_align.norm_words(text), asr_align.norm_words(asr_align.transcribe(models, x, SR)[0]), autojunk=False).ratio()
+            score = note(audio)
+            if seg.get("jeu"):   # an acted line must also be understood with something playing behind it
+                z = np.concatenate([np.zeros(int(0.3 * SR), np.float32), audio, np.zeros(int(0.3 * SR), np.float32)])
+                bruit = np.random.default_rng(k).normal(0, 1, len(z)).astype(np.float32)
+                score = (score + note(z) + note(z + bruit * 0.012)) / 3
             if score > best_score:
                 best, best_score = audio, score
             if score > 0.97:

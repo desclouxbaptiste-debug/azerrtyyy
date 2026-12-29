@@ -776,6 +776,6 @@ lancer({
     sfx(mot("cache2", "frigo", 3) + 0.2, "door", { gain: 0.09 });
     for (let x = S("fin"); x < EP.T.duration - 3; x += 0.5) sfx(+x.toFixed(2), "step", { gain: 0.07 });
   },
-  voix: { bed: 0.27, duck: 0.62 },
+  voix: { bed: 0.27, duck: 0.84 },
 });
 function EP_IDS() { return ["intro", "regle", "c0", "regle2", "dragon", "d0", "attaque", "trou", "pourquoi", "d1", "heure", "boulanger", "b1", "mamie", "m1", "mamie2", "pigeon", "p1", "tom", "t1", "cache1", "d2", "t2", "d3", "cache2", "f1", "t3", "cache3", "d4", "t4", "d5", "compte", "d6", "t5", "d7", "d8", "final", "s9", "minuit", "retour", "c1", "d9", "fin", "w1", "t6"]; }
