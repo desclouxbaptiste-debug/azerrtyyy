@@ -486,7 +486,7 @@ function scene3d(t) {
   const bonnetSurBonhomme = t >= S("cache1") - 0.2;   // from then on, Tom's beanie stays on the snowman (he forgot it)
   BONHOMME.tete.children.slice(2, 5).forEach(c => (c.visible = bonnetSurBonhomme));
   if (entre(t, S("cache1"), S("cache2"))) {
-    const part = t >= mot("d3", "accord", 1) + 0.4, k = clamp((t - mot("d3", "accord", 1) - 0.4) / 1.2);
+    const part = false, k = 0;   // he stays put: the camera is tied to his face, a turn would swing it through a house
     animerDragon(t, { cache: t < S("d2") - 0.05, x: -2.9 + (part ? 4 * k : 0), z: 16.1 + (part ? 3 * k : 0), ry: part ? Math.PI + 0.5 - 2.6 * k : Math.PI + 0.5, parle: parleUn(t, "d2", "d3"), penche: part ? 0 : 0.55, teteX: part ? 0 : 0.35, marche: part ? 1 : 0, mode: dans(t, "t2") ? "normal" : "normal" });
     if (dans(t, "t2")) BONHOMME.tete.position.y = 3.15 + 0.03 * Math.sin(t * 30); else BONHOMME.tete.position.y = 3.15;
   }
