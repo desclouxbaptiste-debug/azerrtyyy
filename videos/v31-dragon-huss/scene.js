@@ -384,6 +384,7 @@ const parleUn = (t, ...ids) => ids.some(id => parle(id, t));
 const dans = (t, ...ids) => ids.some(id => EP.SEG[id] && t >= S(id) && t < E(id));
 const huss = id => motsDe(id).filter(w => /^huss/i.test(w.w)).map(w => w.s);
 const crie = (id, t) => huss(id).some(s => t >= s - 0.05 && t < s + 0.42);
+const fe = id => { const p = EP.SEG[id].sentences.at(-1).words; return p.at(-1).e; };   // the end of the last word spoken
 const ap = id => EP.SEG[id] ? EP.SEG[id].next : 0;   // the end of a segment's slot (its silence included)
 
 // the key moments
@@ -391,10 +392,10 @@ const T_ = {};
 function moments() {
   if (T_.ok) return T_;
   T_.demo = mot("trou", "Direct", 3) - 0.15;                  // the demo villager drops
-  T_.boul = E("b1") + 0.55;                                   // the baker drops
+  T_.boul = fe("b1") + 1.05;                                   // the baker drops
   T_.mam = mot("mamie2", "cligné", 3) + 0.15;                 // Mamie blinks and drops
-  T_.pig = E("p1") + 0.2;                                     // the pigeon drops
-  T_.tom = E("d8") + 0.35;                                    // the hole under Tom: he catches the edge
+  T_.pig = fe("p1") + 0.35;                                    // the pigeon drops
+  T_.tom = fe("d8") + 0.5;                                    // the hole under Tom: he catches the edge
   T_.minuit = huss("s9")[0];
   T_.sort = S("minuit") + 0.3;                                // Tom climbs out
   T_.recrache = [0, 1, 2, 3].map(i => mot("retour", "recraché", 4) + 0.1 + i * 0.32);
@@ -454,7 +455,7 @@ function scene3d(t) {
   if (entre(t, S("heure"), S("boulanger"))) { const u = clamp((t - S("heure")) / (ap("heure") - S("heure"))); animerDragon(t, { x: 0, z: lerp(60, 20, u), ry: Math.PI, marche: 1, ailes: 0.3 }); }
   // ---- the baker in front of his shop
   if (entre(t, S("boulanger"), S("mamie"))) {
-    const fixe = t >= E("b1") - 0.1, y = chute(t, m.boul);
+    const fixe = t >= fe("b1") + 0.05, y = chute(t, m.boul);
     jouer(BOULANGER, t, { x: -12.3, y, z: 1.5, ry: Math.PI / 2, bouche: parle("b1", t), face: fixe ? "surpris" : "normal", montre: !fixe && t < m.boul, brasLeves: t >= m.boul });
     BAGUETTE.visible = true; if (t < m.boul) { BAGUETTE.position.set(-12.3 + 0.55, 1.35 + y, 1.5 - 0.7); BAGUETTE.rotation.set(0, Math.PI / 2, 0.3); } else { const k = clamp((t - m.boul) / 0.4); BAGUETTE.position.set(-12.3 + 0.9, lerp(1.35, 0.1, k), 1.5 - 0.4 + 0.3 * k); BAGUETTE.rotation.set(0, Math.PI / 2 + 2 * k, Math.PI / 2 * k); }
     animerDragon(t, { x: -4.3, z: 1.5, ry: -Math.PI / 2, parle: false, mode: fixe ? "fixe" : "normal", penche: 0.3, teteX: 0.2 });
@@ -629,7 +630,7 @@ scene("tout", {
       P(S("heure") - 0.05, (u, t) => { const zz = lerp(60, 20, clamp((t - S("heure")) / (ap("heure") - S("heure")))); return { pos: [3.6, 1.4, zz - 12], cible: [0, 4.5, zz], fov: 54 }; }),
       P(S("boulanger") - 0.05, z(camEpaule, BOULANGER, 3.8, 3.4)),
       P(S("b1") - 0.05, z(camPerso, BOULANGER, 5.0, 4.4, { dry: 0.35, cy: -0.2 })),
-      P(E("b1") - 0.15, z(camDragon, 5.2, 4.4, { lat: 0.05 })),
+      P(fe("b1") + 0.08, z(camDragon, 5.2, 4.4, { lat: 0.05 })),
       P(m.boul - 0.3, glisse({ pos: [-8.0, 4.6, 6.6], cible: [-12.3, 0.6, 1.5], fov: 44 }, { pos: [-8.4, 5.0, 6.0], cible: [-12.3, 0.3, 1.5], fov: 44 })),
       P(S("mamie") - 0.05, z(camEpaule, MAMIE, 3.0, 2.8, { cote: -1 })),
       P(S("m1") - 0.05, z(camPerso, MAMIE, 4.4, 3.8, { dry: 0.3, cy: -0.25 })),
@@ -670,7 +671,7 @@ scene("tout", {
       P(S("t6") - 0.05, glisse({ pos: [GY - 1.4, 2.6, 8.4], cible: [GY + 3.0, 2.2, 3.0], fov: 46 }, { pos: [GY - 1.8, 3.4, 9.6], cible: [GY + 1.0, 3.2, 1.0], fov: 52 })),
     ], EP.DUREE);
     // the stares (soft rings), the huss on screen, confetti
-    regard(t, mot("attaque", "regarde", 4) - 0.1, m.demo + 0.2); regard(t, E("b1") - 0.05, m.boul + 0.1); regard(t, E("d8") - 0.1, m.tom + 0.15);
+    regard(t, mot("attaque", "regarde", 4) - 0.1, m.demo + 0.2); regard(t, fe("b1") + 0.05, m.boul + 0.1); regard(t, fe("d8") - 0.35, m.tom + 0.15);
     const hs = id => huss(id)[0];
     hussPop(t, hs("c0"), "HUSS HUSS HUSS !", CX, 1000, 120, "#FFFFFF");
     hussPop(t, hs("s9"), "HUSS HUSS HUSS !", CX, 640, 170, JAUNE, { tremble: true, d: 0.9, largeur: 660, rot: -0.04 }); hussPop(t, huss("s9")[3] ?? hs("s9") + 0.9, "HUSS HUSS HUSS !", CX, 560, 170, JAUNE, { tremble: true, d: 0.9, largeur: 660, rot: 0.04 });
@@ -738,11 +739,36 @@ lancer({
   mention: [ZONE.x1 - 6, 176, "right"],
   mentions: Object.fromEntries(EP_IDS().map(id => [id, "VOIX IA"])),
   flou: 1, grain: 0.02,
-  musique: () => ({ style: "lofi", root: 50, room: false }),
+  // a different music for each situation; every piece starts on its first beat at the cut
+  musique() {
+    const m = moments(), P = [
+      [0, "noel"],                                                  // the cosy village
+      [S("dragon") - 0.15, "dark", { root: 38, tick: false }],      // the mountain, the dragon
+      [S("attaque") - 0.1, "suspense", { bpm: 104 }],               // the demonstration: stare and hole
+      [S("pourquoi") - 0.1, "trap", { bpm: 128 }],                  // the gym resolution
+      [S("heure") - 0.1, "combat", { bpm: 96, niveau: [[0, 0.5], [20, 0.5]], gain: 0.9 }],   // the dragon walks down
+      [S("boulanger") - 0.1, "musette"],                            // the baker
+      [fe("b1") + 0.05, "suspense", { bpm: 132 }],                   // the stare
+      [S("mamie") - 0.1, "duel"],                                   // Mamie Josette does not blink
+      [m.mam + 0.1, "triste", { gain: 0.9 }],                       // she blinked
+      [S("pigeon") - 0.1, "pizzi", { bpm: 132, ton: 3 }],           // the pigeon
+      [S("tom") - 0.1, "ukulele", { bpm: 118 }],                    // Tom
+      [S("cache1") - 0.1, "pizzi", { bpm: 112 }],                   // hiding place 1
+      [S("cache2") - 0.1, "bossa"],                                 // hiding place 2: fridge, lift music
+      [S("cache3") - 0.1, "dark", { root: 41, heart: [[0.2, 30, 84, 132]] }],   // hiding place 3: heartbeat
+      [S("compte") - 0.1, "combat", { bpm: 150, niveau: [[0, 0.55], [9, 1]] }], // the countdown
+      [S("s9") + 0.05, null],                                       // midnight: the huss alone
+      [S("minuit") - 0.1, "fete"],                                  // the party
+      [S("d9") - 0.15, "triste"],                                   // the dragon and his resolution
+      [S("fin") - 0.1, "synthwave", { bpm: 124 }],                  // 1 January at the gym
+      [S("t6") - 0.1, "noel", { bpm: 148 }],
+    ];
+    return { style: "scenes", scenes: P.map(([t0, style, o], i) => ({ t0: +Math.max(0, t0).toFixed(3), t1: +(P[i + 1]?.[0] ?? EP.DUREE + 1).toFixed(3), style, ...o })).filter(x => x.style) };
+  },
   sons() {
     const m = moments();
     for (let x = S("heure"); x < S("boulanger") - 0.2; x += 0.42) sfx(+x.toFixed(2), "step", { gain: 0.12 });
-    for (const [a, b] of [[mot("attaque", "regarde", 4) - 0.1, m.demo], [E("b1") - 0.05, m.boul], [mot("mamie2", "Puis", 2), m.mam], [S("pigeon") + 0.8, m.pig], [E("d8") - 0.1, m.tom]]) { sfx(+a.toFixed(2), "montee", { gain: 0.08 }); sfx(+(b - 0.45).toFixed(2), "rumble", { gain: 0.1 }); sfx(+b.toFixed(2), "whoosh", { gain: 0.09 }); }
+    for (const [a, b] of [[mot("attaque", "regarde", 4) - 0.1, m.demo], [fe("b1") + 0.05, m.boul], [mot("mamie2", "Puis", 2), m.mam], [S("pigeon") + 0.8, m.pig], [fe("d8") - 0.35, m.tom]]) { sfx(+a.toFixed(2), "montee", { gain: 0.08 }); sfx(+(b - 0.45).toFixed(2), "rumble", { gain: 0.1 }); sfx(+b.toFixed(2), "whoosh", { gain: 0.09 }); }
     for (const x of m.recrache) sfx(+x.toFixed(2), "pop", { gain: 0.12 });
     sfx(m.sort, "pop_hi", { gain: 0.1 });
     for (let s = 10; s >= 1; s--) { let a = S("compte"); while (a < m.minuit && secondes(a) !== s) a += 0.02; if (a < m.minuit && s <= 9) sfx(+a.toFixed(2), "tick", { gain: 0.1 }); }
@@ -750,6 +776,6 @@ lancer({
     sfx(mot("cache2", "frigo", 3) + 0.2, "door", { gain: 0.09 });
     for (let x = S("fin"); x < EP.T.duration - 3; x += 0.5) sfx(+x.toFixed(2), "step", { gain: 0.07 });
   },
-  voix: { bed: 0.2, duck: 0.6 },
+  voix: { bed: 0.27, duck: 0.62 },
 });
 function EP_IDS() { return ["intro", "regle", "c0", "regle2", "dragon", "d0", "attaque", "trou", "pourquoi", "d1", "heure", "boulanger", "b1", "mamie", "m1", "mamie2", "pigeon", "p1", "tom", "t1", "cache1", "d2", "t2", "d3", "cache2", "f1", "t3", "cache3", "d4", "t4", "d5", "compte", "d6", "t5", "d7", "d8", "final", "s9", "minuit", "retour", "c1", "d9", "fin", "w1", "t6"]; }

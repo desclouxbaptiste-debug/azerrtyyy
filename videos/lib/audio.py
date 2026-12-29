@@ -595,7 +595,191 @@ def style_dark(n, cfg):
     return (L + extra) * swell, (R + extra) * swell
 
 
-STYLES = {"combat": style_combat, "dark": style_dark, "drive": style_drive, "suspense": style_suspense, "lofi": style_lofi, "trap": style_trap, "synthwave": style_synthwave, "cinematic": style_cinematic, "ukulele": style_ukulele}
+def _bars(n, beat, per_bar=4):
+    bar = per_bar * beat
+    return ((b, b * bar) for b in range(int(n / SR / bar) + 1))
+
+
+def style_noel(n, cfg):
+    """Cosy winter village: sleigh bells, music-box melody, soft waltz chords."""
+    beat = 60 / cfg.get("bpm", 132)
+    prog = [(48, [60, 64, 67]), (45, [60, 64, 69]), (41, [60, 65, 69]), (43, [59, 62, 67])]
+    mel = [76, 79, 84, 83, 79, 76, 77, 81, 84, 83, 79, 74]
+    glock, keys, bass, gre = (np.zeros(n) for _ in range(4))
+    g = hp(rng.normal(0, 1, int(0.09 * SR)), 6500) * np.exp(-t_axis(0.09) * 45)
+    for b, t0 in _bars(n, beat, 3):
+        r, ch = prog[(b // 2) % 4]
+        add(bass, tri(midi(r), t_axis(beat * 1.4)) * env_adsr(int(beat * 1.4 * SR), 0.01, 0.4, 0.5, 0.1), t0, 0.6)
+        for q in (1, 2):
+            for nt in ch:
+                add(keys, epiano(midi(nt), beat * 0.9), t0 + q * beat, 0.3)
+        for q in range(3):
+            add(glock, bell(midi(mel[(b * 3 + q) % 12]), 1.4), t0 + q * beat, 0.4 if q == 0 else 0.26)
+            for e in (0, 0.5):
+                add(gre, g, t0 + (q + e) * beat, 0.5 if e == 0 else 0.25)
+    glock = reverb(glock, 2.4, 0.4)[:n]
+    return glock * 0.8 + keys * 0.5 + bass * 0.45 + gre * 0.3, np.roll(glock, 400) * 0.8 + keys * 0.5 + bass * 0.45 + gre * 0.3
+
+
+def style_pizzi(n, cfg):
+    """Sneaking on tiptoe: plucked strings, bassoon-like bass, finger snaps."""
+    beat = 60 / cfg.get("bpm", 116)
+    tr = cfg.get("ton", 0)
+    mel = [69, None, 72, None, 71, 69, None, 68, 69, None, 76, None, 75, 74, None, None]
+    low = [45, 52, 45, 52, 41, 48, 40, 47]
+    pz, bs, dr = (np.zeros(n) for _ in range(3))
+    sn = hp(clap(), 1800)
+    for b, t0 in _bars(n, beat):
+        for e in range(8):
+            nt = mel[(b * 8 + e) % 16]
+            if nt:
+                add(pz, ks_pluck(midi(nt + tr), 0.35, 0.985, 0.45), t0 + e * beat / 2, 0.9)
+        for q in range(4):
+            d = t_axis(beat * 0.45)
+            add(bs, lp(square(midi(low[(b * 4 + q) % 8] + tr), d), 700) * env_adsr(len(d), 0.01, 0.12, 0.35, 0.08), t0 + q * beat, 0.5)
+            if q % 2:
+                add(dr, sn, t0 + q * beat, 0.35)
+    pz = reverb(pz, 1.2, 0.25)[:n]
+    return pz * 0.75 + bs * 0.4 + dr * 0.5, np.roll(pz, 350) * 0.75 + bs * 0.4 + dr * 0.5
+
+
+def style_musette(n, cfg):
+    """Bakery waltz: accordion with a slight musette beating, oom-pah-pah."""
+    beat = 60 / cfg.get("bpm", 176)
+    prog = [(45, [57, 60, 64]), (40, [56, 59, 62]), (40, [56, 59, 64]), (45, [57, 60, 64])]
+    mel = [76, 75, 76, 81, 80, 81, 83, 80, 76, 72, 74, 76]
+    ac, bs = np.zeros(n), np.zeros(n)
+
+    def anche(f, d):
+        t = t_axis(d)
+        return sum(square(f * k, t) + 0.6 * saw(f * k, t) for k in (0.994, 1.0, 1.007)) / 5 * env_adsr(len(t), 0.03, 0.2, 0.8, 0.06)
+    for b, t0 in _bars(n, beat, 3):
+        r, ch = prog[(b // 2) % 4]
+        add(bs, tri(midi(r), t_axis(beat)) * env_adsr(int(beat * SR), 0.01, 0.2, 0.5, 0.1), t0, 0.8)
+        for q in (1, 2):
+            for nt in ch:
+                add(ac, anche(midi(nt), beat * 0.4), t0 + q * beat, 0.16)
+        for q in range(3):
+            add(ac, anche(midi(mel[(b * 3 + q) % 12]), beat * 0.95), t0 + q * beat, 0.42)
+    ac = reverb(lp(ac, 3600), 1.0, 0.18)[:n]
+    return ac * 0.7 + bs * 0.55, np.roll(ac, 380) * 0.7 + bs * 0.55
+
+
+def style_duel(n, cfg):
+    """Stare-down at high noon: twangy low guitar, whistled line, a lone bell, galloping rim."""
+    beat = 60 / cfg.get("bpm", 92)
+    gt, wh, dr, be = (np.zeros(n) for _ in range(4))
+    mel = [(0, 74, 1.4), (1.5, 77, 0.45), (2, 76, 0.9), (3, 74, 0.9), (4, 69, 3.2)]
+    rim = bp(noise(0.03), 900, 4000) * np.exp(-t_axis(0.03) * 160)
+    for b, t0 in _bars(n, beat, 8):
+        for e, nt in enumerate((38, 45, 50, 45, 41, 48, 53, 48, 38, 45, 50, 45, 45, 49, 52, 49)):
+            tt = t_axis(0.9)
+            add(gt, ks_pluck(midi(nt), 0.9, 0.996, 0.8) * (1 + 0.25 * np.sin(2 * np.pi * 6 * tt[: int(0.9 * SR)])), t0 + e * beat / 2, 0.55)
+        for at, nt, d in mel:
+            tt = t_axis(d * beat)
+            ph = 2 * np.pi * midi(nt + 12) * tt + 0.18 * np.sin(2 * np.pi * 5.5 * tt) * np.clip(tt * 3, 0, 1) * 6
+            add(wh, np.sin(ph) * env_adsr(len(tt), 0.06, 0.2, 0.8, 0.12), t0 + at * beat, 0.4)
+        add(be, bell(midi(62), 3.0), t0, 0.5)
+        for q in range(8):
+            for o, g in ((0, 0.5), (0.5, 0.25), (0.75, 0.35)):
+                add(dr, rim, t0 + (q + o) * beat, g)
+    gt, wh, be = reverb(gt, 1.8, 0.3)[:n], reverb(wh, 2.6, 0.5)[:n], reverb(be, 3, 0.5)[:n]
+    return gt * 0.8 + wh * 0.5 + dr * 0.7 + be * 0.5, np.roll(gt, 500) * 0.8 + wh * 0.5 + dr * 0.7 + be * 0.5
+
+
+def style_bossa(n, cfg):
+    """Lift music: electric piano, brushed bossa rhythm, polite bass."""
+    beat = 60 / cfg.get("bpm", 126)
+    prog = [(48, [64, 67, 71, 74]), (45, [64, 67, 72, 76]), (50, [65, 69, 72, 76]), (43, [65, 69, 71, 77])]
+    mel = [79, None, 76, 74, None, 76, None, 71]
+    ep, bs, dr, fl = (np.zeros(n) for _ in range(4))
+    rim, sh = bp(noise(0.03), 1500, 5000) * np.exp(-t_axis(0.03) * 170), shaker()
+    for b, t0 in _bars(n, beat):
+        r, ch = prog[b % 4]
+        for off in (0, 1.5, 2.5):
+            for nt in ch:
+                add(ep, epiano(midi(nt), beat * 0.9), t0 + off * beat, 0.32)
+        for off, nt in ((0, r), (1.5, r + 7), (2, r + 7), (3.5, r)):
+            add(bs, np.sin(2 * np.pi * midi(nt - 12) * t_axis(beat)) * env_adsr(int(beat * SR), 0.01, 0.3, 0.4, 0.1), t0 + off * beat, 0.8)
+        for off in ((0, 1.5, 3) if b % 2 == 0 else (1, 2.5)):
+            add(dr, rim, t0 + off * beat, 0.8)
+        for e in range(8):
+            add(dr, sh, t0 + e * beat / 2, 0.35)
+            if mel[e]:
+                tt = t_axis(beat * 0.6)
+                add(fl, np.sin(2 * np.pi * midi(mel[e] - (b % 2) * 2) * tt) * env_adsr(len(tt), 0.04, 0.2, 0.7, 0.08), t0 + e * beat / 2, 0.3)
+    fl = reverb(fl, 1.6, 0.35)[:n]
+    return ep * 0.6 + bs * 0.5 + dr * 0.5 + fl * 0.5, np.roll(ep, 300) * 0.6 + bs * 0.5 + dr * 0.5 + fl * 0.5
+
+
+def style_fete(n, cfg):
+    """Midnight party: four-on-the-floor, claps, bright major chords, bells on top."""
+    beat = 60 / cfg.get("bpm", 128)
+    prog = [(48, [60, 64, 67, 72]), (43, [59, 62, 67, 74]), (45, [60, 64, 69, 76]), (41, [60, 65, 69, 77])]
+    mel = [84, 84, 86, 88, 88, 86, 84, 79]
+    dr, bs, ch_, gl = (np.zeros(n) for _ in range(4))
+    k, c, h = kick(160, 50, 10, 0.25, 0.32), clap(), hat(True, 7000)
+    hits = []
+    for b, t0 in _bars(n, beat):
+        r, ch = prog[b % 4]
+        for q in range(4):
+            add(dr, k, t0 + q * beat, 0.95); hits.append(t0 + q * beat)
+            add(dr, h, t0 + (q + 0.5) * beat, 0.25)
+            if q % 2:
+                add(dr, c, t0 + q * beat, 0.6)
+        for e in range(8):
+            add(bs, saw(midi(r - 12 + 12 * (e % 2)), t_axis(beat / 2)) * np.exp(-t_axis(beat / 2) * 7), t0 + e * beat / 2, 1)
+            add(gl, bell(midi(mel[(e + b * 3) % 8]), 0.9), t0 + e * beat / 2, 0.3)
+        for off in (0, 0.75, 1.5, 2.5, 3.25):
+            add(ch_, supersaw(ch, beat * 0.6) * np.exp(-t_axis(beat * 0.6) * 5), t0 + off * beat, 1)
+    side = _sidechain(n, hits, 0.6, 9, beat)
+    bs, ch_, gl = lp(bs, 900) * side, lp(ch_, 4000) * side, reverb(gl, 1.8, 0.35)[:n]
+    m = dr * 0.85 + bs * 0.45 + ch_ * 0.24
+    return m + gl * 0.55, m + np.roll(gl, 500) * 0.55
+
+
+def style_triste(n, cfg):
+    """Comically sad: a slow solo violin over a few piano notes."""
+    beat = 60 / cfg.get("bpm", 66)
+    vl, pn = np.zeros(n), np.zeros(n)
+    mel = [(0, 76, 1.5), (1.5, 74, 0.5), (2, 72, 1), (3, 71, 1), (4, 69, 2), (6, 68, 2)]
+    for b, t0 in _bars(n, beat, 8):
+        for at, nt, d in mel:
+            tt = t_axis(d * beat * 1.05)
+            f = midi(nt) * 2 ** (np.sin(2 * np.pi * 5.2 * tt) * np.clip(tt * 2, 0, 1) * 0.35 / 12)
+            add(vl, lp(saw(1, np.cumsum(f) / SR), 3000) * env_adsr(len(tt), 0.12, 0.3, 0.85, 0.15), t0 + at * beat, 0.4)
+        for q, ch in enumerate(((45, 57, 60, 64), (41, 57, 60, 65), (45, 57, 60, 64), (40, 56, 59, 64))):
+            for i, nt in enumerate(ch):
+                add(pn, piano(midi(nt), 2.2), t0 + q * 2 * beat + i * 0.03, 0.35)
+    vl, pn = reverb(vl, 2.6, 0.4)[:n], reverb(pn, 2.2, 0.35)[:n]
+    return vl * 0.6 + pn * 0.6, np.roll(vl, 400) * 0.6 + pn * 0.6
+
+
+def style_scenes(n, cfg):
+    """A different music for each moment: cfg["scenes"] = [{"t0", "t1", "style", "gain", "fondu", ...style options}, ...].
+    Every piece starts on its own first beat, is brought to the same loudness, and fades over "fondu" seconds (0.35)."""
+    L, R = np.zeros(n), np.zeros(n)
+    for s in cfg["scenes"]:
+        d = s.get("fondu", 0.35)
+        a, b = int(s["t0"] * SR), min(n, int((s["t1"] + d) * SR))
+        if b - a < SR // 10:
+            continue
+        m = b - a
+        l, r = STYLES[s["style"]](m, s)
+        l, r = l[:m], r[:m]
+        rms = np.sqrt(np.mean((l ** 2 + r ** 2) / 2)) + 1e-9
+        k = s.get("gain", 1.0) * 0.12 / rms
+        env = np.ones(m)
+        up, dn = min(m, int(0.03 * SR)), min(m, int(d * SR))
+        env[:up] = np.linspace(0, 1, up)
+        env[m - dn:] *= np.linspace(1, 0, dn) ** 1.5
+        L[a:b] += np.tanh(l * k * 1.6) / 1.6 * env
+        R[a:b] += np.tanh(r * k * 1.6) / 1.6 * env
+    return L, R
+
+
+STYLES = {"scenes": style_scenes, "noel": style_noel, "pizzi": style_pizzi, "musette": style_musette, "duel": style_duel, "bossa": style_bossa,
+          "fete": style_fete, "triste": style_triste, "combat": style_combat, "dark": style_dark, "drive": style_drive, "suspense": style_suspense, "lofi": style_lofi, "trap": style_trap, "synthwave": style_synthwave, "cinematic": style_cinematic, "ukulele": style_ukulele}
 
 
 # ---------------------------------------------------------------- sound effects

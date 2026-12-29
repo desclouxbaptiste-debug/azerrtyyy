@@ -1,12 +1,10 @@
 {
- "engine": "supertonic",
- "sid": 5,
- "steps": 16,
- "speed": 1.0,
+ "engine": "piper",
+ "speed": 1.13,
  "chunk": "segment",
- "best_of": 4,
+ "best_of": 6,
  "lead": 0.4,
- "gap_segment": 0.16,
+ "gap_segment": 0.13,
  "moods": {
   "reveal_tempo": 1.0,
   "slow_tempo": 1.0,
@@ -16,48 +14,73 @@
  },
  "post": {
   "semitones": 0,
-  "warmth": 1.2,
-  "presence": 1.0,
+  "warmth": 1.5,
+  "presence": 2.0,
   "threshold": 0.15,
   "ratio": 2.0,
   "makeup": 1.05
  },
  "voix": {
   "tom": {
-   "engine": "supertonic",
-   "sid": 6,
-   "steps": 16,
-   "tempo": 1.05,
-   "semitones": 1.5
+   "engine": "piper",
+   "voice": "fr_FR-tom-medium",
+   "noise": 0.8,
+   "tempo": 1.02
   },
   "dragon": {
-   "engine": "supertonic",
-   "sid": 8,
-   "steps": 16,
-   "tempo": 0.86,
-   "semitones": -5
+   "engine": "piper",
+   "voice": "fr_FR-upmc-medium",
+   "sid": 1,
+   "noise": 0.75,
+   "tempo": 0.95
   },
   "mamie": {
-   "engine": "supertonic",
-   "sid": 4,
-   "steps": 16,
-   "tempo": 0.9
+   "engine": "piper",
+   "voice": "fr_FR-siwis-medium",
+   "noise": 0.8,
+   "tempo": 0.92
   },
   "boulanger": {
-   "engine": "supertonic",
-   "sid": 9,
-   "steps": 16,
-   "tempo": 1.0
+   "engine": "piper",
+   "voice": "fr_FR-tjiho-model1",
+   "noise": 0.8
   }
  },
  "segments": [
   {
    "id": "intro",
-   "text": "Voici {Tchikibrland|Tchikibrelande}. Un village où il ne se passe jamais rien."
+   "text": "Voici {Tchikibrland|Tchikibreulande}. Un village où il ne se passe jamais rien.",
+   "jeu": [
+    {
+     "etendue": 1.2,
+     "hauteur": 0.5,
+     "debit": 0.86
+    },
+    {
+     "etendue": 1.3,
+     "fin": -3
+    }
+   ]
   },
   {
    "id": "regle",
-   "text": "Sauf le trente et un décembre. À minuit pile, ici, on ne dit pas bonne année. On crie..."
+   "text": "Sauf le {trente et un|trente-et-un} décembre. À minuit pile, ici, on ne dit pas bonne année. On crie...",
+   "jeu": [
+    {
+     "etendue": 1.82,
+     "hauteur": 0,
+     "debit": 0.95
+    },
+    {
+     "etendue": 2.24
+    },
+    {
+     "etendue": 2.52,
+     "hauteur": 1,
+     "monte": 3,
+     "fin": 3
+    }
+   ]
   },
   {
    "id": "c0",
@@ -66,66 +89,221 @@
   },
   {
    "id": "regle2",
-   "text": "Et l'année change. Pas de huss, pas de nouvelle année."
+   "text": "Et l'année change. Pas de huss, pas de nouvelle année.",
+   "jeu": [
+    {
+     "etendue": 1.96
+    },
+    {
+     "etendue": 1.96,
+     "hauteur": -1.5,
+     "fin": -3,
+     "debit": 0.95
+    }
+   ]
   },
   {
    "id": "dragon",
-   "text": "Le problème... c'est lui. Le dragon de la montagne."
+   "text": "Le problème... C'est lui. Le dragon de la montagne.",
+   "jeu": [
+    {
+     "etendue": 1.96,
+     "hauteur": -2,
+     "debit": 0.92
+    },
+    {
+     "etendue": 1.96,
+     "hauteur": -2.5,
+     "fin": -2
+    },
+    {
+     "etendue": 2.1,
+     "hauteur": -2,
+     "fin": -3
+    }
+   ],
+   "pause": 0.3
   },
   {
    "id": "d0",
    "text": "Bonsoir.",
    "par": "dragon",
-   "apres": 0.3
+   "apres": 0.3,
+   "jeu": {
+    "hauteur": -5,
+    "formants": 0.84,
+    "etendue": 1.5,
+    "fin": -3,
+    "debit": 0.85
+   }
   },
   {
    "id": "attaque",
-   "text": "Chaque année, il veut faire disparaître les habitants avant minuit. Il te regarde dans les yeux. Longtemps."
+   "text": "Chaque année, il veut faire disparaître les habitants avant minuit. Il te regarde dans les yeux. Longtemps.",
+   "jeu": [
+    {
+     "etendue": 1.96,
+     "hauteur": -1.5
+    },
+    {
+     "etendue": 1.1,
+     "hauteur": -2.5,
+     "debit": 0.9
+    },
+    {
+     "etendue": 0.8,
+     "hauteur": -3.5,
+     "debit": 0.75,
+     "fin": -3
+    }
+   ],
+   "pause": 0.3
   },
   {
    "id": "trou",
-   "text": "Un trou s'ouvre sous tes pieds. Direct au deux janvier."
+   "text": "Un trou s'ouvre sous tes pieds. Direct au deux janvier.",
+   "jeu": [
+    {
+     "etendue": 2.24,
+     "hauteur": 1,
+     "monte": 3
+    },
+    {
+     "etendue": 2.1,
+     "hauteur": 0.5,
+     "fin": -4
+    }
+   ]
   },
   {
    "id": "pourquoi",
-   "text": "Pourquoi ? Sa bonne résolution pour l'année prochaine : la salle de sport."
+   "text": "Pourquoi ? Sa bonne résolution pour l'année prochaine : la salle de sport.",
+   "jeu": [
+    {
+     "etendue": 2.24,
+     "hauteur": 2,
+     "fin": 5
+    },
+    {
+     "etendue": 2.1,
+     "fin": -3
+    }
+   ]
   },
   {
    "id": "d1",
    "text": "Pas de nouvelle année, pas de salle de sport. C'est logique.",
-   "par": "dragon"
+   "par": "dragon",
+   "jeu": [
+    {
+     "hauteur": -4,
+     "formants": 0.84,
+     "etendue": 1.5,
+     "fin": -1
+    },
+    {
+     "hauteur": -3,
+     "formants": 0.84,
+     "etendue": 1.7,
+     "fin": 2
+    }
+   ]
   },
   {
    "id": "heure",
-   "text": "Il est vingt-trois heures. Le dragon descend au village."
+   "text": "Il est vingt-trois heures. Le dragon descend au village.",
+   "jeu": [
+    {
+     "etendue": 1.2,
+     "hauteur": -2
+    },
+    {
+     "etendue": 2.1,
+     "hauteur": -2.5,
+     "fin": -3,
+     "debit": 0.94
+    }
+   ]
   },
   {
    "id": "boulanger",
-   "text": "Premier : le boulanger."
+   "text": "Premier : le boulanger.",
+   "jeu": {
+    "etendue": 2.1,
+    "hauteur": 0.5
+   }
   },
   {
    "id": "b1",
    "text": "Euh... vous voulez une baguette ?",
    "par": "boulanger",
-   "apres": 0.9
+   "apres": 1.7,
+   "jeu": [
+    {
+     "hauteur": 2,
+     "etendue": 1.2,
+     "tremble": 0.9,
+     "debit": 0.9
+    },
+    {
+     "hauteur": 3,
+     "etendue": 1.6,
+     "tremble": 0.8,
+     "fin": 5
+    }
+   ],
+   "pause": 0.25
   },
   {
    "id": "mamie",
-   "text": "Mamie Josette."
+   "text": "Mamie Josette.",
+   "jeu": {
+    "etendue": 1.4,
+    "hauteur": -0.5,
+    "fin": -1.5,
+    "debit": 0.95
+   }
   },
   {
    "id": "m1",
    "text": "Moi, je ne cligne jamais des yeux, mon petit.",
-   "par": "mamie"
+   "par": "mamie",
+   "jeu": {
+    "hauteur": -2.5,
+    "etendue": 1.3,
+    "tremble": 0.7,
+    "tremble_hz": 6,
+    "fin": -2,
+    "formants": 0.97
+   }
   },
   {
    "id": "mamie2",
    "text": "Elle a tenu vingt minutes. Puis elle a cligné.",
-   "apres": 0.8
+   "apres": 0.8,
+   "jeu": [
+    {
+     "etendue": 2.1,
+     "hauteur": 1,
+     "monte": 2
+    },
+    {
+     "etendue": 1.96,
+     "hauteur": -1.5,
+     "fin": -5,
+     "debit": 0.9
+    }
+   ],
+   "pause": 0.35
   },
   {
    "id": "pigeon",
-   "text": "Même le pigeon."
+   "text": "Même le pigeon.",
+   "jeu": {
+    "etendue": 2.38,
+    "hauteur": 1.5,
+    "fin": 2
+   }
   },
   {
    "id": "p1",
@@ -135,36 +313,101 @@
   },
   {
    "id": "tom",
-   "text": "Vingt-trois heures quarante-cinq. Il ne reste que Tom."
+   "text": "Vingt-trois heures quarante-cinq. Il ne reste que Tom.",
+   "jeu": [
+    {
+     "etendue": 1.82,
+     "hauteur": -1
+    },
+    {
+     "etendue": 2.24,
+     "fin": -2
+    }
+   ]
   },
   {
    "id": "t1",
    "text": "Je me cache quinze minutes, et je crie à minuit. Facile.",
-   "par": "tom"
+   "par": "tom",
+   "jeu": [
+    {
+     "hauteur": 3,
+     "formants": 1.07,
+     "etendue": 1.6
+    },
+    {
+     "hauteur": 4,
+     "formants": 1.07,
+     "etendue": 1.6,
+     "fin": -4
+    }
+   ]
   },
   {
    "id": "cache1",
-   "text": "Cachette numéro un : le bonhomme de neige."
+   "text": "Cachette numéro un : le bonhomme de neige.",
+   "jeu": {
+    "etendue": 2.24,
+    "hauteur": 1
+   }
   },
   {
    "id": "d2",
-   "text": "Tiens. Un bonhomme de neige... avec des baskets ?",
-   "par": "dragon"
+   "text": "Un bonhomme de neige... Avec des baskets ?",
+   "par": "dragon",
+   "jeu": [
+    {
+     "hauteur": -3.5,
+     "formants": 0.84,
+     "etendue": 1.6
+    },
+    {
+     "hauteur": -2.5,
+     "formants": 0.84,
+     "etendue": 1.8,
+     "fin": 6
+    }
+   ]
   },
   {
    "id": "t2",
    "text": "C'est la mode.",
-   "par": "tom"
+   "par": "tom",
+   "jeu": {
+    "hauteur": 4,
+    "formants": 1.07,
+    "etendue": 1.2,
+    "tremble": 0.6,
+    "fin": 2
+   }
   },
   {
    "id": "d3",
    "text": "Ah bon ? D'accord.",
    "par": "dragon",
-   "apres": 0.5
+   "apres": 0.5,
+   "jeu": [
+    {
+     "hauteur": -2.5,
+     "formants": 0.84,
+     "etendue": 1.5,
+     "fin": 5
+    },
+    {
+     "hauteur": -4,
+     "formants": 0.84,
+     "etendue": 1.5,
+     "fin": -3
+    }
+   ]
   },
   {
    "id": "cache2",
-   "text": "Cachette numéro deux : le vieux frigo."
+   "text": "Cachette numéro deux : le vieux frigo.",
+   "jeu": {
+    "etendue": 2.24,
+    "hauteur": 1.5
+   }
   },
   {
    "id": "f1",
@@ -175,58 +418,167 @@
    "id": "t3",
    "text": "Sérieux ?!",
    "par": "tom",
-   "apres": 0.3
+   "apres": 0.3,
+   "jeu": {
+    "hauteur": 5,
+    "formants": 1.07,
+    "etendue": 1.8,
+    "fin": 6
+   }
   },
   {
    "id": "cache3",
-   "text": "Cachette numéro trois : le sapin. Tom ne respire plus."
+   "text": "Cachette numéro trois : le sapin. Tom ne respire plus.",
+   "jeu": [
+    {
+     "etendue": 2.24,
+     "hauteur": 2
+    },
+    {
+     "etendue": 1.0,
+     "hauteur": -2,
+     "debit": 0.92,
+     "fin": -2
+    }
+   ]
   },
   {
    "id": "d4",
-   "text": "Ça sent... le petit garçon.",
-   "par": "dragon"
+   "text": "Ça sent... Le petit garçon.",
+   "par": "dragon",
+   "jeu": [
+    {
+     "hauteur": -4,
+     "formants": 0.84,
+     "etendue": 1.5,
+     "debit": 0.85
+    },
+    {
+     "hauteur": -4.5,
+     "formants": 0.84,
+     "etendue": 1.5,
+     "debit": 0.92,
+     "fin": 2
+    }
+   ],
+   "pause": 0.25
   },
   {
    "id": "t4",
    "text": "Ça sent le sapin.",
-   "par": "tom"
+   "par": "tom",
+   "jeu": {
+    "hauteur": 4.5,
+    "formants": 1.07,
+    "etendue": 0.7,
+    "tremble": 0.9
+   }
   },
   {
    "id": "d5",
    "text": "Ah oui. Ça sent le sapin.",
    "par": "dragon",
-   "apres": 0.4
+   "apres": 0.4,
+   "jeu": [
+    {
+     "hauteur": -3,
+     "formants": 0.84,
+     "etendue": 1.5,
+     "fin": -2
+    },
+    {
+     "hauteur": -3,
+     "formants": 0.84,
+     "etendue": 1.6,
+     "fin": -3
+    }
+   ]
   },
   {
    "id": "compte",
-   "text": "Minuit moins dix secondes."
+   "text": "Minuit moins dix secondes.",
+   "jeu": {
+    "etendue": 2.1,
+    "hauteur": 1.5,
+    "monte": 3
+   }
   },
   {
    "id": "d6",
    "text": "Je t'ai trouvé !",
-   "par": "dragon"
+   "par": "dragon",
+   "jeu": {
+    "hauteur": -1.5,
+    "formants": 0.84,
+    "etendue": 1.8,
+    "monte": 4,
+    "force": 1.12
+   }
   },
   {
    "id": "t5",
    "text": "Attends ! T'as un truc entre les dents.",
-   "par": "tom"
+   "par": "tom",
+   "jeu": [
+    {
+     "hauteur": 5,
+     "formants": 1.07,
+     "etendue": 1.8,
+     "monte": 2,
+     "force": 1.1
+    },
+    {
+     "hauteur": 4,
+     "formants": 1.07,
+     "etendue": 1.7
+    }
+   ]
   },
   {
    "id": "d7",
    "text": "Où ça ?",
    "par": "dragon",
-   "apres": 1.0
+   "apres": 1.0,
+   "jeu": {
+    "hauteur": -1.5,
+    "formants": 0.84,
+    "etendue": 1.8,
+    "fin": 6
+   }
   },
   {
    "id": "d8",
    "text": "Il n'y a rien du tout !",
    "par": "dragon",
-   "apres": 0.6
+   "apres": 0.75,
+   "jeu": {
+    "hauteur": -1.5,
+    "formants": 0.84,
+    "etendue": 1.8,
+    "fin": -4,
+    "force": 1.15
+   }
   },
   {
    "id": "final",
    "text": "Trois. Deux. Un.",
-   "fichier": "huss/final.wav"
+   "jeu": [
+    {
+     "hauteur": 0,
+     "etendue": 1.96
+    },
+    {
+     "hauteur": 1.5,
+     "etendue": 1.96
+    },
+    {
+     "hauteur": 3,
+     "etendue": 2.1,
+     "fin": 2,
+     "force": 1.1
+    }
+   ],
+   "pause": 0.42
   },
   {
    "id": "s9",
@@ -236,12 +588,29 @@
   },
   {
    "id": "minuit",
-   "text": "Minuit. L'année a changé."
+   "text": "Minuit. L'année a changé.",
+   "jeu": [
+    {
+     "etendue": 2.38,
+     "hauteur": 2.5,
+     "force": 1.05
+    },
+    {
+     "etendue": 2.38,
+     "hauteur": 2
+    }
+   ],
+   "pause": 0.25
   },
   {
    "id": "retour",
    "text": "Et tous les trous ont recraché les habitants.",
-   "apres": 0.3
+   "apres": 0.3,
+   "jeu": {
+    "etendue": 2.38,
+    "hauteur": 2,
+    "fin": -2
+   }
   },
   {
    "id": "c1",
@@ -252,11 +621,34 @@
    "id": "d9",
    "text": "Non... La salle de sport...",
    "par": "dragon",
-   "apres": 0.4
+   "apres": 0.4,
+   "jeu": [
+    {
+     "hauteur": -3,
+     "formants": 0.84,
+     "etendue": 1.5,
+     "debit": 0.8,
+     "fin": -5
+    },
+    {
+     "hauteur": -3.5,
+     "formants": 0.84,
+     "etendue": 1.5,
+     "debit": 0.85,
+     "tremble": 0.7,
+     "fin": -4
+    }
+   ],
+   "pause": 0.35
   },
   {
    "id": "fin",
-   "text": "Le premier janvier, la salle de sport avait un nouveau client."
+   "text": "Le premier janvier, la salle de sport avait un nouveau client.",
+   "jeu": {
+    "etendue": 2.24,
+    "hauteur": 0.5,
+    "fin": -3
+   }
   },
   {
    "id": "w1",
@@ -267,7 +659,17 @@
    "id": "t6",
    "text": "Bonne année, dragon !",
    "par": "tom",
-   "apres": 2.2
+   "apres": 2.2,
+   "jeu": {
+    "hauteur": 4,
+    "formants": 1.07,
+    "etendue": 1.9,
+    "monte": 2,
+    "force": 1.05
+   }
   }
- ]
+ ],
+ "voice": "fr_FR-tjiho-model2",
+ "noise": 0.65,
+ "noise_w": 0.8
 }

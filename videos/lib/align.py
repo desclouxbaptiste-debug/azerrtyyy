@@ -27,6 +27,8 @@ def norm_words(text):
     """lower-case, accent-free word list; digits and % spelled out so they match what is spoken."""
     from num2words import num2words
     text = text.replace("%", " pour cent ")
+    text = re.sub(r"(\d)\s*h\b", r"\1 heures ", text)   # the recogniser writes "23h45"
+    text = re.sub(r"(\d)\s*h(?=\d)", r"\1 heures ", text)
     text = re.sub(r"\d+", lambda m: " " + num2words(int(m.group()), lang="fr") + " ", text)
     text = unicodedata.normalize("NFD", text.lower().replace("-", " ").replace("'", " ").replace("’", " "))
     text = "".join(c for c in text if unicodedata.category(c) != "Mn")

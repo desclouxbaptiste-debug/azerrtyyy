@@ -24,6 +24,8 @@ silence, <l> a long one. The segment is still synthesised in one go; the sentenc
 "engine": "fichiers" takes one ready-made audio file per segment from <folder>/<dossier_fichiers>/<id>.mp3 (ElevenLabs...).
 "fichier": "<path>" on a segment (any engine) takes that ready-made audio file, relative to the folder, at its own level.
 "par": "<voice name>" on a segment has it read by one of the dialogue voices of "voix" (see voice_synth).
+"jeu": {...} on a segment (or a list, one per sentence; or a name from cfg "jeux") acts the line: see lib/jeu.py. Works with
+"pause": seconds between its sentences (piper voices, which are read sentence by sentence).
 "emph": ["trois", ...] on a segment lifts those words (prefix match on the subtitle word) a few dB in the final mix.
 """
 import hashlib
@@ -38,6 +40,7 @@ import tempfile
 import numpy as np
 import soundfile as sf
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 folder, models = sys.argv[1], sys.argv[2]
 cfg = json.load(open(f"{folder}/script.json"))
 ENGINE = cfg.get("engine", "kokoro")
@@ -75,21 +78,23 @@ elif ENGINE == "fichiers":
     def synth(text, speed):
         raise RuntimeError("engine 'fichiers': no synthesis, every segment needs its audio file")
 else:
-    import sherpa_onnx
-    d = f"{models}/vits-piper-{cfg['voice']}"
-    _tts = {}
+    synth, SR = None, None   # piper: set below, once piper_voice exists
 
-    def synth(text, speed):
-        # length_scale > 1 = slower; speed is mapped onto it so "target" keeps working
-        ls = round(1.0 / speed, 3)
-        if ls not in _tts:
-            _tts[ls] = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(
-                vits=sherpa_onnx.OfflineTtsVitsModelConfig(model=f"{d}/{cfg['voice']}.onnx", tokens=f"{d}/tokens.txt", data_dir=f"{d}/espeak-ng-data",
-                                                           length_scale=ls, noise_scale=cfg.get("noise", 0.6), noise_scale_w=cfg.get("noise_w", 0.75)),
-                num_threads=4)))
-        a = _tts[ls].generate(text, sid=cfg.get("sid", 0), speed=1.0)
-        return np.array(a.samples, dtype=np.float32)
-    SR = json.load(open(f"{d}/{cfg['voice']}.onnx.json"))["audio"]["sample_rate"]
+
+def piper_voice(vc):
+    """(read(text, speed) -> float32 at the voice's own rate, rate) for a piper voice {"voice", "sid", "tempo", "noise", "noise_w"}."""
+    from piper_tts import PiperVoice, SynthesisConfig
+    v = PiperVoice.load(f"{models}/vits-piper-{vc['voice']}/{vc['voice']}.onnx")
+
+    def f(text, speed):
+        c = SynthesisConfig(speaker_id=vc.get("sid", 0), length_scale=1.0 / (speed * vc.get("tempo", 1.0)),
+                            noise_scale=vc.get("noise", 0.667), noise_w_scale=vc.get("noise_w", 0.8))
+        return np.concatenate([k.audio_float_array for k in v.synthesize(text, c)]).astype(np.float32)
+    return f, v.config.sample_rate
+
+
+if ENGINE == "piper":
+    synth, SR = piper_voice({"noise": 0.6, "noise_w": 0.75, **cfg})
 
 
 # ---- dialogue voices: a segment with "par": "<name>" is read by cfg["voix"][name] instead of the narrator, e.g.
@@ -125,18 +130,10 @@ def voice_synth(name):
             g.extra["lang"] = "fr"
             return pitch_shift(resample(np.array(tts.generate(text, g).samples, dtype=np.float32), tts.sample_rate), vc.get("semitones", 0))
     else:
-        d = f"{models}/vits-piper-{vc['voice']}"
-        sr = json.load(open(f"{d}/{vc['voice']}.onnx.json"))["audio"]["sample_rate"]
-        per_ls = {}
+        lire, sr = piper_voice(vc)
 
         def f(text, speed):
-            ls = round(1.0 / (speed * vc.get("tempo", 1.0)), 3)
-            if ls not in per_ls:
-                per_ls[ls] = sherpa_onnx.OfflineTts(sherpa_onnx.OfflineTtsConfig(model=sherpa_onnx.OfflineTtsModelConfig(
-                    vits=sherpa_onnx.OfflineTtsVitsModelConfig(model=f"{d}/{vc['voice']}.onnx", tokens=f"{d}/tokens.txt", data_dir=f"{d}/espeak-ng-data",
-                                                               length_scale=ls, noise_scale=vc.get("noise", 0.667), noise_scale_w=vc.get("noise_w", 0.8)),
-                    num_threads=4)))
-            return resample(np.array(per_ls[ls].generate(text, sid=vc.get("sid", 0), speed=1.0).samples, dtype=np.float32), sr)
+            return resample(lire(text, speed), sr)
     _VOIX[name] = f
     return f
 
@@ -373,6 +370,29 @@ def apply_moods(audio, per_sent, moods):
     return np.concatenate(pieces), out_sents, reveals
 
 
+def jeux_de(seg, n):
+    """The acting of each of the n sentences of a segment."""
+    j = seg.get("jeu") or {}
+    j = j if isinstance(j, list) else [j] * n
+    j = [cfg["jeux"][k] if isinstance(k, str) else k for k in j]
+    return [j[min(i, len(j) - 1)] for i in range(n)]
+
+
+def dire(seg, text, lire, speed):
+    """One take of a segment. With "jeu" each sentence is read alone, acted, then joined with "pause" seconds in between."""
+    if not seg.get("jeu"):
+        return trim(lire(text, speed))
+    from jeu import jouer
+    ph = sentences(text)
+    out = []
+    for p, j in zip(ph, jeux_de(seg, len(ph))):
+        y = jouer(trim(lire(p, speed)), SR, j)
+        a = y[np.abs(y) > 0.01]
+        y = trim(y) * (0.1 / max(float(np.sqrt(np.mean(a ** 2))) if len(a) else 1, 1e-6)) * j.get("force", 1.0)
+        out += [y, np.zeros(int(seg.get("pause", 0.2) * SR), np.float32)]
+    return np.concatenate(out[:-1]).astype(np.float32)
+
+
 def synth_segments(speed):
     """One clip per segment. With "best_of": N (and the Parakeet model available), each segment is generated N times
     and the take whose transcription is closest to the script is kept (Supertonic varies from run to run)."""
@@ -389,10 +409,14 @@ def synth_segments(speed):
             raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", src, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], check=True, capture_output=True).stdout
             clips.append((seg["id"], seg["text"], trim(np.frombuffer(raw, dtype=np.float32).copy())))
             continue
-        text = spoken(seg["text"]).replace("…", "...").replace("...", ".")
+        text = spoken(seg["text"]).replace("…", "...")
+        if not seg.get("jeu"):
+            text = text.replace("...", ".")
         # takes are cached per (voice, speed, text): editing one segment only re-synthesises that one
         par = seg.get("par")
         voix = f"|{par}|{json.dumps(cfg['voix'][par], sort_keys=True)}" if par else ""
+        if seg.get("jeu"):
+            voix += f"|{cfg.get('voice')}|{seg.get('pause')}|" + json.dumps(jeux_de(seg, len(sentences(text))), sort_keys=True)
         key = hashlib.sha1(f"{ENGINE}|{cfg.get('sid')}|{cfg.get('steps')}|{speed:.3f}|{n}|{text}{voix}".encode()).hexdigest()[:12]
         lire = voice_synth(par) if par else synth
         cached = f"{folder}/.takes/{seg['id']}_{key}.wav"
@@ -402,7 +426,7 @@ def synth_segments(speed):
             continue
         best, best_score = None, -1
         for k in range(n if have_asr else 1):
-            audio = trim(lire(text, speed))
+            audio = dire(seg, text, lire, speed)
             if n == 1 or not have_asr:
                 best = audio
                 break
