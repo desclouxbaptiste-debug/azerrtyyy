@@ -97,7 +97,7 @@
   },
   {
    "id": "heure",
-   "text": "Vingt-trois heures. Le dragon descend au village."
+   "text": "Il est vingt-trois heures. Le dragon descend au village."
   },
   {
    "id": "boulanger",
@@ -158,7 +158,7 @@
   },
   {
    "id": "d3",
-   "text": "Ah. D'accord.",
+   "text": "Ah bon ? D'accord.",
    "par": "dragon",
    "apres": 0.5
   },
@@ -225,7 +225,8 @@
   },
   {
    "id": "final",
-   "text": "Trois. <p>Deux. <p>Un."
+   "text": "Trois. Deux. Un.",
+   "fichier": "huss/final.wav"
   },
   {
    "id": "s9",

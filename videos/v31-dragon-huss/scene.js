@@ -96,7 +96,7 @@ const SAPIN_P = [0, -5];
 // garlands across the streets, lamp posts
 function lampadaire(x, z) { boite(ville, M("#2A2E3A"), 0.25, 5.2, 0.25, x, 2.6, z); boite(ville, B("#FFE8B0"), 0.6, 0.5, 0.6, x, 5.4, z); }
 for (const [x, z] of [[-13, -13], [13, -13], [-13, 13], [13, 13], [5, 40], [-5, 60]]) lampadaire(x, z);
-for (const [x0, z0, x1, z1] of [[-13, -13, 13, -13], [-13, 13, 13, 13], [-13, -13, -13, 13]]) { for (let i = 0; i <= 24; i++) { const u = i / 24; boite(ville, B(["#FF5A5A", "#FFD23F", "#5AC8FF", "#7CFF8A"][i % 4]), 0.2, 0.2, 0.2, lerp(x0, x1, u), 5.0 - 1.2 * Math.sin(u * Math.PI), lerp(z0, z1, u)); } }
+for (const [x0, z0, x1, z1] of [[-13, -13, 13, -13], [-13, -13, -13, 13]]) { for (let i = 0; i <= 24; i++) { const u = i / 24; boite(ville, B(["#FF5A5A", "#FFD23F", "#5AC8FF", "#7CFF8A"][i % 4]), 0.2, 0.2, 0.2, lerp(x0, x1, u), 5.0 - 1.2 * Math.sin(u * Math.PI), lerp(z0, z1, u)); } }
 // the streets going out: a few more houses
 { let i = 3; for (let z = 30; z < 110; z += 13) for (const s of [-1, 1]) maisonEn(s * 10, z, s > 0 ? -Math.PI / 2 : Math.PI / 2, i++);
   for (let z = -30; z > -90; z -= 13) for (const s of [-1, 1]) maisonEn(s * 10, z, s > 0 ? -Math.PI / 2 : Math.PI / 2, i++); }
@@ -709,7 +709,7 @@ scene("tout", {
     lui("d0", D, "« BONSOIR. »", null, ROSE); lui("d1", D, "« PAS DE NOUVELLE ANNÉE,", "PAS DE SALLE DE SPORT. »", ROSE);
     lui("b1", "LE BOULANGER :", "« EUH… VOUS VOULEZ", "UNE BAGUETTE ? »"); lui("m1", "MAMIE JOSETTE :", "« JE NE CLIGNE JAMAIS", "DES YEUX, MON PETIT. »");
     lui("t1", Tm, "« JE ME CACHE 15 MINUTES", "ET JE CRIE À MINUIT. »", VERT);
-    lui("d2", D, "« UN BONHOMME DE NEIGE…", "AVEC DES BASKETS ? »", ROSE); lui("t2", Tm, "« … C'EST LA MODE. »", null, VERT); lui("d3", D, "« AH. D'ACCORD. »", null, ROSE);
+    lui("d2", D, "« UN BONHOMME DE NEIGE…", "AVEC DES BASKETS ? »", ROSE); lui("t2", Tm, "« … C'EST LA MODE. »", null, VERT); lui("d3", D, "« AH BON ? D'ACCORD. »", null, ROSE);
     lui("t3", Tm, "« SÉRIEUX ?! »", null, VERT);
     lui("d4", D, "« ÇA SENT…", "LE PETIT GARÇON. »", ROSE); lui("t4", Tm, "« ÇA SENT LE SAPIN. »", null, VERT); lui("d5", D, "« AH OUI.", "ÇA SENT LE SAPIN. »", ROSE);
     lui("d6", D, "« JE T'AI TROUVÉ ! »", null, ROSE); lui("t5", Tm, "« ATTENDS ! T'AS UN TRUC", "ENTRE LES DENTS. »", VERT);
