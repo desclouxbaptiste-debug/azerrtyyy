@@ -1,0 +1,2311 @@
+{
+ "duration": 120.5,
+ "speed": 1.0,
+ "reveals": [],
+ "segments": [
+  {
+   "id": "intro",
+   "start": 0.4,
+   "sentences": [
+    {
+     "text": "Voici Tchikibrland.",
+     "spoken": "Voici Tchikibrelande.",
+     "start": 2.07,
+     "end": 2.296,
+     "words": [
+      {
+       "w": "Voici",
+       "s": 2.07,
+       "e": 2.13
+      },
+      {
+       "w": "Tchikibrland.",
+       "s": 2.13,
+       "e": 2.296
+      }
+     ]
+    },
+    {
+     "text": "Un village où il ne se passe jamais rien.",
+     "spoken": "Un village où il ne se passe jamais rien.",
+     "start": 2.296,
+     "end": 4.344,
+     "words": [
+      {
+       "w": "Un",
+       "s": 2.296,
+       "e": 2.346
+      },
+      {
+       "w": "village",
+       "s": 2.32,
+       "e": 2.778
+      },
+      {
+       "w": "où",
+       "s": 2.778,
+       "e": 2.909
+      },
+      {
+       "w": "il",
+       "s": 2.909,
+       "e": 3.04
+      },
+      {
+       "w": "ne",
+       "s": 3.04,
+       "e": 3.2
+      },
+      {
+       "w": "se",
+       "s": 3.2,
+       "e": 3.291
+      },
+      {
+       "w": "passe",
+       "s": 3.291,
+       "e": 3.52
+      },
+      {
+       "w": "jamais",
+       "s": 3.52,
+       "e": 3.92
+      },
+      {
+       "w": "rien.",
+       "s": 3.92,
+       "e": 4.344
+      }
+     ]
+    }
+   ],
+   "end": 4.504
+  },
+  {
+   "id": "regle",
+   "start": 4.504,
+   "sentences": [
+    {
+     "text": "Sauf le trente et un décembre.",
+     "spoken": "Sauf le trente et un décembre.",
+     "start": 4.504,
+     "end": 6.264,
+     "words": [
+      {
+       "w": "Sauf",
+       "s": 4.504,
+       "e": 4.824
+      },
+      {
+       "w": "le",
+       "s": 4.824,
+       "e": 4.984
+      },
+      {
+       "w": "trente",
+       "s": 4.984,
+       "e": 5.034
+      },
+      {
+       "w": "et",
+       "s": 5.004,
+       "e": 5.054
+      },
+      {
+       "w": "un",
+       "s": 5.024,
+       "e": 5.272
+      },
+      {
+       "w": "décembre.",
+       "s": 5.272,
+       "e": 6.264
+      }
+     ]
+    },
+    {
+     "text": "À minuit pile, ici, on ne dit pas bonne année.",
+     "spoken": "À minuit pile, ici, on ne dit pas bonne année.",
+     "start": 6.264,
+     "end": 9.384,
+     "words": [
+      {
+       "w": "À",
+       "s": 6.264,
+       "e": 6.355
+      },
+      {
+       "w": "minuit",
+       "s": 6.355,
+       "e": 6.904
+      },
+      {
+       "w": "pile,",
+       "s": 6.904,
+       "e": 7.624
+      },
+      {
+       "w": "ici,",
+       "s": 7.624,
+       "e": 8.024
+      },
+      {
+       "w": "on",
+       "s": 8.024,
+       "e": 8.184
+      },
+      {
+       "w": "ne",
+       "s": 8.184,
+       "e": 8.264
+      },
+      {
+       "w": "dit",
+       "s": 8.264,
+       "e": 8.504
+      },
+      {
+       "w": "pas",
+       "s": 8.504,
+       "e": 8.664
+      },
+      {
+       "w": "bonne",
+       "s": 8.664,
+       "e": 8.904
+      },
+      {
+       "w": "année.",
+       "s": 8.904,
+       "e": 9.384
+      }
+     ]
+    },
+    {
+     "text": "On crie...",
+     "spoken": "On crie...",
+     "start": 9.384,
+     "end": 10.007,
+     "words": [
+      {
+       "w": "On",
+       "s": 9.384,
+       "e": 9.544
+      },
+      {
+       "w": "crie...",
+       "s": 9.544,
+       "e": 10.007
+      }
+     ]
+    }
+   ],
+   "end": 10.167
+  },
+  {
+   "id": "c0",
+   "start": 10.167,
+   "sentences": [
+    {
+     "text": "huss huss huss !",
+     "spoken": "huss huss huss !",
+     "start": 10.167,
+     "end": 12.242,
+     "words": [
+      {
+       "w": "huss",
+       "s": 10.167,
+       "e": 10.954
+      },
+      {
+       "w": "huss",
+       "s": 10.954,
+       "e": 11.742
+      },
+      {
+       "w": "huss!",
+       "s": 11.742,
+       "e": 12.242
+      }
+     ]
+    }
+   ],
+   "end": 12.689
+  },
+  {
+   "id": "regle2",
+   "start": 12.689,
+   "sentences": [
+    {
+     "text": "Et l'année change.",
+     "spoken": "Et l'année change.",
+     "start": 12.689,
+     "end": 13.729,
+     "words": [
+      {
+       "w": "Et",
+       "s": 12.689,
+       "e": 12.849
+      },
+      {
+       "w": "l'année",
+       "s": 12.849,
+       "e": 13.249
+      },
+      {
+       "w": "change.",
+       "s": 13.249,
+       "e": 13.729
+      }
+     ]
+    },
+    {
+     "text": "Pas de huss, pas de nouvelle année.",
+     "spoken": "Pas de huss, pas de nouvelle année.",
+     "start": 13.729,
+     "end": 15.604,
+     "words": [
+      {
+       "w": "Pas",
+       "s": 13.729,
+       "e": 13.969
+      },
+      {
+       "w": "de",
+       "s": 13.969,
+       "e": 14.209
+      },
+      {
+       "w": "huss,",
+       "s": 14.209,
+       "e": 14.689
+      },
+      {
+       "w": "pas",
+       "s": 14.689,
+       "e": 14.849
+      },
+      {
+       "w": "de",
+       "s": 14.849,
+       "e": 14.929
+      },
+      {
+       "w": "nouvelle",
+       "s": 14.929,
+       "e": 15.249
+      },
+      {
+       "w": "année.",
+       "s": 15.249,
+       "e": 15.604
+      }
+     ]
+    }
+   ],
+   "end": 15.765
+  },
+  {
+   "id": "dragon",
+   "start": 15.765,
+   "sentences": [
+    {
+     "text": "Le problème...",
+     "spoken": "Le problème...",
+     "start": 15.765,
+     "end": 16.565,
+     "words": [
+      {
+       "w": "Le",
+       "s": 15.765,
+       "e": 16.085
+      },
+      {
+       "w": "problème...",
+       "s": 16.085,
+       "e": 16.565
+      }
+     ]
+    },
+    {
+     "text": "c'est lui.",
+     "spoken": "c'est lui.",
+     "start": 16.565,
+     "end": 17.285,
+     "words": [
+      {
+       "w": "c'est",
+       "s": 16.565,
+       "e": 16.885
+      },
+      {
+       "w": "lui.",
+       "s": 16.885,
+       "e": 17.285
+      }
+     ]
+    },
+    {
+     "text": "Le dragon de la montagne.",
+     "spoken": "Le dragon de la montagne.",
+     "start": 17.285,
+     "end": 18.585,
+     "words": [
+      {
+       "w": "Le",
+       "s": 17.285,
+       "e": 17.445
+      },
+      {
+       "w": "dragon",
+       "s": 17.445,
+       "e": 17.845
+      },
+      {
+       "w": "de",
+       "s": 17.845,
+       "e": 18.005
+      },
+      {
+       "w": "la",
+       "s": 18.005,
+       "e": 18.085
+      },
+      {
+       "w": "montagne.",
+       "s": 18.085,
+       "e": 18.585
+      }
+     ]
+    }
+   ],
+   "end": 18.812
+  },
+  {
+   "id": "d0",
+   "start": 18.812,
+   "sentences": [
+    {
+     "text": "Bonsoir.",
+     "spoken": "Bonsoir.",
+     "start": 18.812,
+     "end": 19.312,
+     "words": [
+      {
+       "w": "Bonsoir.",
+       "s": 18.812,
+       "e": 19.312
+      }
+     ]
+    }
+   ],
+   "par": "dragon",
+   "end": 19.988
+  },
+  {
+   "id": "attaque",
+   "start": 19.988,
+   "sentences": [
+    {
+     "text": "Chaque année, il veut faire disparaître les habitants avant minuit.",
+     "spoken": "Chaque année, il veut faire disparaître les habitants avant minuit.",
+     "start": 19.988,
+     "end": 24.228,
+     "words": [
+      {
+       "w": "Chaque",
+       "s": 19.988,
+       "e": 20.388
+      },
+      {
+       "w": "année,",
+       "s": 20.388,
+       "e": 20.788
+      },
+      {
+       "w": "il",
+       "s": 20.788,
+       "e": 21.028
+      },
+      {
+       "w": "veut",
+       "s": 21.028,
+       "e": 21.268
+      },
+      {
+       "w": "faire",
+       "s": 21.268,
+       "e": 21.508
+      },
+      {
+       "w": "disparaître",
+       "s": 21.508,
+       "e": 22.228
+      },
+      {
+       "w": "les",
+       "s": 22.228,
+       "e": 22.468
+      },
+      {
+       "w": "habitants",
+       "s": 22.468,
+       "e": 22.948
+      },
+      {
+       "w": "avant",
+       "s": 22.948,
+       "e": 23.348
+      },
+      {
+       "w": "minuit.",
+       "s": 23.348,
+       "e": 24.228
+      }
+     ]
+    },
+    {
+     "text": "Il te regarde dans les yeux.",
+     "spoken": "Il te regarde dans les yeux.",
+     "start": 24.228,
+     "end": 26.148,
+     "words": [
+      {
+       "w": "Il",
+       "s": 24.228,
+       "e": 24.548
+      },
+      {
+       "w": "te",
+       "s": 24.548,
+       "e": 24.708
+      },
+      {
+       "w": "regarde",
+       "s": 24.708,
+       "e": 25.268
+      },
+      {
+       "w": "dans",
+       "s": 25.268,
+       "e": 25.428
+      },
+      {
+       "w": "les",
+       "s": 25.428,
+       "e": 25.588
+      },
+      {
+       "w": "yeux.",
+       "s": 25.588,
+       "e": 26.148
+      }
+     ]
+    },
+    {
+     "text": "Longtemps.",
+     "spoken": "Longtemps.",
+     "start": 26.148,
+     "end": 26.648,
+     "words": [
+      {
+       "w": "Longtemps.",
+       "s": 26.148,
+       "e": 26.648
+      }
+     ]
+    }
+   ],
+   "end": 27.029
+  },
+  {
+   "id": "trou",
+   "start": 27.029,
+   "sentences": [
+    {
+     "text": "Un trou s'ouvre sous tes pieds.",
+     "spoken": "Un trou s'ouvre sous tes pieds.",
+     "start": 27.029,
+     "end": 28.949,
+     "words": [
+      {
+       "w": "Un",
+       "s": 27.029,
+       "e": 27.269
+      },
+      {
+       "w": "trou",
+       "s": 27.269,
+       "e": 27.509
+      },
+      {
+       "w": "s'ouvre",
+       "s": 27.509,
+       "e": 27.909
+      },
+      {
+       "w": "sous",
+       "s": 27.909,
+       "e": 28.069
+      },
+      {
+       "w": "tes",
+       "s": 28.069,
+       "e": 28.399
+      },
+      {
+       "w": "pieds.",
+       "s": 28.399,
+       "e": 28.949
+      }
+     ]
+    },
+    {
+     "text": "Direct au deux janvier.",
+     "spoken": "Direct au deux janvier.",
+     "start": 28.949,
+     "end": 30.249,
+     "words": [
+      {
+       "w": "Direct",
+       "s": 28.949,
+       "e": 29.349
+      },
+      {
+       "w": "au",
+       "s": 29.349,
+       "e": 29.509
+      },
+      {
+       "w": "deux",
+       "s": 29.509,
+       "e": 29.749
+      },
+      {
+       "w": "janvier.",
+       "s": 29.749,
+       "e": 30.249
+      }
+     ]
+    }
+   ],
+   "end": 30.455
+  },
+  {
+   "id": "pourquoi",
+   "start": 30.455,
+   "sentences": [
+    {
+     "text": "Pourquoi ?",
+     "spoken": "Pourquoi ?",
+     "start": 30.455,
+     "end": 31.175,
+     "words": [
+      {
+       "w": "Pourquoi?",
+       "s": 30.455,
+       "e": 31.175
+      }
+     ]
+    },
+    {
+     "text": "Sa bonne résolution pour l'année prochaine : la salle de sport.",
+     "spoken": "Sa bonne résolution pour l'année prochaine : la salle de sport.",
+     "start": 31.175,
+     "end": 34.715,
+     "words": [
+      {
+       "w": "Sa",
+       "s": 31.175,
+       "e": 31.495
+      },
+      {
+       "w": "bonne",
+       "s": 31.495,
+       "e": 31.735
+      },
+      {
+       "w": "résolution",
+       "s": 31.735,
+       "e": 32.295
+      },
+      {
+       "w": "pour",
+       "s": 32.295,
+       "e": 32.455
+      },
+      {
+       "w": "l'année",
+       "s": 32.455,
+       "e": 32.855
+      },
+      {
+       "w": "prochaine:",
+       "s": 32.855,
+       "e": 33.495
+      },
+      {
+       "w": "la",
+       "s": 33.495,
+       "e": 33.735
+      },
+      {
+       "w": "salle",
+       "s": 33.735,
+       "e": 33.975
+      },
+      {
+       "w": "de",
+       "s": 33.975,
+       "e": 34.215
+      },
+      {
+       "w": "sport.",
+       "s": 34.215,
+       "e": 34.715
+      }
+     ]
+    }
+   ],
+   "end": 34.909
+  },
+  {
+   "id": "d1",
+   "start": 34.909,
+   "sentences": [
+    {
+     "text": "Pas de nouvelle année, pas de salle de sport.",
+     "spoken": "Pas de nouvelle année, pas de salle de sport.",
+     "start": 34.909,
+     "end": 37.469,
+     "words": [
+      {
+       "w": "Pas",
+       "s": 34.909,
+       "e": 35.149
+      },
+      {
+       "w": "de",
+       "s": 35.149,
+       "e": 35.309
+      },
+      {
+       "w": "nouvelle",
+       "s": 35.309,
+       "e": 35.629
+      },
+      {
+       "w": "année,",
+       "s": 35.629,
+       "e": 36.109
+      },
+      {
+       "w": "pas",
+       "s": 36.109,
+       "e": 36.269
+      },
+      {
+       "w": "de",
+       "s": 36.269,
+       "e": 36.429
+      },
+      {
+       "w": "salle",
+       "s": 36.429,
+       "e": 36.749
+      },
+      {
+       "w": "de",
+       "s": 36.749,
+       "e": 36.989
+      },
+      {
+       "w": "sport.",
+       "s": 36.989,
+       "e": 37.469
+      }
+     ]
+    },
+    {
+     "text": "C'est logique.",
+     "spoken": "C'est logique.",
+     "start": 37.469,
+     "end": 38.289,
+     "words": [
+      {
+       "w": "C'est",
+       "s": 37.469,
+       "e": 37.789
+      },
+      {
+       "w": "logique.",
+       "s": 37.789,
+       "e": 38.289
+      }
+     ]
+    }
+   ],
+   "par": "dragon",
+   "end": 38.546
+  },
+  {
+   "id": "heure",
+   "start": 38.546,
+   "sentences": [
+    {
+     "text": "Vingt-trois heures.",
+     "spoken": "Vingt-trois heures.",
+     "start": 39.496,
+     "end": 39.746,
+     "words": [
+      {
+       "w": "Vingt-trois",
+       "s": 39.496,
+       "e": 39.652
+      },
+      {
+       "w": "heures.",
+       "s": 39.652,
+       "e": 39.746
+      }
+     ]
+    },
+    {
+     "text": "Le dragon descend au village.",
+     "spoken": "Le dragon descend au village.",
+     "start": 39.746,
+     "end": 41.5,
+     "words": [
+      {
+       "w": "Le",
+       "s": 39.746,
+       "e": 39.986
+      },
+      {
+       "w": "dragon",
+       "s": 39.986,
+       "e": 40.386
+      },
+      {
+       "w": "descend",
+       "s": 40.386,
+       "e": 40.884
+      },
+      {
+       "w": "au",
+       "s": 40.884,
+       "e": 41.026
+      },
+      {
+       "w": "village.",
+       "s": 41.026,
+       "e": 41.5
+      }
+     ]
+    }
+   ],
+   "end": 41.66
+  },
+  {
+   "id": "boulanger",
+   "start": 41.66,
+   "sentences": [
+    {
+     "text": "Premier : le boulanger.",
+     "spoken": "Premier : le boulanger.",
+     "start": 41.66,
+     "end": 42.64,
+     "words": [
+      {
+       "w": "Premier:",
+       "s": 41.66,
+       "e": 41.98
+      },
+      {
+       "w": "le",
+       "s": 41.98,
+       "e": 42.14
+      },
+      {
+       "w": "boulanger.",
+       "s": 42.14,
+       "e": 42.64
+      }
+     ]
+    }
+   ],
+   "end": 42.95
+  },
+  {
+   "id": "b1",
+   "start": 42.95,
+   "sentences": [
+    {
+     "text": "Euh...",
+     "spoken": "Euh...",
+     "start": 42.95,
+     "end": 43.59,
+     "words": [
+      {
+       "w": "Euh...",
+       "s": 42.95,
+       "e": 43.59
+      }
+     ]
+    },
+    {
+     "text": "vous voulez une baguette ?",
+     "spoken": "vous voulez une baguette ?",
+     "start": 43.59,
+     "end": 44.73,
+     "words": [
+      {
+       "w": "vous",
+       "s": 43.59,
+       "e": 43.75
+      },
+      {
+       "w": "voulez",
+       "s": 43.75,
+       "e": 44.07
+      },
+      {
+       "w": "une",
+       "s": 44.07,
+       "e": 44.23
+      },
+      {
+       "w": "baguette?",
+       "s": 44.23,
+       "e": 44.73
+      }
+     ]
+    }
+   ],
+   "par": "boulanger",
+   "end": 45.928
+  },
+  {
+   "id": "mamie",
+   "start": 45.928,
+   "sentences": [
+    {
+     "text": "Mamie Josette.",
+     "spoken": "Mamie Josette.",
+     "start": 46.078,
+     "end": 46.826,
+     "words": [
+      {
+       "w": "Mamie",
+       "s": 46.078,
+       "e": 46.328
+      },
+      {
+       "w": "Josette.",
+       "s": 46.328,
+       "e": 46.826
+      }
+     ]
+    }
+   ],
+   "end": 46.986
+  },
+  {
+   "id": "m1",
+   "start": 46.986,
+   "sentences": [
+    {
+     "text": "Moi, je ne cligne jamais des yeux, mon petit.",
+     "spoken": "Moi, je ne cligne jamais des yeux, mon petit.",
+     "start": 46.986,
+     "end": 49.486,
+     "words": [
+      {
+       "w": "Moi,",
+       "s": 46.986,
+       "e": 47.386
+      },
+      {
+       "w": "je",
+       "s": 47.386,
+       "e": 47.466
+      },
+      {
+       "w": "ne",
+       "s": 47.466,
+       "e": 47.626
+      },
+      {
+       "w": "cligne",
+       "s": 47.626,
+       "e": 48.026
+      },
+      {
+       "w": "jamais",
+       "s": 48.026,
+       "e": 48.346
+      },
+      {
+       "w": "des",
+       "s": 48.346,
+       "e": 48.506
+      },
+      {
+       "w": "yeux,",
+       "s": 48.506,
+       "e": 48.826
+      },
+      {
+       "w": "mon",
+       "s": 48.826,
+       "e": 48.986
+      },
+      {
+       "w": "petit.",
+       "s": 48.986,
+       "e": 49.486
+      }
+     ]
+    }
+   ],
+   "par": "mamie",
+   "end": 49.733
+  },
+  {
+   "id": "mamie2",
+   "start": 49.733,
+   "sentences": [
+    {
+     "text": "Elle a tenu vingt minutes.",
+     "spoken": "Elle a tenu vingt minutes.",
+     "start": 49.733,
+     "end": 51.253,
+     "words": [
+      {
+       "w": "Elle",
+       "s": 49.733,
+       "e": 49.973
+      },
+      {
+       "w": "a",
+       "s": 49.973,
+       "e": 50.053
+      },
+      {
+       "w": "tenu",
+       "s": 50.053,
+       "e": 50.453
+      },
+      {
+       "w": "vingt",
+       "s": 50.453,
+       "e": 50.773
+      },
+      {
+       "w": "minutes.",
+       "s": 50.773,
+       "e": 51.253
+      }
+     ]
+    },
+    {
+     "text": "Puis elle a cligné.",
+     "spoken": "Puis elle a cligné.",
+     "start": 51.253,
+     "end": 52.313,
+     "words": [
+      {
+       "w": "Puis",
+       "s": 51.253,
+       "e": 51.573
+      },
+      {
+       "w": "elle",
+       "s": 51.573,
+       "e": 51.733
+      },
+      {
+       "w": "a",
+       "s": 51.733,
+       "e": 51.813
+      },
+      {
+       "w": "cligné.",
+       "s": 51.813,
+       "e": 52.313
+      }
+     ]
+    }
+   ],
+   "end": 53.437
+  },
+  {
+   "id": "pigeon",
+   "start": 53.437,
+   "sentences": [
+    {
+     "text": "Même le pigeon.",
+     "spoken": "Même le pigeon.",
+     "start": 53.437,
+     "end": 54.257,
+     "words": [
+      {
+       "w": "Même",
+       "s": 53.437,
+       "e": 53.597
+      },
+      {
+       "w": "le",
+       "s": 53.597,
+       "e": 53.757
+      },
+      {
+       "w": "pigeon.",
+       "s": 53.757,
+       "e": 54.257
+      }
+     ]
+    }
+   ],
+   "end": 54.441
+  },
+  {
+   "id": "p1",
+   "start": 54.441,
+   "sentences": [
+    {
+     "text": "huss huss",
+     "spoken": "huss huss",
+     "start": 54.441,
+     "end": 56.169,
+     "words": [
+      {
+       "w": "huss",
+       "s": 54.441,
+       "e": 55.669
+      },
+      {
+       "w": "huss",
+       "s": 55.669,
+       "e": 56.169
+      }
+     ]
+    }
+   ],
+   "end": 57.758
+  },
+  {
+   "id": "tom",
+   "start": 57.758,
+   "sentences": [
+    {
+     "text": "Vingt-trois heures quarante-cinq.",
+     "spoken": "Vingt-trois heures quarante-cinq.",
+     "start": 57.758,
+     "end": 59.678,
+     "words": [
+      {
+       "w": "Vingt-trois",
+       "s": 57.758,
+       "e": 58.478
+      },
+      {
+       "w": "heures",
+       "s": 58.478,
+       "e": 58.878
+      },
+      {
+       "w": "quarante-cinq.",
+       "s": 58.878,
+       "e": 59.678
+      }
+     ]
+    },
+    {
+     "text": "Il ne reste que Tom.",
+     "spoken": "Il ne reste que Tom.",
+     "start": 59.678,
+     "end": 60.985,
+     "words": [
+      {
+       "w": "Il",
+       "s": 59.678,
+       "e": 59.918
+      },
+      {
+       "w": "ne",
+       "s": 59.918,
+       "e": 60.078
+      },
+      {
+       "w": "reste",
+       "s": 60.078,
+       "e": 60.398
+      },
+      {
+       "w": "que",
+       "s": 60.398,
+       "e": 60.638
+      },
+      {
+       "w": "Tom.",
+       "s": 60.638,
+       "e": 60.985
+      }
+     ]
+    }
+   ],
+   "end": 61.145
+  },
+  {
+   "id": "t1",
+   "start": 61.145,
+   "sentences": [
+    {
+     "text": "Je me cache quinze minutes, et je crie à minuit.",
+     "spoken": "Je me cache quinze minutes, et je crie à minuit.",
+     "start": 61.145,
+     "end": 63.625,
+     "words": [
+      {
+       "w": "Je",
+       "s": 61.145,
+       "e": 61.305
+      },
+      {
+       "w": "me",
+       "s": 61.305,
+       "e": 61.465
+      },
+      {
+       "w": "cache",
+       "s": 61.465,
+       "e": 61.785
+      },
+      {
+       "w": "quinze",
+       "s": 61.785,
+       "e": 62.025
+      },
+      {
+       "w": "minutes,",
+       "s": 62.025,
+       "e": 62.345
+      },
+      {
+       "w": "et",
+       "s": 62.345,
+       "e": 62.425
+      },
+      {
+       "w": "je",
+       "s": 62.425,
+       "e": 62.585
+      },
+      {
+       "w": "crie",
+       "s": 62.585,
+       "e": 62.825
+      },
+      {
+       "w": "à",
+       "s": 62.825,
+       "e": 62.905
+      },
+      {
+       "w": "minuit.",
+       "s": 62.905,
+       "e": 63.625
+      }
+     ]
+    },
+    {
+     "text": "Facile.",
+     "spoken": "Facile.",
+     "start": 63.625,
+     "end": 64.125,
+     "words": [
+      {
+       "w": "Facile.",
+       "s": 63.625,
+       "e": 64.125
+      }
+     ]
+    }
+   ],
+   "par": "tom",
+   "end": 64.428
+  },
+  {
+   "id": "cache1",
+   "start": 64.428,
+   "sentences": [
+    {
+     "text": "Cachette numéro un : le bonhomme de neige.",
+     "spoken": "Cachette numéro un : le bonhomme de neige.",
+     "start": 64.428,
+     "end": 66.445,
+     "words": [
+      {
+       "w": "Cachette",
+       "s": 64.428,
+       "e": 64.828
+      },
+      {
+       "w": "numéro",
+       "s": 64.828,
+       "e": 65.148
+      },
+      {
+       "w": "un:",
+       "s": 65.148,
+       "e": 65.388
+      },
+      {
+       "w": "le",
+       "s": 65.388,
+       "e": 65.468
+      },
+      {
+       "w": "bonhomme",
+       "s": 65.468,
+       "e": 65.868
+      },
+      {
+       "w": "de",
+       "s": 65.868,
+       "e": 65.948
+      },
+      {
+       "w": "neige.",
+       "s": 65.948,
+       "e": 66.445
+      }
+     ]
+    }
+   ],
+   "end": 66.606
+  },
+  {
+   "id": "d2",
+   "start": 66.606,
+   "sentences": [
+    {
+     "text": "Tiens.",
+     "spoken": "Tiens.",
+     "start": 67.156,
+     "end": 67.406,
+     "words": [
+      {
+       "w": "Tiens.",
+       "s": 67.156,
+       "e": 67.406
+      }
+     ]
+    },
+    {
+     "text": "Un bonhomme de neige...",
+     "spoken": "Un bonhomme de neige...",
+     "start": 67.406,
+     "end": 68.846,
+     "words": [
+      {
+       "w": "Un",
+       "s": 67.406,
+       "e": 67.566
+      },
+      {
+       "w": "bonhomme",
+       "s": 67.566,
+       "e": 68.046
+      },
+      {
+       "w": "de",
+       "s": 68.046,
+       "e": 68.286
+      },
+      {
+       "w": "neige...",
+       "s": 68.286,
+       "e": 68.846
+      }
+     ]
+    },
+    {
+     "text": "avec des baskets ?",
+     "spoken": "avec des baskets ?",
+     "start": 68.846,
+     "end": 69.666,
+     "words": [
+      {
+       "w": "avec",
+       "s": 68.846,
+       "e": 69.029
+      },
+      {
+       "w": "des",
+       "s": 69.029,
+       "e": 69.166
+      },
+      {
+       "w": "baskets?",
+       "s": 69.166,
+       "e": 69.666
+      }
+     ]
+    }
+   ],
+   "par": "dragon",
+   "end": 70.053
+  },
+  {
+   "id": "t2",
+   "start": 70.053,
+   "sentences": [
+    {
+     "text": "C'est la mode.",
+     "spoken": "C'est la mode.",
+     "start": 70.053,
+     "end": 70.669,
+     "words": [
+      {
+       "w": "C'est",
+       "s": 70.053,
+       "e": 70.213
+      },
+      {
+       "w": "la",
+       "s": 70.213,
+       "e": 70.293
+      },
+      {
+       "w": "mode.",
+       "s": 70.293,
+       "e": 70.669
+      }
+     ]
+    }
+   ],
+   "par": "tom",
+   "end": 70.829
+  },
+  {
+   "id": "d3",
+   "start": 70.829,
+   "sentences": [
+    {
+     "text": "Ah.",
+     "spoken": "Ah.",
+     "start": 70.829,
+     "end": 70.978,
+     "words": [
+      {
+       "w": "Ah.",
+       "s": 70.829,
+       "e": 70.978
+      }
+     ]
+    },
+    {
+     "text": "D'accord.",
+     "spoken": "D'accord.",
+     "start": 70.978,
+     "end": 71.478,
+     "words": [
+      {
+       "w": "D'accord.",
+       "s": 70.978,
+       "e": 71.478
+      }
+     ]
+    }
+   ],
+   "par": "dragon",
+   "end": 72.158
+  },
+  {
+   "id": "cache2",
+   "start": 72.158,
+   "sentences": [
+    {
+     "text": "Cachette numéro deux : le vieux frigo.",
+     "spoken": "Cachette numéro deux : le vieux frigo.",
+     "start": 72.158,
+     "end": 74.098,
+     "words": [
+      {
+       "w": "Cachette",
+       "s": 72.158,
+       "e": 72.638
+      },
+      {
+       "w": "numéro",
+       "s": 72.638,
+       "e": 72.958
+      },
+      {
+       "w": "deux:",
+       "s": 72.958,
+       "e": 73.278
+      },
+      {
+       "w": "le",
+       "s": 73.278,
+       "e": 73.358
+      },
+      {
+       "w": "vieux",
+       "s": 73.358,
+       "e": 73.598
+      },
+      {
+       "w": "frigo.",
+       "s": 73.598,
+       "e": 74.098
+      }
+     ]
+    }
+   ],
+   "end": 74.387
+  },
+  {
+   "id": "f1",
+   "start": 74.387,
+   "sentences": [
+    {
+     "text": "huss huss huss",
+     "spoken": "huss huss huss",
+     "start": 74.387,
+     "end": 77.19,
+     "words": [
+      {
+       "w": "huss",
+       "s": 74.387,
+       "e": 75.539
+      },
+      {
+       "w": "huss",
+       "s": 75.539,
+       "e": 76.69
+      },
+      {
+       "w": "huss",
+       "s": 76.69,
+       "e": 77.19
+      }
+     ]
+    }
+   ],
+   "end": 78.002
+  },
+  {
+   "id": "t3",
+   "start": 78.002,
+   "sentences": [
+    {
+     "text": "Sérieux ?!",
+     "spoken": "Sérieux ?!",
+     "start": 78.002,
+     "end": 78.502,
+     "words": [
+      {
+       "w": "Sérieux?!",
+       "s": 78.002,
+       "e": 78.502
+      }
+     ]
+    }
+   ],
+   "par": "tom",
+   "end": 79.048
+  },
+  {
+   "id": "cache3",
+   "start": 79.048,
+   "sentences": [
+    {
+     "text": "Cachette numéro trois : le sapin.",
+     "spoken": "Cachette numéro trois : le sapin.",
+     "start": 79.048,
+     "end": 81.208,
+     "words": [
+      {
+       "w": "Cachette",
+       "s": 79.048,
+       "e": 79.528
+      },
+      {
+       "w": "numéro",
+       "s": 79.528,
+       "e": 79.928
+      },
+      {
+       "w": "trois:",
+       "s": 79.928,
+       "e": 80.328
+      },
+      {
+       "w": "le",
+       "s": 80.328,
+       "e": 80.568
+      },
+      {
+       "w": "sapin.",
+       "s": 80.568,
+       "e": 81.208
+      }
+     ]
+    },
+    {
+     "text": "Tom ne respire plus.",
+     "spoken": "Tom ne respire plus.",
+     "start": 81.208,
+     "end": 82.532,
+     "words": [
+      {
+       "w": "Tom",
+       "s": 81.208,
+       "e": 81.608
+      },
+      {
+       "w": "ne",
+       "s": 81.608,
+       "e": 81.768
+      },
+      {
+       "w": "respire",
+       "s": 81.768,
+       "e": 82.168
+      },
+      {
+       "w": "plus.",
+       "s": 82.168,
+       "e": 82.532
+      }
+     ]
+    }
+   ],
+   "end": 82.692
+  },
+  {
+   "id": "d4",
+   "start": 82.692,
+   "sentences": [
+    {
+     "text": "Ça sent...",
+     "spoken": "Ça sent...",
+     "start": 83.082,
+     "end": 83.332,
+     "words": [
+      {
+       "w": "Ça",
+       "s": 83.082,
+       "e": 83.165
+      },
+      {
+       "w": "sent...",
+       "s": 83.165,
+       "e": 83.332
+      }
+     ]
+    },
+    {
+     "text": "le petit garçon.",
+     "spoken": "le petit garçon.",
+     "start": 83.332,
+     "end": 84.312,
+     "words": [
+      {
+       "w": "le",
+       "s": 83.332,
+       "e": 83.492
+      },
+      {
+       "w": "petit",
+       "s": 83.492,
+       "e": 83.812
+      },
+      {
+       "w": "garçon.",
+       "s": 83.812,
+       "e": 84.312
+      }
+     ]
+    }
+   ],
+   "par": "dragon",
+   "end": 84.544
+  },
+  {
+   "id": "t4",
+   "start": 84.544,
+   "sentences": [
+    {
+     "text": "Ça sent le sapin.",
+     "spoken": "Ça sent le sapin.",
+     "start": 84.544,
+     "end": 85.368,
+     "words": [
+      {
+       "w": "Ça",
+       "s": 84.544,
+       "e": 84.704
+      },
+      {
+       "w": "sent",
+       "s": 84.704,
+       "e": 84.864
+      },
+      {
+       "w": "le",
+       "s": 84.864,
+       "e": 84.944
+      },
+      {
+       "w": "sapin.",
+       "s": 84.944,
+       "e": 85.368
+      }
+     ]
+    }
+   ],
+   "par": "tom",
+   "end": 85.528
+  },
+  {
+   "id": "d5",
+   "start": 85.528,
+   "sentences": [
+    {
+     "text": "Ah oui.",
+     "spoken": "Ah oui.",
+     "start": 85.528,
+     "end": 86.088,
+     "words": [
+      {
+       "w": "Ah",
+       "s": 85.528,
+       "e": 85.768
+      },
+      {
+       "w": "oui.",
+       "s": 85.768,
+       "e": 86.088
+      }
+     ]
+    },
+    {
+     "text": "Ça sent le sapin.",
+     "spoken": "Ça sent le sapin.",
+     "start": 86.088,
+     "end": 87.122,
+     "words": [
+      {
+       "w": "Ça",
+       "s": 86.088,
+       "e": 86.248
+      },
+      {
+       "w": "sent",
+       "s": 86.248,
+       "e": 86.568
+      },
+      {
+       "w": "le",
+       "s": 86.568,
+       "e": 86.648
+      },
+      {
+       "w": "sapin.",
+       "s": 86.648,
+       "e": 87.122
+      }
+     ]
+    }
+   ],
+   "par": "dragon",
+   "end": 87.682
+  },
+  {
+   "id": "compte",
+   "start": 87.682,
+   "sentences": [
+    {
+     "text": "Minuit moins dix secondes.",
+     "spoken": "Minuit moins dix secondes.",
+     "start": 87.682,
+     "end": 89.057,
+     "words": [
+      {
+       "w": "Minuit",
+       "s": 87.682,
+       "e": 88.082
+      },
+      {
+       "w": "moins",
+       "s": 88.082,
+       "e": 88.382
+      },
+      {
+       "w": "dix",
+       "s": 88.382,
+       "e": 88.562
+      },
+      {
+       "w": "secondes.",
+       "s": 88.562,
+       "e": 89.057
+      }
+     ]
+    }
+   ],
+   "end": 89.216
+  },
+  {
+   "id": "d6",
+   "start": 89.216,
+   "sentences": [
+    {
+     "text": "Je t'ai trouvé !",
+     "spoken": "Je t'ai trouvé !",
+     "start": 89.216,
+     "end": 90.062,
+     "words": [
+      {
+       "w": "Je",
+       "s": 89.216,
+       "e": 89.376
+      },
+      {
+       "w": "t'ai",
+       "s": 89.376,
+       "e": 89.616
+      },
+      {
+       "w": "trouvé!",
+       "s": 89.616,
+       "e": 90.062
+      }
+     ]
+    }
+   ],
+   "par": "dragon",
+   "end": 90.222
+  },
+  {
+   "id": "t5",
+   "start": 90.222,
+   "sentences": [
+    {
+     "text": "Attends !",
+     "spoken": "Attends !",
+     "start": 90.692,
+     "end": 90.942,
+     "words": [
+      {
+       "w": "Attends!",
+       "s": 90.692,
+       "e": 90.942
+      }
+     ]
+    },
+    {
+     "text": "T'as un truc entre les dents.",
+     "spoken": "T'as un truc entre les dents.",
+     "start": 90.942,
+     "end": 92.366,
+     "words": [
+      {
+       "w": "T'as",
+       "s": 90.942,
+       "e": 91.342
+      },
+      {
+       "w": "un",
+       "s": 91.342,
+       "e": 91.422
+      },
+      {
+       "w": "truc",
+       "s": 91.422,
+       "e": 91.662
+      },
+      {
+       "w": "entre",
+       "s": 91.662,
+       "e": 91.822
+      },
+      {
+       "w": "les",
+       "s": 91.822,
+       "e": 91.982
+      },
+      {
+       "w": "dents.",
+       "s": 91.982,
+       "e": 92.366
+      }
+     ]
+    }
+   ],
+   "par": "tom",
+   "end": 92.527
+  },
+  {
+   "id": "d7",
+   "start": 92.527,
+   "sentences": [
+    {
+     "text": "Où ça ?",
+     "spoken": "Où ça ?",
+     "start": 92.527,
+     "end": 93.045,
+     "words": [
+      {
+       "w": "Où",
+       "s": 92.527,
+       "e": 92.786
+      },
+      {
+       "w": "ça?",
+       "s": 92.786,
+       "e": 93.045
+      }
+     ]
+    }
+   ],
+   "par": "dragon",
+   "end": 94.204
+  },
+  {
+   "id": "d8",
+   "start": 94.204,
+   "sentences": [
+    {
+     "text": "Il n'y a rien du tout !",
+     "spoken": "Il n'y a rien du tout !",
+     "start": 94.204,
+     "end": 95.452,
+     "words": [
+      {
+       "w": "Il",
+       "s": 94.204,
+       "e": 94.364
+      },
+      {
+       "w": "n'y",
+       "s": 94.364,
+       "e": 94.524
+      },
+      {
+       "w": "a",
+       "s": 94.524,
+       "e": 94.604
+      },
+      {
+       "w": "rien",
+       "s": 94.604,
+       "e": 94.844
+      },
+      {
+       "w": "du",
+       "s": 94.844,
+       "e": 95.004
+      },
+      {
+       "w": "tout!",
+       "s": 95.004,
+       "e": 95.452
+      }
+     ]
+    }
+   ],
+   "par": "dragon",
+   "end": 96.213
+  },
+  {
+   "id": "final",
+   "start": 96.213,
+   "sentences": [
+    {
+     "text": "Trois.",
+     "spoken": "Trois.",
+     "start": 96.213,
+     "end": 96.579,
+     "words": [
+      {
+       "w": "Trois.",
+       "s": 96.213,
+       "e": 96.579
+      }
+     ]
+    },
+    {
+     "text": "Deux.",
+     "spoken": "Deux.",
+     "start": 97.029,
+     "end": 97.321,
+     "words": [
+      {
+       "w": "Deux.",
+       "s": 97.029,
+       "e": 97.321
+      }
+     ]
+    },
+    {
+     "text": "Un.",
+     "spoken": "Un.",
+     "start": 97.771,
+     "end": 97.917,
+     "words": [
+      {
+       "w": "Un.",
+       "s": 97.771,
+       "e": 97.917
+      }
+     ]
+    }
+   ],
+   "end": 98.077
+  },
+  {
+   "id": "s9",
+   "start": 98.077,
+   "sentences": [
+    {
+     "text": "HUSS HUSS HUSS !",
+     "spoken": "HUSS HUSS HUSS !",
+     "start": 98.077,
+     "end": 100.082,
+     "words": [
+      {
+       "w": "HUSS",
+       "s": 98.077,
+       "e": 98.829
+      },
+      {
+       "w": "HUSS",
+       "s": 98.829,
+       "e": 99.582
+      },
+      {
+       "w": "HUSS!",
+       "s": 99.582,
+       "e": 100.082
+      }
+     ]
+    }
+   ],
+   "end": 100.894
+  },
+  {
+   "id": "minuit",
+   "start": 100.894,
+   "sentences": [
+    {
+     "text": "Minuit.",
+     "spoken": "Minuit.",
+     "start": 100.894,
+     "end": 101.374,
+     "words": [
+      {
+       "w": "Minuit.",
+       "s": 100.894,
+       "e": 101.374
+      }
+     ]
+    },
+    {
+     "text": "L'année a changé.",
+     "spoken": "L'année a changé.",
+     "start": 101.374,
+     "end": 102.213,
+     "words": [
+      {
+       "w": "L'année",
+       "s": 101.374,
+       "e": 101.694
+      },
+      {
+       "w": "a",
+       "s": 101.694,
+       "e": 101.774
+      },
+      {
+       "w": "changé.",
+       "s": 101.774,
+       "e": 102.213
+      }
+     ]
+    }
+   ],
+   "end": 102.374
+  },
+  {
+   "id": "retour",
+   "start": 102.374,
+   "sentences": [
+    {
+     "text": "Et tous les trous ont recraché les habitants.",
+     "spoken": "Et tous les trous ont recraché les habitants.",
+     "start": 102.374,
+     "end": 104.548,
+     "words": [
+      {
+       "w": "Et",
+       "s": 102.374,
+       "e": 102.534
+      },
+      {
+       "w": "tous",
+       "s": 102.534,
+       "e": 102.694
+      },
+      {
+       "w": "les",
+       "s": 102.694,
+       "e": 102.774
+      },
+      {
+       "w": "trous",
+       "s": 102.774,
+       "e": 103.174
+      },
+      {
+       "w": "ont",
+       "s": 103.174,
+       "e": 103.334
+      },
+      {
+       "w": "recraché",
+       "s": 103.334,
+       "e": 103.974
+      },
+      {
+       "w": "les",
+       "s": 103.974,
+       "e": 104.054
+      },
+      {
+       "w": "habitants.",
+       "s": 104.054,
+       "e": 104.548
+      }
+     ]
+    }
+   ],
+   "end": 105.008
+  },
+  {
+   "id": "c1",
+   "start": 105.008,
+   "sentences": [
+    {
+     "text": "huss huss huss !",
+     "spoken": "huss huss huss !",
+     "start": 105.008,
+     "end": 107.635,
+     "words": [
+      {
+       "w": "huss",
+       "s": 105.008,
+       "e": 106.072
+      },
+      {
+       "w": "huss",
+       "s": 106.072,
+       "e": 107.135
+      },
+      {
+       "w": "huss!",
+       "s": 107.135,
+       "e": 107.635
+      }
+     ]
+    }
+   ],
+   "end": 108.359
+  },
+  {
+   "id": "d9",
+   "start": 108.359,
+   "sentences": [
+    {
+     "text": "Non...",
+     "spoken": "Non...",
+     "start": 108.359,
+     "end": 108.919,
+     "words": [
+      {
+       "w": "Non...",
+       "s": 108.359,
+       "e": 108.919
+      }
+     ]
+    },
+    {
+     "text": "La salle de sport...",
+     "spoken": "La salle de sport...",
+     "start": 108.919,
+     "end": 110.052,
+     "words": [
+      {
+       "w": "La",
+       "s": 108.919,
+       "e": 109.159
+      },
+      {
+       "w": "salle",
+       "s": 109.159,
+       "e": 109.479
+      },
+      {
+       "w": "de",
+       "s": 109.479,
+       "e": 109.639
+      },
+      {
+       "w": "sport...",
+       "s": 109.639,
+       "e": 110.052
+      }
+     ]
+    }
+   ],
+   "par": "dragon",
+   "end": 110.612
+  },
+  {
+   "id": "fin",
+   "start": 110.612,
+   "sentences": [
+    {
+     "text": "Le premier janvier, la salle de sport avait un nouveau client.",
+     "spoken": "Le premier janvier, la salle de sport avait un nouveau client.",
+     "start": 110.612,
+     "end": 114.312,
+     "words": [
+      {
+       "w": "Le",
+       "s": 110.612,
+       "e": 110.754
+      },
+      {
+       "w": "premier",
+       "s": 110.754,
+       "e": 111.252
+      },
+      {
+       "w": "janvier,",
+       "s": 111.252,
+       "e": 111.972
+      },
+      {
+       "w": "la",
+       "s": 111.972,
+       "e": 112.212
+      },
+      {
+       "w": "salle",
+       "s": 112.212,
+       "e": 112.452
+      },
+      {
+       "w": "de",
+       "s": 112.452,
+       "e": 112.692
+      },
+      {
+       "w": "sport",
+       "s": 112.692,
+       "e": 113.172
+      },
+      {
+       "w": "avait",
+       "s": 113.172,
+       "e": 113.492
+      },
+      {
+       "w": "un",
+       "s": 113.492,
+       "e": 113.572
+      },
+      {
+       "w": "nouveau",
+       "s": 113.572,
+       "e": 113.812
+      },
+      {
+       "w": "client.",
+       "s": 113.812,
+       "e": 114.312
+      }
+     ]
+    }
+   ],
+   "end": 114.54
+  },
+  {
+   "id": "w1",
+   "start": 114.54,
+   "sentences": [
+    {
+     "text": "huss huss huss",
+     "spoken": "huss huss huss",
+     "start": 114.54,
+     "end": 116.698,
+     "words": [
+      {
+       "w": "huss",
+       "s": 114.54,
+       "e": 115.369
+      },
+      {
+       "w": "huss",
+       "s": 115.369,
+       "e": 116.198
+      },
+      {
+       "w": "huss",
+       "s": 116.198,
+       "e": 116.698
+      }
+     ]
+    }
+   ],
+   "end": 117.187
+  },
+  {
+   "id": "t6",
+   "start": 117.187,
+   "sentences": [
+    {
+     "text": "Bonne année, dragon !",
+     "spoken": "Bonne année, dragon !",
+     "start": 117.187,
+     "end": 118.14,
+     "words": [
+      {
+       "w": "Bonne",
+       "s": 117.187,
+       "e": 117.427
+      },
+      {
+       "w": "année,",
+       "s": 117.427,
+       "e": 117.667
+      },
+      {
+       "w": "dragon!",
+       "s": 117.667,
+       "e": 118.14
+      }
+     ]
+    }
+   ],
+   "par": "tom",
+   "end": 120.5
+  }
+ ]
+}

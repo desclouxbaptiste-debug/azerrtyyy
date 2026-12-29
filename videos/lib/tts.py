@@ -94,7 +94,7 @@ else:
 
 # ---- dialogue voices: a segment with "par": "<name>" is read by cfg["voix"][name] instead of the narrator, e.g.
 #   "voix": {"siwis": {"engine": "piper", "voice": "fr_FR-siwis-medium"}, "pierre": {"engine": "piper", "voice": "fr_FR-upmc-medium", "sid": 1},
-#            "jules": {"engine": "supertonic", "sid": 8}}
+#            "jules": {"engine": "supertonic", "sid": 8, "semitones": -4}}   ("semitones": pitch shift, duration kept)
 # Every voice is resampled to the narrator's rate.
 def resample(x, sr_in):
     if sr_in == SR or not len(x):
@@ -123,7 +123,7 @@ def voice_synth(name):
             g = sherpa_onnx.GenerationConfig()
             g.sid, g.num_steps, g.speed = vc.get("sid", 5), vc.get("steps", 8), speed * vc.get("tempo", 1.0)
             g.extra["lang"] = "fr"
-            return resample(np.array(tts.generate(text, g).samples, dtype=np.float32), tts.sample_rate)
+            return pitch_shift(resample(np.array(tts.generate(text, g).samples, dtype=np.float32), tts.sample_rate), vc.get("semitones", 0))
     else:
         d = f"{models}/vits-piper-{vc['voice']}"
         sr = json.load(open(f"{d}/{vc['voice']}.onnx.json"))["audio"]["sample_rate"]

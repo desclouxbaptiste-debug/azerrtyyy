@@ -1,0 +1,272 @@
+{
+ "engine": "supertonic",
+ "sid": 5,
+ "steps": 16,
+ "speed": 1.0,
+ "chunk": "segment",
+ "best_of": 4,
+ "lead": 0.4,
+ "gap_segment": 0.16,
+ "moods": {
+  "reveal_tempo": 1.0,
+  "slow_tempo": 1.0,
+  "whisper_tempo": 1.0,
+  "long_pause": 1.2,
+  "reveal_pause": 0.5
+ },
+ "post": {
+  "semitones": 0,
+  "warmth": 1.2,
+  "presence": 1.0,
+  "threshold": 0.15,
+  "ratio": 2.0,
+  "makeup": 1.05
+ },
+ "voix": {
+  "tom": {
+   "engine": "supertonic",
+   "sid": 6,
+   "steps": 16,
+   "tempo": 1.05,
+   "semitones": 1.5
+  },
+  "dragon": {
+   "engine": "supertonic",
+   "sid": 8,
+   "steps": 16,
+   "tempo": 0.86,
+   "semitones": -5
+  },
+  "mamie": {
+   "engine": "supertonic",
+   "sid": 4,
+   "steps": 16,
+   "tempo": 0.9
+  },
+  "boulanger": {
+   "engine": "supertonic",
+   "sid": 9,
+   "steps": 16,
+   "tempo": 1.0
+  }
+ },
+ "segments": [
+  {
+   "id": "intro",
+   "text": "Voici {Tchikibrland|Tchikibrelande}. Un village où il ne se passe jamais rien."
+  },
+  {
+   "id": "regle",
+   "text": "Sauf le trente et un décembre. À minuit pile, ici, on ne dit pas bonne année. On crie..."
+  },
+  {
+   "id": "c0",
+   "text": "huss huss huss !",
+   "fichier": "huss/c0.wav"
+  },
+  {
+   "id": "regle2",
+   "text": "Et l'année change. Pas de huss, pas de nouvelle année."
+  },
+  {
+   "id": "dragon",
+   "text": "Le problème... c'est lui. Le dragon de la montagne."
+  },
+  {
+   "id": "d0",
+   "text": "Bonsoir.",
+   "par": "dragon",
+   "apres": 0.3
+  },
+  {
+   "id": "attaque",
+   "text": "Chaque année, il veut faire disparaître les habitants avant minuit. Il te regarde dans les yeux. Longtemps."
+  },
+  {
+   "id": "trou",
+   "text": "Un trou s'ouvre sous tes pieds. Direct au deux janvier."
+  },
+  {
+   "id": "pourquoi",
+   "text": "Pourquoi ? Sa bonne résolution pour l'année prochaine : la salle de sport."
+  },
+  {
+   "id": "d1",
+   "text": "Pas de nouvelle année, pas de salle de sport. C'est logique.",
+   "par": "dragon"
+  },
+  {
+   "id": "heure",
+   "text": "Vingt-trois heures. Le dragon descend au village."
+  },
+  {
+   "id": "boulanger",
+   "text": "Premier : le boulanger."
+  },
+  {
+   "id": "b1",
+   "text": "Euh... vous voulez une baguette ?",
+   "par": "boulanger",
+   "apres": 0.9
+  },
+  {
+   "id": "mamie",
+   "text": "Mamie Josette."
+  },
+  {
+   "id": "m1",
+   "text": "Moi, je ne cligne jamais des yeux, mon petit.",
+   "par": "mamie"
+  },
+  {
+   "id": "mamie2",
+   "text": "Elle a tenu vingt minutes. Puis elle a cligné.",
+   "apres": 0.8
+  },
+  {
+   "id": "pigeon",
+   "text": "Même le pigeon."
+  },
+  {
+   "id": "p1",
+   "text": "huss huss",
+   "fichier": "huss/p1.wav",
+   "apres": 0.7
+  },
+  {
+   "id": "tom",
+   "text": "Vingt-trois heures quarante-cinq. Il ne reste que Tom."
+  },
+  {
+   "id": "t1",
+   "text": "Je me cache quinze minutes, et je crie à minuit. Facile.",
+   "par": "tom"
+  },
+  {
+   "id": "cache1",
+   "text": "Cachette numéro un : le bonhomme de neige."
+  },
+  {
+   "id": "d2",
+   "text": "Tiens. Un bonhomme de neige... avec des baskets ?",
+   "par": "dragon"
+  },
+  {
+   "id": "t2",
+   "text": "C'est la mode.",
+   "par": "tom"
+  },
+  {
+   "id": "d3",
+   "text": "Ah. D'accord.",
+   "par": "dragon",
+   "apres": 0.5
+  },
+  {
+   "id": "cache2",
+   "text": "Cachette numéro deux : le vieux frigo."
+  },
+  {
+   "id": "f1",
+   "text": "huss huss huss",
+   "fichier": "huss/f1.wav"
+  },
+  {
+   "id": "t3",
+   "text": "Sérieux ?!",
+   "par": "tom",
+   "apres": 0.3
+  },
+  {
+   "id": "cache3",
+   "text": "Cachette numéro trois : le sapin. Tom ne respire plus."
+  },
+  {
+   "id": "d4",
+   "text": "Ça sent... le petit garçon.",
+   "par": "dragon"
+  },
+  {
+   "id": "t4",
+   "text": "Ça sent le sapin.",
+   "par": "tom"
+  },
+  {
+   "id": "d5",
+   "text": "Ah oui. Ça sent le sapin.",
+   "par": "dragon",
+   "apres": 0.4
+  },
+  {
+   "id": "compte",
+   "text": "Minuit moins dix secondes."
+  },
+  {
+   "id": "d6",
+   "text": "Je t'ai trouvé !",
+   "par": "dragon"
+  },
+  {
+   "id": "t5",
+   "text": "Attends ! T'as un truc entre les dents.",
+   "par": "tom"
+  },
+  {
+   "id": "d7",
+   "text": "Où ça ?",
+   "par": "dragon",
+   "apres": 1.0
+  },
+  {
+   "id": "d8",
+   "text": "Il n'y a rien du tout !",
+   "par": "dragon",
+   "apres": 0.6
+  },
+  {
+   "id": "final",
+   "text": "Trois. <p>Deux. <p>Un."
+  },
+  {
+   "id": "s9",
+   "text": "HUSS HUSS HUSS !",
+   "fichier": "huss/s9.wav",
+   "apres": 0.4
+  },
+  {
+   "id": "minuit",
+   "text": "Minuit. L'année a changé."
+  },
+  {
+   "id": "retour",
+   "text": "Et tous les trous ont recraché les habitants.",
+   "apres": 0.3
+  },
+  {
+   "id": "c1",
+   "text": "huss huss huss !",
+   "fichier": "huss/c1.wav"
+  },
+  {
+   "id": "d9",
+   "text": "Non... La salle de sport...",
+   "par": "dragon",
+   "apres": 0.4
+  },
+  {
+   "id": "fin",
+   "text": "Le premier janvier, la salle de sport avait un nouveau client."
+  },
+  {
+   "id": "w1",
+   "text": "huss huss huss",
+   "fichier": "huss/w1.wav"
+  },
+  {
+   "id": "t6",
+   "text": "Bonne année, dragon !",
+   "par": "tom",
+   "apres": 2.2
+  }
+ ]
+}
