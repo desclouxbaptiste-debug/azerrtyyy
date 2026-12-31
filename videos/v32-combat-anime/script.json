@@ -1,0 +1,15 @@
+{
+  "engine": "piper", "voice": "fr_FR-tom-medium", "noise": 0.8, "noise_w": 0.8, "speed": 1.1, "chunk": "segment", "best_of": 8, "lead": 0.55, "gap_segment": 0.3,
+  "moods": { "reveal_tempo": 1.0, "slow_tempo": 1.0, "whisper_tempo": 1.0, "long_pause": 1.2, "reveal_pause": 0.5 },
+  "post": { "semitones": 0, "warmth": 1.5, "presence": 2.0, "threshold": 0.15, "ratio": 2.0, "makeup": 1.05 },
+  "voix": {
+    "heros": { "engine": "piper", "voice": "fr_FR-tom-medium", "noise": 0.85, "tempo": 1.05 },
+    "mechant": { "engine": "piper", "voice": "fr_FR-upmc-medium", "sid": 1, "noise": 0.8, "tempo": 1.0 }
+  },
+  "segments": [
+    { "id": "m1", "par": "mechant", "text": "Ha, ha, ha, ha ! Ce village est à moi !", "jeu": [{ "etendue": 1.7, "hauteur": -2, "tremble": 1.4, "tremble_hz": 7, "debit": 0.85, "formants": 0.84, "fin": -3 }, { "etendue": 1.8, "hauteur": -4, "formants": 0.84, "fin": -4 }] },
+    { "id": "h1", "par": "heros", "text": "Pas tant que je suis debout !", "jeu": { "etendue": 1.9, "hauteur": 1.5, "monte": 3 } },
+    { "id": "h2", "par": "heros", "text": "Frappe d'azur !", "jeu": { "etendue": 1.8, "hauteur": 5, "monte": 3, "debit": 0.85, "force": 1.15 } },
+    { "id": "m2", "par": "mechant", "text": "Non ! Impossible !", "pause": 0.12, "jeu": { "etendue": 1.8, "hauteur": -1, "formants": 0.84, "fin": -3 } }
+  ]
+}
