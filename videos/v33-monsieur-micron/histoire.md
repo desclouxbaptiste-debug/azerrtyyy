@@ -1,0 +1,15 @@
+# Monsieur Micron veut être maire (≈ 1 min 30)
+
+Personnage inventé, 12 cm de haut. Voix (ElevenLabs, eleven_v4) :
+narrateur Pierre tNzBzSLJ9eF9PpvcnIms ; Micron Gustave hVuyNYwcPvLM72slAVa0 ; Mamie Josette Grandma Clo EMuO6fFLrXKOryHzij6K ;
+présentateur Arnaud C4TrIysi6hK6vchin9Os ; boulanger Grégoire 6tFn0TWkv3WjwG4KPmEk ; Tom Zak xU6On3LjUXqeTQyn96xT.
+Sons : sons/projet.mp3 (« Parce que c'est notre projet ! », le mégaphone) ; sons/nua.mp3 (le cri de la poule).
+
+1. Aucune musique, juste le vent. Micron, 12 cm, veut devenir maire. Personne ne le voit, le boulanger manque de lui marcher dessus.
+2. Toujours rien. Sa rivale : Bernadette, une poule, maire depuis douze ans. « Elle n'a jamais rien promis. Donc elle n'a jamais menti. »
+3. Il trouve un mégaphone qui ne sait dire qu'une phrase : PROJET. Première musique, épique. Tout le village se retourne.
+4. Campagne, musique joyeuse. Prix du pain ? PROJET. Le wifi ? PROJET. « Il a raison ! » « J'ai deux barres ! »
+5. Débat télé, musique de duel. Le bilan de la poule : CRI. La réponse de Micron : PROJET. « Un débat d'un très haut niveau ! »
+6. Égalité parfaite, il reste le bulletin de Mamie Josette. Western. « C'est quoi, le projet ? » La musique s'arrête net.
+7. Musique triste. Micron avoue : il voulait juste la chaise du maire, parce que de là-haut on voit la mer. « Fallait le dire plus tôt, mon petit. »
+8. Fête, il est élu. Le soir, il partage la chaise avec la poule. « C'est beau, hein ? » CRI. Coupé.
