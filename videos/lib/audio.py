@@ -1037,6 +1037,30 @@ def fx(kind, dur=None):
         roar = bp(rng.normal(0, 1, len(t)), 150, 4000) * (0.8 + 0.2 * np.sin(2 * np.pi * 13 * t))
         body = np.sin(sweep_phase(70 + 10 * np.sin(2 * np.pi * 3 * t))) * 0.8
         return np.tanh((roar * 0.7 + body) * env * 1.3) * 0.6
+    if kind == "grillon":  # one cricket in a dead silence: three short trills, then nothing
+        t = t_axis(1.1)
+        out = np.zeros(len(t))
+        for i in range(3):
+            k = t_axis(0.16)
+            add(out, np.sin(2 * np.pi * 4300 * k) * (0.5 + 0.5 * np.sin(2 * np.pi * 55 * k)) * np.sin(np.pi * k / 0.16), 0.02 + i * 0.3, 0.3)
+        return out[:len(t)]
+    if kind == "foule":  # a village crowd cheering: many voices on "ah", swelling then settling (bed)
+        d = dur or 3.0
+        t = t_axis(d)
+        r = np.random.default_rng(int(d * 100) + 11)
+        out = np.zeros(len(t))
+        for _ in range(26):
+            f = r.uniform(130, 380) * (1 + 0.05 * np.sin(2 * np.pi * r.uniform(1.5, 4) * t + r.uniform(0, 6)))
+            v = saw(1, sweep_phase(f) / (2 * np.pi))
+            out += v * (0.5 + 0.5 * np.sin(2 * np.pi * r.uniform(0.3, 1.1) * t + r.uniform(0, 6)))
+        out = bp(out, 500, 1300) + 0.5 * bp(out, 1900, 3000) + 0.6 * bp(r.normal(0, 1, len(t)), 700, 3500)
+        env = np.clip(t / 0.35, 0, 1) * np.clip((d - t) / (d * 0.5), 0, 1)
+        return out / (np.max(np.abs(out)) + 1e-9) * env * 0.6
+    if kind == "roue":  # a small squeaky wheel turning
+        d = dur or 1.5
+        t = t_axis(d)
+        g = np.clip(np.sin(2 * np.pi * 2.6 * t), 0, 1) ** 3
+        return np.sin(sweep_phase(1500 + 500 * g)) * g * 0.16 + lp(rng.normal(0, 1, len(t)), 500) * 0.12 * np.clip(np.minimum(t, d - t) / 0.2, 0, 1)
     raise ValueError(kind)
 
 

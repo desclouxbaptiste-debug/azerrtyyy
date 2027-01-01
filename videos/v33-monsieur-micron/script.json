@@ -1,0 +1,214 @@
+{
+ "engine": "fichiers",
+ "chunk": "segment",
+ "lead": 0.35,
+ "gap_segment": 0.12,
+ "post": {
+  "semitones": 0,
+  "warmth": 1,
+  "presence": 1.5,
+  "threshold": 0.18,
+  "ratio": 2,
+  "makeup": 1.0
+ },
+ "segments": [
+  {
+   "id": "n1",
+   "text": "Voici Monsieur Micron. Il mesure douze centimètres. Et il veut devenir maire.",
+   "fichier": "voix/n1.wav",
+   "par": "el"
+  },
+  {
+   "id": "mi1",
+   "text": "Bonjour ! Votez pour moi ! Non, en bas ! Je suis en bas !",
+   "fichier": "voix/mi1.wav",
+   "par": "el",
+   "apres": 0.35
+  },
+  {
+   "id": "cri1",
+   "text": "AAAAAAAAH !",
+   "fichier": "voix/cri1.wav",
+   "par": "el",
+   "apres": 0.1
+  },
+  {
+   "id": "b1",
+   "text": "Tiens... j'ai marché sur un truc.",
+   "fichier": "voix/b1.wav",
+   "par": "el",
+   "apres": 0.25
+  },
+  {
+   "id": "n2",
+   "text": "Sa rivale est très populaire. Bernadette. Maire depuis douze ans. Elle n'a jamais rien promis. Donc elle n'a jamais menti.",
+   "fichier": "voix/n2.wav",
+   "par": "el",
+   "apres": 0.1
+  },
+  {
+   "id": "h1",
+   "text": "Cot.",
+   "fichier": "voix/h1.wav",
+   "par": "el",
+   "apres": 0.3
+  },
+  {
+   "id": "n3",
+   "text": "Alors, Micron trouve un mégaphone. Un mégaphone qui ne sait dire qu'une seule phrase.",
+   "fichier": "voix/n3.wav",
+   "par": "el",
+   "apres": 0.25
+  },
+  {
+   "id": "pj1",
+   "text": "Parce que c'est notre projet !",
+   "fichier": "voix/projet.wav",
+   "par": "el",
+   "apres": 0.3
+  },
+  {
+   "id": "b2",
+   "text": "Et le prix du pain, alors ?",
+   "fichier": "voix/b2.wav",
+   "par": "el"
+  },
+  {
+   "id": "pj2",
+   "text": "Parce que c'est notre projet !",
+   "fichier": "voix/projet.wav",
+   "par": "el"
+  },
+  {
+   "id": "b3",
+   "text": "Oh... il a raison !",
+   "fichier": "voix/b3.wav",
+   "par": "el",
+   "apres": 0.05
+  },
+  {
+   "id": "t1",
+   "text": "Et le wifi ? Vous allez réparer le wifi ?",
+   "fichier": "voix/t1.wav",
+   "par": "el"
+  },
+  {
+   "id": "pj3",
+   "text": "Parce que c'est notre projet !",
+   "fichier": "voix/projet.wav",
+   "par": "el"
+  },
+  {
+   "id": "t2",
+   "text": "J'ai deux barres !",
+   "fichier": "voix/t2.wav",
+   "par": "el",
+   "apres": 0.1
+  },
+  {
+   "id": "n4",
+   "text": "Personne ne sait ce que c'est, le projet. Mais tout le monde est pour.",
+   "fichier": "voix/n4.wav",
+   "par": "el",
+   "apres": 0.25
+  },
+  {
+   "id": "p1",
+   "text": "Madame la maire, votre bilan ?",
+   "fichier": "voix/p1.wav",
+   "par": "el",
+   "apres": 0.1
+  },
+  {
+   "id": "h2",
+   "text": "Cot. Cot cot.",
+   "fichier": "voix/h2.wav",
+   "par": "el",
+   "apres": 0.1
+  },
+  {
+   "id": "p2",
+   "text": "Monsieur Micron... votre réponse ?",
+   "fichier": "voix/p2.wav",
+   "par": "el",
+   "apres": 0.05
+  },
+  {
+   "id": "pj4",
+   "text": "Parce que c'est notre projet !",
+   "fichier": "voix/projet.wav",
+   "par": "el",
+   "apres": 0.25
+  },
+  {
+   "id": "cri2",
+   "text": "AAAAAAAAH !",
+   "fichier": "voix/cri2.wav",
+   "par": "el",
+   "apres": 0.05
+  },
+  {
+   "id": "p3",
+   "text": "Un débat d'un très haut niveau !",
+   "fichier": "voix/p3.wav",
+   "par": "el",
+   "apres": 0.25
+  },
+  {
+   "id": "n5",
+   "text": "Le jour du vote : cinquante voix partout. Il reste un seul bulletin.",
+   "fichier": "voix/n5.wav",
+   "par": "el",
+   "apres": 0.35
+  },
+  {
+   "id": "m1",
+   "text": "C'est quoi, le projet ?",
+   "fichier": "voix/m1.wav",
+   "par": "el",
+   "apres": 2.5
+  },
+  {
+   "id": "mi2",
+   "text": "Je... je voulais juste la chaise du maire. De là-haut... on voit la mer.",
+   "fichier": "voix/mi2.wav",
+   "par": "el",
+   "apres": 0.35
+  },
+  {
+   "id": "m2",
+   "text": "Fallait le dire plus tôt, mon petit.",
+   "fichier": "voix/m2.wav",
+   "par": "el",
+   "apres": 0.3
+  },
+  {
+   "id": "n6",
+   "text": "Monsieur Micron est élu. Sa première décision : partager la chaise.",
+   "fichier": "voix/n6.wav",
+   "par": "el",
+   "apres": 0.35
+  },
+  {
+   "id": "mi3",
+   "text": "C'est beau, hein ?",
+   "fichier": "voix/mi3.wav",
+   "par": "el",
+   "apres": 0.25
+  },
+  {
+   "id": "h3",
+   "text": "Cot.",
+   "fichier": "voix/h3.wav",
+   "par": "el",
+   "apres": 0.3
+  },
+  {
+   "id": "cri3",
+   "text": "AAAAAAAAH !",
+   "fichier": "voix/cri3.wav",
+   "par": "el",
+   "apres": 1.9
+  }
+ ]
+}

@@ -1,0 +1,1594 @@
+{
+ "duration": 91.845,
+ "speed": 1.1,
+ "reveals": [],
+ "segments": [
+  {
+   "id": "n1",
+   "start": 0.35,
+   "sentences": [
+    {
+     "text": "Voici Monsieur Micron.",
+     "spoken": "Voici Monsieur Micron.",
+     "start": 0.35,
+     "end": 1.87,
+     "words": [
+      {
+       "w": "Voici",
+       "s": 0.35,
+       "e": 0.75
+      },
+      {
+       "w": "Monsieur",
+       "s": 0.75,
+       "e": 1.39
+      },
+      {
+       "w": "Micron.",
+       "s": 1.39,
+       "e": 1.87
+      }
+     ]
+    },
+    {
+     "text": "Il mesure douze centimètres.",
+     "spoken": "Il mesure douze centimètres.",
+     "start": 1.87,
+     "end": 3.95,
+     "words": [
+      {
+       "w": "Il",
+       "s": 1.87,
+       "e": 2.11
+      },
+      {
+       "w": "mesure",
+       "s": 2.11,
+       "e": 2.51
+      },
+      {
+       "w": "douze",
+       "s": 2.51,
+       "e": 2.96
+      },
+      {
+       "w": "centimètres.",
+       "s": 2.96,
+       "e": 3.95
+      }
+     ]
+    },
+    {
+     "text": "Et il veut devenir maire.",
+     "spoken": "Et il veut devenir maire.",
+     "start": 3.95,
+     "end": 5.316,
+     "words": [
+      {
+       "w": "Et",
+       "s": 3.95,
+       "e": 4.19
+      },
+      {
+       "w": "il",
+       "s": 4.19,
+       "e": 4.35
+      },
+      {
+       "w": "veut",
+       "s": 4.35,
+       "e": 4.59
+      },
+      {
+       "w": "devenir",
+       "s": 4.59,
+       "e": 4.99
+      },
+      {
+       "w": "maire.",
+       "s": 4.99,
+       "e": 5.316
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 5.436
+  },
+  {
+   "id": "mi1",
+   "start": 5.436,
+   "sentences": [
+    {
+     "text": "Bonjour !",
+     "spoken": "Bonjour !",
+     "start": 5.436,
+     "end": 6.156,
+     "words": [
+      {
+       "w": "Bonjour!",
+       "s": 5.436,
+       "e": 6.156
+      }
+     ]
+    },
+    {
+     "text": "Votez pour moi !",
+     "spoken": "Votez pour moi !",
+     "start": 6.156,
+     "end": 7.356,
+     "words": [
+      {
+       "w": "Votez",
+       "s": 6.156,
+       "e": 6.636
+      },
+      {
+       "w": "pour",
+       "s": 6.636,
+       "e": 6.796
+      },
+      {
+       "w": "moi!",
+       "s": 6.796,
+       "e": 7.356
+      }
+     ]
+    },
+    {
+     "text": "Non, en bas !",
+     "spoken": "Non, en bas !",
+     "start": 7.356,
+     "end": 8.556,
+     "words": [
+      {
+       "w": "Non,",
+       "s": 7.356,
+       "e": 7.836
+      },
+      {
+       "w": "en",
+       "s": 7.836,
+       "e": 8.156
+      },
+      {
+       "w": "bas!",
+       "s": 8.156,
+       "e": 8.556
+      }
+     ]
+    },
+    {
+     "text": "Je suis en bas !",
+     "spoken": "Je suis en bas !",
+     "start": 8.556,
+     "end": 9.622,
+     "words": [
+      {
+       "w": "Je",
+       "s": 8.556,
+       "e": 8.796
+      },
+      {
+       "w": "suis",
+       "s": 8.796,
+       "e": 9.036
+      },
+      {
+       "w": "en",
+       "s": 9.036,
+       "e": 9.196
+      },
+      {
+       "w": "bas!",
+       "s": 9.196,
+       "e": 9.622
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 10.092
+  },
+  {
+   "id": "cri1",
+   "start": 10.092,
+   "sentences": [
+    {
+     "text": "AAAAAAAAH !",
+     "spoken": "AAAAAAAAH !",
+     "start": 10.092,
+     "end": 10.592,
+     "words": [
+      {
+       "w": "AAAAAAAAH!",
+       "s": 10.092,
+       "e": 10.592
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 13.212
+  },
+  {
+   "id": "b1",
+   "start": 13.212,
+   "sentences": [
+    {
+     "text": "Tiens...",
+     "spoken": "Tiens...",
+     "start": 13.212,
+     "end": 13.852,
+     "words": [
+      {
+       "w": "Tiens...",
+       "s": 13.212,
+       "e": 13.852
+      }
+     ]
+    },
+    {
+     "text": "j'ai marché sur un truc.",
+     "spoken": "j'ai marché sur un truc.",
+     "start": 13.852,
+     "end": 15.378,
+     "words": [
+      {
+       "w": "j'ai",
+       "s": 13.852,
+       "e": 14.172
+      },
+      {
+       "w": "marché",
+       "s": 14.172,
+       "e": 14.652
+      },
+      {
+       "w": "sur",
+       "s": 14.652,
+       "e": 14.812
+      },
+      {
+       "w": "un",
+       "s": 14.812,
+       "e": 14.972
+      },
+      {
+       "w": "truc.",
+       "s": 14.972,
+       "e": 15.378
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 15.748
+  },
+  {
+   "id": "n2",
+   "start": 15.748,
+   "sentences": [
+    {
+     "text": "Sa rivale est très populaire.",
+     "spoken": "Sa rivale est très populaire.",
+     "start": 15.748,
+     "end": 17.508,
+     "words": [
+      {
+       "w": "Sa",
+       "s": 15.748,
+       "e": 15.988
+      },
+      {
+       "w": "rivale",
+       "s": 15.988,
+       "e": 16.388
+      },
+      {
+       "w": "est",
+       "s": 16.388,
+       "e": 16.548
+      },
+      {
+       "w": "très",
+       "s": 16.548,
+       "e": 16.708
+      },
+      {
+       "w": "populaire.",
+       "s": 16.708,
+       "e": 17.508
+      }
+     ]
+    },
+    {
+     "text": "Bernadette.",
+     "spoken": "Bernadette.",
+     "start": 17.508,
+     "end": 18.575,
+     "words": [
+      {
+       "w": "Bernadette.",
+       "s": 17.508,
+       "e": 18.575
+      }
+     ]
+    },
+    {
+     "text": "Maire depuis douze ans.",
+     "spoken": "Maire depuis douze ans.",
+     "start": 18.575,
+     "end": 20.148,
+     "words": [
+      {
+       "w": "Maire",
+       "s": 18.575,
+       "e": 19.108
+      },
+      {
+       "w": "depuis",
+       "s": 19.108,
+       "e": 19.428
+      },
+      {
+       "w": "douze",
+       "s": 19.428,
+       "e": 19.748
+      },
+      {
+       "w": "ans.",
+       "s": 19.748,
+       "e": 20.148
+      }
+     ]
+    },
+    {
+     "text": "Elle n'a jamais rien promis.",
+     "spoken": "Elle n'a jamais rien promis.",
+     "start": 20.148,
+     "end": 21.668,
+     "words": [
+      {
+       "w": "Elle",
+       "s": 20.148,
+       "e": 20.388
+      },
+      {
+       "w": "n'a",
+       "s": 20.388,
+       "e": 20.628
+      },
+      {
+       "w": "jamais",
+       "s": 20.628,
+       "e": 20.868
+      },
+      {
+       "w": "rien",
+       "s": 20.868,
+       "e": 21.188
+      },
+      {
+       "w": "promis.",
+       "s": 21.188,
+       "e": 21.668
+      }
+     ]
+    },
+    {
+     "text": "Donc elle n'a jamais menti.",
+     "spoken": "Donc elle n'a jamais menti.",
+     "start": 21.668,
+     "end": 23.259,
+     "words": [
+      {
+       "w": "Donc",
+       "s": 21.668,
+       "e": 22.068
+      },
+      {
+       "w": "elle",
+       "s": 22.068,
+       "e": 22.228
+      },
+      {
+       "w": "n'a",
+       "s": 22.228,
+       "e": 22.468
+      },
+      {
+       "w": "jamais",
+       "s": 22.468,
+       "e": 22.788
+      },
+      {
+       "w": "menti.",
+       "s": 22.788,
+       "e": 23.259
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 23.479
+  },
+  {
+   "id": "h1",
+   "start": 23.479,
+   "sentences": [
+    {
+     "text": "Cot.",
+     "spoken": "Cot.",
+     "start": 23.479,
+     "end": 23.979,
+     "words": [
+      {
+       "w": "Cot.",
+       "s": 23.479,
+       "e": 23.979
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 24.786
+  },
+  {
+   "id": "n3",
+   "start": 24.786,
+   "sentences": [
+    {
+     "text": "Alors, Micron trouve un mégaphone.",
+     "spoken": "Alors, Micron trouve un mégaphone.",
+     "start": 24.786,
+     "end": 26.946,
+     "words": [
+      {
+       "w": "Alors,",
+       "s": 24.786,
+       "e": 25.295
+      },
+      {
+       "w": "Micron",
+       "s": 25.295,
+       "e": 25.906
+      },
+      {
+       "w": "trouve",
+       "s": 25.906,
+       "e": 26.146
+      },
+      {
+       "w": "un",
+       "s": 26.146,
+       "e": 26.226
+      },
+      {
+       "w": "mégaphone.",
+       "s": 26.226,
+       "e": 26.946
+      }
+     ]
+    },
+    {
+     "text": "Un mégaphone qui ne sait dire qu'une seule phrase.",
+     "spoken": "Un mégaphone qui ne sait dire qu'une seule phrase.",
+     "start": 26.946,
+     "end": 29.415,
+     "words": [
+      {
+       "w": "Un",
+       "s": 26.946,
+       "e": 27.106
+      },
+      {
+       "w": "mégaphone",
+       "s": 27.106,
+       "e": 27.746
+      },
+      {
+       "w": "qui",
+       "s": 27.746,
+       "e": 27.906
+      },
+      {
+       "w": "ne",
+       "s": 27.906,
+       "e": 27.986
+      },
+      {
+       "w": "sait",
+       "s": 27.986,
+       "e": 28.306
+      },
+      {
+       "w": "dire",
+       "s": 28.306,
+       "e": 28.466
+      },
+      {
+       "w": "qu'une",
+       "s": 28.466,
+       "e": 28.786
+      },
+      {
+       "w": "seule",
+       "s": 28.786,
+       "e": 29.026
+      },
+      {
+       "w": "phrase.",
+       "s": 29.026,
+       "e": 29.415
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 29.785
+  },
+  {
+   "id": "pj1",
+   "start": 29.785,
+   "sentences": [
+    {
+     "text": "Parce que c'est notre projet !",
+     "spoken": "Parce que c'est notre projet !",
+     "start": 29.945,
+     "end": 32.007,
+     "words": [
+      {
+       "w": "Parce",
+       "s": 29.945,
+       "e": 30.185
+      },
+      {
+       "w": "que",
+       "s": 30.185,
+       "e": 30.425
+      },
+      {
+       "w": "c'est",
+       "s": 30.425,
+       "e": 30.825
+      },
+      {
+       "w": "notre",
+       "s": 30.825,
+       "e": 31.507
+      },
+      {
+       "w": "projet!",
+       "s": 31.507,
+       "e": 32.007
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 32.745
+  },
+  {
+   "id": "b2",
+   "start": 32.745,
+   "sentences": [
+    {
+     "text": "Et le prix du pain, alors ?",
+     "spoken": "Et le prix du pain, alors ?",
+     "start": 32.745,
+     "end": 34.205,
+     "words": [
+      {
+       "w": "Et",
+       "s": 32.745,
+       "e": 32.905
+      },
+      {
+       "w": "le",
+       "s": 32.905,
+       "e": 32.985
+      },
+      {
+       "w": "prix",
+       "s": 32.985,
+       "e": 33.225
+      },
+      {
+       "w": "du",
+       "s": 33.225,
+       "e": 33.385
+      },
+      {
+       "w": "pain,",
+       "s": 33.385,
+       "e": 33.705
+      },
+      {
+       "w": "alors?",
+       "s": 33.705,
+       "e": 34.205
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 34.363
+  },
+  {
+   "id": "pj2",
+   "start": 34.363,
+   "sentences": [
+    {
+     "text": "Parce que c'est notre projet !",
+     "spoken": "Parce que c'est notre projet !",
+     "start": 34.523,
+     "end": 36.585,
+     "words": [
+      {
+       "w": "Parce",
+       "s": 34.523,
+       "e": 34.763
+      },
+      {
+       "w": "que",
+       "s": 34.763,
+       "e": 35.003
+      },
+      {
+       "w": "c'est",
+       "s": 35.003,
+       "e": 35.403
+      },
+      {
+       "w": "notre",
+       "s": 35.403,
+       "e": 36.085
+      },
+      {
+       "w": "projet!",
+       "s": 36.085,
+       "e": 36.585
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 37.023
+  },
+  {
+   "id": "b3",
+   "start": 37.023,
+   "sentences": [
+    {
+     "text": "Oh...",
+     "spoken": "Oh...",
+     "start": 37.103,
+     "end": 37.823,
+     "words": [
+      {
+       "w": "Oh...",
+       "s": 37.103,
+       "e": 37.823
+      }
+     ]
+    },
+    {
+     "text": "il a raison !",
+     "spoken": "il a raison !",
+     "start": 37.823,
+     "end": 38.723,
+     "words": [
+      {
+       "w": "il",
+       "s": 37.823,
+       "e": 38.063
+      },
+      {
+       "w": "a",
+       "s": 38.063,
+       "e": 38.223
+      },
+      {
+       "w": "raison!",
+       "s": 38.223,
+       "e": 38.723
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 38.964
+  },
+  {
+   "id": "t1",
+   "start": 38.964,
+   "sentences": [
+    {
+     "text": "Et le wifi ?",
+     "spoken": "Et le wifi ?",
+     "start": 38.964,
+     "end": 39.844,
+     "words": [
+      {
+       "w": "Et",
+       "s": 38.964,
+       "e": 39.044
+      },
+      {
+       "w": "le",
+       "s": 39.044,
+       "e": 39.204
+      },
+      {
+       "w": "wifi?",
+       "s": 39.204,
+       "e": 39.844
+      }
+     ]
+    },
+    {
+     "text": "Vous allez réparer le wifi ?",
+     "spoken": "Vous allez réparer le wifi ?",
+     "start": 39.844,
+     "end": 41.144,
+     "words": [
+      {
+       "w": "Vous",
+       "s": 39.844,
+       "e": 40.084
+      },
+      {
+       "w": "allez",
+       "s": 40.084,
+       "e": 40.244
+      },
+      {
+       "w": "réparer",
+       "s": 40.244,
+       "e": 40.564
+      },
+      {
+       "w": "le",
+       "s": 40.564,
+       "e": 40.644
+      },
+      {
+       "w": "wifi?",
+       "s": 40.644,
+       "e": 41.144
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 41.318
+  },
+  {
+   "id": "pj3",
+   "start": 41.318,
+   "sentences": [
+    {
+     "text": "Parce que c'est notre projet !",
+     "spoken": "Parce que c'est notre projet !",
+     "start": 41.478,
+     "end": 43.54,
+     "words": [
+      {
+       "w": "Parce",
+       "s": 41.478,
+       "e": 41.718
+      },
+      {
+       "w": "que",
+       "s": 41.718,
+       "e": 41.958
+      },
+      {
+       "w": "c'est",
+       "s": 41.958,
+       "e": 42.358
+      },
+      {
+       "w": "notre",
+       "s": 42.358,
+       "e": 43.04
+      },
+      {
+       "w": "projet!",
+       "s": 43.04,
+       "e": 43.54
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 43.978
+  },
+  {
+   "id": "t2",
+   "start": 43.978,
+   "sentences": [
+    {
+     "text": "J'ai deux barres !",
+     "spoken": "J'ai deux barres !",
+     "start": 43.978,
+     "end": 45.278,
+     "words": [
+      {
+       "w": "J'ai",
+       "s": 43.978,
+       "e": 44.538
+      },
+      {
+       "w": "deux",
+       "s": 44.538,
+       "e": 44.778
+      },
+      {
+       "w": "barres!",
+       "s": 44.778,
+       "e": 45.278
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 45.729
+  },
+  {
+   "id": "n4",
+   "start": 45.729,
+   "sentences": [
+    {
+     "text": "Personne ne sait ce que c'est, le projet.",
+     "spoken": "Personne ne sait ce que c'est, le projet.",
+     "start": 45.729,
+     "end": 47.809,
+     "words": [
+      {
+       "w": "Personne",
+       "s": 45.729,
+       "e": 46.129
+      },
+      {
+       "w": "ne",
+       "s": 46.129,
+       "e": 46.209
+      },
+      {
+       "w": "sait",
+       "s": 46.209,
+       "e": 46.449
+      },
+      {
+       "w": "ce",
+       "s": 46.449,
+       "e": 46.529
+      },
+      {
+       "w": "que",
+       "s": 46.529,
+       "e": 46.689
+      },
+      {
+       "w": "c'est,",
+       "s": 46.689,
+       "e": 47.009
+      },
+      {
+       "w": "le",
+       "s": 47.009,
+       "e": 47.249
+      },
+      {
+       "w": "projet.",
+       "s": 47.249,
+       "e": 47.809
+      }
+     ]
+    },
+    {
+     "text": "Mais tout le monde est pour.",
+     "spoken": "Mais tout le monde est pour.",
+     "start": 47.809,
+     "end": 48.894,
+     "words": [
+      {
+       "w": "Mais",
+       "s": 47.809,
+       "e": 48.049
+      },
+      {
+       "w": "tout",
+       "s": 48.049,
+       "e": 48.209
+      },
+      {
+       "w": "le",
+       "s": 48.209,
+       "e": 48.289
+      },
+      {
+       "w": "monde",
+       "s": 48.289,
+       "e": 48.449
+      },
+      {
+       "w": "est",
+       "s": 48.449,
+       "e": 48.609
+      },
+      {
+       "w": "pour.",
+       "s": 48.609,
+       "e": 48.894
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 49.264
+  },
+  {
+   "id": "p1",
+   "start": 49.264,
+   "sentences": [
+    {
+     "text": "Madame la maire, votre bilan ?",
+     "spoken": "Madame la maire, votre bilan ?",
+     "start": 49.264,
+     "end": 50.884,
+     "words": [
+      {
+       "w": "Madame",
+       "s": 49.264,
+       "e": 49.584
+      },
+      {
+       "w": "la",
+       "s": 49.584,
+       "e": 49.744
+      },
+      {
+       "w": "maire,",
+       "s": 49.744,
+       "e": 50.144
+      },
+      {
+       "w": "votre",
+       "s": 50.144,
+       "e": 50.384
+      },
+      {
+       "w": "bilan?",
+       "s": 50.384,
+       "e": 50.884
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 51.178
+  },
+  {
+   "id": "h2",
+   "start": 51.178,
+   "sentences": [
+    {
+     "text": "Cot.",
+     "spoken": "Cot.",
+     "start": 51.258,
+     "end": 51.905,
+     "words": [
+      {
+       "w": "Cot.",
+       "s": 51.258,
+       "e": 51.905
+      }
+     ]
+    },
+    {
+     "text": "Cot cot.",
+     "spoken": "Cot cot.",
+     "start": 51.905,
+     "end": 53.052,
+     "words": [
+      {
+       "w": "Cot",
+       "s": 51.905,
+       "e": 52.552
+      },
+      {
+       "w": "cot.",
+       "s": 52.552,
+       "e": 53.052
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 53.418
+  },
+  {
+   "id": "p2",
+   "start": 53.418,
+   "sentences": [
+    {
+     "text": "Monsieur Micron...",
+     "spoken": "Monsieur Micron...",
+     "start": 53.418,
+     "end": 54.618,
+     "words": [
+      {
+       "w": "Monsieur",
+       "s": 53.418,
+       "e": 53.818
+      },
+      {
+       "w": "Micron...",
+       "s": 53.818,
+       "e": 54.618
+      }
+     ]
+    },
+    {
+     "text": "votre réponse ?",
+     "spoken": "votre réponse ?",
+     "start": 54.618,
+     "end": 55.438,
+     "words": [
+      {
+       "w": "votre",
+       "s": 54.618,
+       "e": 54.938
+      },
+      {
+       "w": "réponse?",
+       "s": 54.938,
+       "e": 55.438
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 55.79
+  },
+  {
+   "id": "pj4",
+   "start": 55.79,
+   "sentences": [
+    {
+     "text": "Parce que c'est notre projet !",
+     "spoken": "Parce que c'est notre projet !",
+     "start": 55.95,
+     "end": 58.012,
+     "words": [
+      {
+       "w": "Parce",
+       "s": 55.95,
+       "e": 56.19
+      },
+      {
+       "w": "que",
+       "s": 56.19,
+       "e": 56.43
+      },
+      {
+       "w": "c'est",
+       "s": 56.43,
+       "e": 56.83
+      },
+      {
+       "w": "notre",
+       "s": 56.83,
+       "e": 57.512
+      },
+      {
+       "w": "projet!",
+       "s": 57.512,
+       "e": 58.012
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 58.7
+  },
+  {
+   "id": "cri2",
+   "start": 58.7,
+   "sentences": [
+    {
+     "text": "AAAAAAAAH !",
+     "spoken": "AAAAAAAAH !",
+     "start": 58.7,
+     "end": 59.2,
+     "words": [
+      {
+       "w": "AAAAAAAAH!",
+       "s": 58.7,
+       "e": 59.2
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 61.17
+  },
+  {
+   "id": "p3",
+   "start": 61.17,
+   "sentences": [
+    {
+     "text": "Un débat d'un très haut niveau !",
+     "spoken": "Un débat d'un très haut niveau !",
+     "start": 61.17,
+     "end": 63.03,
+     "words": [
+      {
+       "w": "Un",
+       "s": 61.17,
+       "e": 61.41
+      },
+      {
+       "w": "débat",
+       "s": 61.41,
+       "e": 61.81
+      },
+      {
+       "w": "d'un",
+       "s": 61.81,
+       "e": 62.05
+      },
+      {
+       "w": "très",
+       "s": 62.05,
+       "e": 62.29
+      },
+      {
+       "w": "haut",
+       "s": 62.29,
+       "e": 62.53
+      },
+      {
+       "w": "niveau!",
+       "s": 62.53,
+       "e": 63.03
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 63.496
+  },
+  {
+   "id": "n5",
+   "start": 63.496,
+   "sentences": [
+    {
+     "text": "Le jour du vote : cinquante voix partout.",
+     "spoken": "Le jour du vote : cinquante voix partout.",
+     "start": 63.496,
+     "end": 65.976,
+     "words": [
+      {
+       "w": "Le",
+       "s": 63.496,
+       "e": 63.656
+      },
+      {
+       "w": "jour",
+       "s": 63.656,
+       "e": 63.896
+      },
+      {
+       "w": "du",
+       "s": 63.896,
+       "e": 64.056
+      },
+      {
+       "w": "vote:",
+       "s": 64.056,
+       "e": 64.536
+      },
+      {
+       "w": "cinquante",
+       "s": 64.536,
+       "e": 65.096
+      },
+      {
+       "w": "voix",
+       "s": 65.096,
+       "e": 65.416
+      },
+      {
+       "w": "partout.",
+       "s": 65.416,
+       "e": 65.976
+      }
+     ]
+    },
+    {
+     "text": "Il reste un seul bulletin.",
+     "spoken": "Il reste un seul bulletin.",
+     "start": 65.976,
+     "end": 67.402,
+     "words": [
+      {
+       "w": "Il",
+       "s": 65.976,
+       "e": 66.216
+      },
+      {
+       "w": "reste",
+       "s": 66.216,
+       "e": 66.456
+      },
+      {
+       "w": "un",
+       "s": 66.456,
+       "e": 66.616
+      },
+      {
+       "w": "seul",
+       "s": 66.616,
+       "e": 66.902
+      },
+      {
+       "w": "bulletin.",
+       "s": 66.902,
+       "e": 67.402
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 67.943
+  },
+  {
+   "id": "m1",
+   "start": 67.943,
+   "sentences": [
+    {
+     "text": "C'est quoi, le projet ?",
+     "spoken": "C'est quoi, le projet ?",
+     "start": 67.943,
+     "end": 69.243,
+     "words": [
+      {
+       "w": "C'est",
+       "s": 67.943,
+       "e": 68.263
+      },
+      {
+       "w": "quoi,",
+       "s": 68.263,
+       "e": 68.583
+      },
+      {
+       "w": "le",
+       "s": 68.583,
+       "e": 68.743
+      },
+      {
+       "w": "projet?",
+       "s": 68.743,
+       "e": 69.243
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 71.995
+  },
+  {
+   "id": "mi2",
+   "start": 71.995,
+   "sentences": [
+    {
+     "text": "Je...",
+     "spoken": "Je...",
+     "start": 71.995,
+     "end": 72.475,
+     "words": [
+      {
+       "w": "Je...",
+       "s": 71.995,
+       "e": 72.475
+      }
+     ]
+    },
+    {
+     "text": "je voulais juste la chaise du maire.",
+     "spoken": "je voulais juste la chaise du maire.",
+     "start": 72.475,
+     "end": 75.275,
+     "words": [
+      {
+       "w": "je",
+       "s": 72.475,
+       "e": 72.715
+      },
+      {
+       "w": "voulais",
+       "s": 72.715,
+       "e": 73.115
+      },
+      {
+       "w": "juste",
+       "s": 73.115,
+       "e": 73.355
+      },
+      {
+       "w": "la",
+       "s": 73.355,
+       "e": 73.515
+      },
+      {
+       "w": "chaise",
+       "s": 73.515,
+       "e": 73.915
+      },
+      {
+       "w": "du",
+       "s": 73.915,
+       "e": 74.235
+      },
+      {
+       "w": "maire.",
+       "s": 74.235,
+       "e": 75.275
+      }
+     ]
+    },
+    {
+     "text": "De là-haut...",
+     "spoken": "De là-haut...",
+     "start": 75.275,
+     "end": 76.475,
+     "words": [
+      {
+       "w": "De",
+       "s": 75.275,
+       "e": 75.515
+      },
+      {
+       "w": "là-haut...",
+       "s": 75.515,
+       "e": 76.475
+      }
+     ]
+    },
+    {
+     "text": "on voit la mer.",
+     "spoken": "on voit la mer.",
+     "start": 76.475,
+     "end": 77.474,
+     "words": [
+      {
+       "w": "on",
+       "s": 76.475,
+       "e": 76.715
+      },
+      {
+       "w": "voit",
+       "s": 76.715,
+       "e": 76.955
+      },
+      {
+       "w": "la",
+       "s": 76.955,
+       "e": 77.115
+      },
+      {
+       "w": "mer.",
+       "s": 77.115,
+       "e": 77.474
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 77.944
+  },
+  {
+   "id": "m2",
+   "start": 77.944,
+   "sentences": [
+    {
+     "text": "Fallait le dire plus tôt, mon petit.",
+     "spoken": "Fallait le dire plus tôt, mon petit.",
+     "start": 78.104,
+     "end": 79.875,
+     "words": [
+      {
+       "w": "Fallait",
+       "s": 78.104,
+       "e": 78.424
+      },
+      {
+       "w": "le",
+       "s": 78.424,
+       "e": 78.504
+      },
+      {
+       "w": "dire",
+       "s": 78.504,
+       "e": 78.744
+      },
+      {
+       "w": "plus",
+       "s": 78.744,
+       "e": 78.904
+      },
+      {
+       "w": "tôt,",
+       "s": 78.904,
+       "e": 79.144
+      },
+      {
+       "w": "mon",
+       "s": 79.144,
+       "e": 79.418
+      },
+      {
+       "w": "petit.",
+       "s": 79.418,
+       "e": 79.875
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 80.295
+  },
+  {
+   "id": "n6",
+   "start": 80.295,
+   "sentences": [
+    {
+     "text": "Monsieur Micron est élu.",
+     "spoken": "Monsieur Micron est élu.",
+     "start": 80.295,
+     "end": 81.815,
+     "words": [
+      {
+       "w": "Monsieur",
+       "s": 80.295,
+       "e": 80.615
+      },
+      {
+       "w": "Micron",
+       "s": 80.615,
+       "e": 81.175
+      },
+      {
+       "w": "est",
+       "s": 81.175,
+       "e": 81.335
+      },
+      {
+       "w": "élu.",
+       "s": 81.335,
+       "e": 81.815
+      }
+     ]
+    },
+    {
+     "text": "Sa première décision : partager la chaise.",
+     "spoken": "Sa première décision : partager la chaise.",
+     "start": 81.815,
+     "end": 84.182,
+     "words": [
+      {
+       "w": "Sa",
+       "s": 81.815,
+       "e": 82.055
+      },
+      {
+       "w": "première",
+       "s": 82.055,
+       "e": 82.375
+      },
+      {
+       "w": "décision:",
+       "s": 82.375,
+       "e": 83.175
+      },
+      {
+       "w": "partager",
+       "s": 83.175,
+       "e": 83.655
+      },
+      {
+       "w": "la",
+       "s": 83.655,
+       "e": 83.735
+      },
+      {
+       "w": "chaise.",
+       "s": 83.735,
+       "e": 84.182
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 84.652
+  },
+  {
+   "id": "mi3",
+   "start": 84.652,
+   "sentences": [
+    {
+     "text": "C'est beau, hein ?",
+     "spoken": "C'est beau, hein ?",
+     "start": 84.812,
+     "end": 85.767,
+     "words": [
+      {
+       "w": "C'est",
+       "s": 84.812,
+       "e": 85.052
+      },
+      {
+       "w": "beau,",
+       "s": 85.052,
+       "e": 85.372
+      },
+      {
+       "w": "hein?",
+       "s": 85.372,
+       "e": 85.767
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 86.137
+  },
+  {
+   "id": "h3",
+   "start": 86.137,
+   "sentences": [
+    {
+     "text": "Cot.",
+     "spoken": "Cot.",
+     "start": 86.217,
+     "end": 86.717,
+     "words": [
+      {
+       "w": "Cot.",
+       "s": 86.217,
+       "e": 86.717
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 88.125
+  },
+  {
+   "id": "cri3",
+   "start": 88.125,
+   "sentences": [
+    {
+     "text": "AAAAAAAAH !",
+     "spoken": "AAAAAAAAH !",
+     "start": 88.125,
+     "end": 88.625,
+     "words": [
+      {
+       "w": "AAAAAAAAH!",
+       "s": 88.125,
+       "e": 88.625
+      }
+     ]
+    }
+   ],
+   "par": "el",
+   "end": 91.845
+  }
+ ]
+}
