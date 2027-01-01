@@ -44,8 +44,18 @@ class MainActivityTest {
         val tts = shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance())
         tts.onInitListener.onInit(TextToSpeech.SUCCESS)
         ShadowLooper.idleMainLooper()
+        fun shown(start: String) = all(root).filterIsInstance<TextView>().any { it.text.startsWith(start) }
+        // Avec les phrases enregistrées (assets/voice), la voix réaliste passe avant celles du téléphone
+        val hd = File("src/main/assets/voice").list()?.isNotEmpty() == true
+        val n = if (hd) 3 else 2
+        if (hd) {
+            assertTrue(shown("Voix réaliste de Jarvis (enregistrée, 1 sur 3)"))
+            // La suite vérifie la voix du téléphone : on passe à la suivante
+            root.find<Button>("Changer de voix").performClick()
+            ShadowLooper.idleMainLooper()
+        }
         assertEquals("fr-fr-x-frd-local", tts.currentVoice?.name)   // la voix d'homme d'abord
-        assertTrue(all(root).filterIsInstance<TextView>().any { it.text.startsWith("Voix du téléphone, 1 sur 2") })
+        assertTrue(shown("Voix du téléphone, ${n - 1} sur $n"))
 
         // Activer Jarvis sans la voix téléchargée : un message l'explique
         root.find<Button>("Activer Jarvis").performClick()
@@ -74,6 +84,7 @@ class MainActivityTest {
         assertTrue(tts.lastSpokenText, tts.lastSpokenText.contains("Je la mets en rouge. ") && tts.lastSpokenText.endsWith("monsieur ?"))
         root.find<Button>("Changer de voix").performClick()   // retour à la première pour la capture
         ShadowLooper.idleMainLooper()
+        if (hd) assertTrue(shown("Voix réaliste de Jarvis (enregistrée, 1 sur 3)"))
 
         // Capture de tout l'écran (contenu défilant compris)
         System.getProperty("shot")?.let { path ->
