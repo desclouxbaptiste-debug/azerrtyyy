@@ -15,6 +15,7 @@ const lam = o => new THREE.MeshLambertMaterial(o);
 const M = c => lam({ color: c });
 const B = c => new THREE.MeshBasicMaterial({ color: c });
 const FILTRE = "saturate(1.12) contrast(1.04)";
+const PANNEAU = {};   // the town hall sign, hidden behind the opening title
 const boite = (g, m, w, h, d, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); g.add(b); return b; };
 const plan = (g, m, w, h, x, y, z, ry = 0, rx = 0) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); p.position.set(x, y, z); p.rotation.set(rx, ry, 0); g.add(p); return p; };
 const cylindre = (g, m, r1, r2, h, x, y, z, n = 12) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, n), m); c.position.set(x, y, z); g.add(c); return c; };
@@ -67,7 +68,7 @@ const MAIRIE_H = 12, CH = [0, MAIRIE_H + 0.3, -14.9];
   boite(g, M("#3E6CB0"), 2.0, 3.4, 0.14, 0, 2.4, 3.04); boite(g, M("#E8C24A"), 0.14, 0.14, 0.14, 0.7, 2.3, 3.16);
   for (const y of [2.6, 8.9]) for (const x of [-4.7, 4.7]) plan(g, lam({ map: fenetre }), 1.8, 2.6, x, y + 0.2, 3.02);
   for (const x of [-1.5, 1.5]) plan(g, lam({ map: fenetre }), 1.8, 2.6, x, 9.1, 3.02);
-  plan(g, new THREE.MeshBasicMaterial({ map: enseigne("MAIRIE", "#FFFDF4", "#2E4A8A", 640, 128, 100) }), 5.4, 1.08, 0, 7.05, 3.04);
+  PANNEAU.m = plan(g, new THREE.MeshBasicMaterial({ map: enseigne("MAIRIE", "#FFFDF4", "#2E4A8A", 640, 128, 100) }), 5.4, 1.08, 0, 7.05, 3.04);
   for (const x of [-6.4, 6.4]) { boite(g, blanc, 0.4, 1.0, 0.4, x, MAIRIE_H + 0.7, 3.1); }
   const mat = cylindre(g, M("#E8E8E8"), 0.07, 0.07, 4.2, 5.2, MAIRIE_H + 2.3, -2.4, 8); void mat; ["#3E5CB0", "#FFFFFF", "#E0484A"].forEach((c, i) => boite(g, M(c), 0.6, 1.2, 0.04, 5.55 + i * 0.6, MAIRIE_H + 3.7, -2.4)); }
 const CHAISE = new THREE.Group(); CHAISE.position.set(...CH); ville.add(CHAISE);   // an open back: seen from behind, it frames the sea
@@ -87,7 +88,8 @@ for (const [x, z] of [[-6.2, -12.8], [6.2, -12.8], [-14.6, 6.4], [-14.6, -3]]) {
 function affiche(qui) { return toile2d(384, 512, (x, w, h) => {
   x.fillStyle = qui === "poule" ? "#3E6CB0" : "#8A5AC8"; x.fillRect(0, 0, w, h); x.fillStyle = "rgba(255,255,255,.16)"; for (let i = 0; i < 9; i++) { x.save(); x.translate(w / 2, 230); x.rotate(i * TAU / 9); x.fillRect(-18, 0, 36, 420); x.restore(); }
   if (qui === "poule") { x.fillStyle = "#FFFFFF"; x.fillRect(112, 120, 160, 190); x.fillStyle = "#E03A3A"; x.fillRect(140, 84, 32, 40); x.fillRect(178, 66, 32, 58); x.fillRect(216, 84, 32, 40); x.fillStyle = "#1A1A22"; x.fillRect(136, 170, 26, 30); x.fillRect(222, 170, 26, 30); x.fillStyle = "#F2A23A"; x.fillRect(168, 200, 48, 34); x.fillStyle = "#E03A3A"; x.fillRect(178, 236, 28, 30); }
-  else { x.fillStyle = "#F0C8A8"; x.fillRect(122, 150, 140, 150); x.fillStyle = "#2A2E4A"; x.fillRect(102, 140, 180, 20); x.fillRect(132, 70, 120, 74); x.fillStyle = "#1A1A22"; x.fillRect(148, 196, 22, 28); x.fillRect(214, 196, 22, 28); x.fillStyle = "#D8702E"; x.fillRect(136, 240, 112, 24); x.fillRect(124, 228, 20, 20); x.fillRect(240, 228, 20, 20); }
+  else { const f = (c, ...a) => { x.fillStyle = c; x.fillRect(...a); }; f("#22315E", 92, 292, 200, 50); f("#FFFFFF", 166, 292, 52, 50); f("#131B3A", 184, 296, 16, 46); f("#F2CBAE", 122, 120, 140, 180); f("#6A4C34", 114, 96, 156, 36); f("#7E5C40", 146, 76, 124, 34); f("#6A4C34", 114, 120, 12, 70); f("#6A4C34", 258, 120, 12, 70);
+    for (const c of [158, 226]) { f("#5A4230", c - 20, 158, 40, 8); f("#FFFFFF", c - 18, 174, 36, 26); f("#4E9BE0", c - 10, 174, 20, 26); f("#1A1A22", c - 5, 180, 10, 14); } f("#DDAE90", 182, 190, 20, 44); f("#3A1A1A", 164, 258, 56, 8); f("#3A1A1A", 156, 250, 10, 8); f("#3A1A1A", 218, 250, 10, 8); }
   x.fillStyle = "#FFFDF4"; x.fillRect(0, 340, w, 172); x.fillStyle = "#1E2A50"; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "54px MontX"; x.fillText(qui === "poule" ? "BERNADETTE" : "MICRON", w / 2, 384, w - 30); x.fillStyle = qui === "poule" ? "#3E6CB0" : "#8A5AC8"; x.font = "66px MontX"; x.fillText(qui === "poule" ? "« COT. »" : "LE PROJET", w / 2, 458, w - 30); }); }
 const AFF = { poule: affiche("poule"), micron: affiche("micron") };
 const AFFICHES = [["poule", 8.2, -12.2, -0.25], ["micron", -8.2, -12.2, 0.25], ["micron", -14.2, -6.0, Math.PI / 2], ["poule", 14.2, 7.0, -Math.PI / 2]].map(([q, x, z, ry]) => { const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; ville.add(g); for (const s of [-1, 1]) boite(g, M("#8A6A4A"), 0.14, 3.4, 0.14, s * 1.05, 1.7, -0.08); plan(g, lam({ map: AFF[q] }), 1.95, 2.6, 0, 2.2, 0.02); boite(g, M("#F8F4EA"), 2.05, 2.7, 0.05, 0, 2.2, -0.03); return { g, q }; });
@@ -125,8 +127,9 @@ function visage(peau, o = {}) {
     const r = (c, a, b, l, k) => { x.fillStyle = c; x.fillRect(a, b, l, k); }, N = "#1A1A22", S2 = o.sourcils || "#3A2A1E";
     const ligne = (c, e, ...p) => { x.strokeStyle = c; x.lineWidth = e; x.lineCap = "square"; x.beginPath(); p.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b))); x.stroke(); };
     r(peau, 0, 0, w, h);
+    if (o.rides) { for (const [a, k] of [[30, -1], [98, 1]]) { ligne(o.rides, 3, [a - k * 4, 76], [a, 86], [a, 98]); } r(o.rides, 46, 12, 36, 3); r(o.rides, 52, 20, 24, 3); r(o.rides, 58, 120, 12, 3); }
     const L = 42, R = 86, Y = 56;
-    const blanc = (c, rx, ry, px = 0, py = 0, pr = 7) => { r("#FFFFFF", c - rx, Y - ry, 2 * rx, 2 * ry); r(N, c - pr + px, Y - pr + py, 2 * pr, 2 * pr + 2); r("#FFFFFF", c - pr + px + 2, Y - pr + py + 2, 5, 5); };
+    const blanc = (c, rx, ry, px = 0, py = 0, pr = 7) => { r("#FFFFFF", c - rx, Y - ry, 2 * rx, 2 * ry); if (o.yeux) { r(o.yeux, c - pr + px - 2, Y - pr + py - 2, 2 * pr + 4, 2 * pr + 6); pr = Math.max(3, pr - 2); } r(N, c - pr + px, Y - pr + py, 2 * pr, 2 * pr + 2); r("#FFFFFF", c - pr + px + 2, Y - pr + py + 2, 5, 5); };
     if (mode === "normal") { for (const c of [L, R]) blanc(c, 13, 14); r(S2, L - 15, 30, 28, 6); r(S2, R - 13, 30, 28, 6); }
     if (mode === "fier") { for (const c of [L, R]) { blanc(c, 13, 12, 0, 3); r(peau, c - 14, Y - 14, 28, 10); r(S2, c - 14, Y - 6, 28, 4); } ligne(S2, 6, [L - 13, 34], [L + 13, 38]); ligne(S2, 6, [R - 13, 32], [R + 13, 24]); }
     if (mode === "surpris") { for (const c of [L, R]) blanc(c, 17, 19, 0, 0, 5); r(S2, L - 15, 18, 28, 6); r(S2, R - 13, 18, 28, 6); }
@@ -151,14 +154,14 @@ function visage(peau, o = {}) {
 }
 const ombreMat = new THREE.MeshBasicMaterial({ color: "#1A1420", transparent: true, opacity: 0.26, depthWrite: false });
 const persos = new THREE.Group(); st.plateau.add(persos);
-function bloc({ peau = "#E8B48A", haut, bas = "#2A2E3A", chaussures = "#F2F2F2", taille = 1, sourcils, moustache, grosseTete = 1 }) {
+function bloc({ peau = "#E8B48A", haut, bas = "#2A2E3A", chaussures = "#F2F2F2", taille = 1, sourcils, moustache, yeux, rides, grosseTete = 1 }) {
   const g = new THREE.Group(); persos.add(g); const corps = new THREE.Group(); g.add(corps); g.scale.setScalar(taille);
   const o = new THREE.Mesh(new THREE.CircleGeometry(0.85, 20), ombreMat); o.rotation.x = -Math.PI / 2; o.position.y = 0.02; g.add(o);
   const jambes = [-1, 1].map(s => { const p = new THREE.Group(); p.position.set(s * 0.26, 1.0, 0); corps.add(p); boite(p, M(bas), 0.48, 0.9, 0.5, 0, -0.45, 0); boite(p, M(chaussures), 0.52, 0.16, 0.66, 0, -0.92, 0.06); return p; });
   boite(corps, M(haut), 1.04, 1.0, 0.54, 0, 1.5, 0);
   const bras = [-1, 1].map(s => { const p = new THREE.Group(); p.position.set(s * 0.78, 1.92, 0); corps.add(p); boite(p, M(haut), 0.44, 0.7, 0.46, 0, -0.3, 0); boite(p, M(peau), 0.42, 0.32, 0.44, 0, -0.78, 0); return p; });
   const tete = new THREE.Group(); tete.position.y = 2.0; tete.scale.setScalar(grosseTete); corps.add(tete);
-  const faces = visage(peau, { sourcils, moustache }), fm = lam({ map: faces.normal[0] }), cote = M(peau);
+  const faces = visage(peau, { sourcils, moustache, yeux, rides }), fm = lam({ map: faces.normal[0] }), cote = M(peau);
   const t = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.86, 0.82), [cote, cote, cote, cote, fm, cote]); t.position.y = 0.45; tete.add(t);
   return { g, corps, jambes, bras, tete, fm, faces, taille, ht: 0.45 * grosseTete, ombre: o };
 }
@@ -188,11 +191,23 @@ function jouer(q, t, o = {}) {
   q.ombre.visible = !o.sansOmbre;
 }
 
-// ---- Monsieur Micron: 12 cm, a violet suit, a bow tie, an orange moustache and a hat bigger than his ideas
-const MICRON = bloc({ peau: "#F0C8A8", haut: "#7A4AB8", bas: "#4A2E7A", chaussures: "#2A1E1A", sourcils: "#B85A22", moustache: "#D8702E", taille: 0.088, grosseTete: 1.5 });
-const CHAPEAU = new THREE.Group(); MICRON.tete.add(CHAPEAU);
-{ const n = M("#2E3458"); boite(CHAPEAU, n, 1.16, 0.1, 1.12, 0, 0, 0); boite(CHAPEAU, n, 0.78, 0.56, 0.76, 0, 0.32, 0); boite(CHAPEAU, M(JAUNE), 0.8, 0.14, 0.78, 0, 0.13, 0); }
-boite(MICRON.corps, M(JAUNE), 0.2, 0.2, 0.1, -0.15, 1.86, 0.3).rotation.z = 0.3; boite(MICRON.corps, M(JAUNE), 0.2, 0.2, 0.1, 0.15, 1.86, 0.3).rotation.z = -0.3; boite(MICRON.corps, M("#E8A020"), 0.12, 0.12, 0.12, 0, 1.86, 0.31); boite(MICRON.corps, M("#FFFFFF"), 0.4, 0.7, 0.02, 0, 1.52, 0.28);
+// ---- Monsieur Micron: 12 cm, a block caricature of a president: navy suit, thin dark tie, side-swept brown hair, blue eyes, strong nose
+const MICRON = bloc({ peau: "#F2CBAE", haut: "#22315E", bas: "#1E2A50", chaussures: "#15151B", sourcils: "#5A4230", yeux: "#4E9BE0", rides: "#DDAE90", taille: 0.088, grosseTete: 1.5 });
+MICRON.tete.scale.set(1.4, 1.58, 1.42); MICRON.ht = 0.45 * 1.58;
+const CHEVEUX = new THREE.Group(); MICRON.tete.add(CHEVEUX);
+{ const a = M("#6A4C34"), b = M("#7E5C40"), gris = M("#8C7460");
+  boite(CHEVEUX, a, 0.92, 0.5, 0.2, 0, 0.66, -0.36);                                    // back of the head
+  boite(CHEVEUX, a, 0.9, 0.13, 0.74, 0, 0.93, -0.08);                                   // top
+  boite(CHEVEUX, a, 0.06, 0.34, 0.5, -0.45, 0.72, -0.12); boite(CHEVEUX, a, 0.06, 0.34, 0.5, 0.45, 0.72, -0.12);
+  boite(CHEVEUX, gris, 0.05, 0.3, 0.14, -0.445, 0.52, 0.14); boite(CHEVEUX, gris, 0.05, 0.3, 0.14, 0.445, 0.52, 0.14);   // sideburns
+  const m1 = boite(CHEVEUX, b, 0.62, 0.17, 0.3, 0.06, 0.95, 0.28); m1.rotation.z = 0.1; // the front lock, swept to the side, high temples
+  const m2 = boite(CHEVEUX, a, 0.4, 0.12, 0.34, 0.16, 1.05, 0.2); m2.rotation.z = 0.14;
+  const p = M("#F2CBAE"), q = M("#E6B898");
+  boite(MICRON.tete, p, 0.1, 0.2, 0.12, 0, 0.46, 0.45); boite(MICRON.tete, q, 0.14, 0.08, 0.15, 0, 0.36, 0.46);          // nose
+  boite(MICRON.tete, p, 0.05, 0.18, 0.12, -0.455, 0.42, 0.0); boite(MICRON.tete, p, 0.05, 0.18, 0.12, 0.455, 0.42, 0.0); // ears
+  const c = MICRON.corps; boite(c, M("#FFFFFF"), 0.36, 0.72, 0.02, 0, 1.63, 0.28); boite(c, M("#131B3A"), 0.12, 0.66, 0.03, 0, 1.6, 0.285); boite(c, M("#131B3A"), 0.15, 0.1, 0.05, 0, 1.92, 0.285);
+  for (const k of [-1, 1]) { const rv = boite(c, M("#2E4078"), 0.13, 0.66, 0.03, k * 0.2, 1.66, 0.285); rv.rotation.z = -k * 0.2; }
+  ["#3E5CB0", "#FFFFFF", "#E0484A"].forEach((k, n) => boite(c, M(k), 0.04, 0.08, 0.02, 0.32 + n * 0.04, 1.72, 0.285)); }   // flag pin
 const ECHARPE = new THREE.Group(); MICRON.corps.add(ECHARPE);
 ["#3E5CB0", "#FFFFFF", "#E0484A"].forEach((c, i) => { const b = boite(ECHARPE, M(c), 0.13, 1.35, 0.62 + i * 0.014, -0.12 + i * 0.13, 1.5, 0); b.rotation.z = -0.6; });
 const teteMicron = () => teteDe(MICRON);
@@ -351,8 +366,9 @@ const vers = (x, z, a, b) => Math.atan2(a - x, b - z);
 function scene3d(t) {
   const m = moments(); lumiere(ambiance(t));
   [MICRON, BOULANGER, TOM, MAMIE, PRESENT, ...VOISINS].forEach(q => (q.g.visible = false));
+  PANNEAU.m.visible = t >= m.regle;
   [POULE.g, MEGA.g, GODASSE, REGLE, TEL, ENVELOPPE, BUISSON, NUAGE, MICRO, PODIUM, TABLE, SCORE, ...PANC, ...PANC_P, ...ETOILES].forEach(o => (o.visible = false));
-  CHAPEAU.position.set(0, 0.94, 0); CHAPEAU.rotation.set(0, 0, 0); ECHARPE.visible = false; TOQUE.position.set(0, 0.86, 0); TOQUE.rotation.set(0, 0, 0); BONNET.position.set(0, 0.84, 0); BONNET.rotation.set(0, 0, 0);
+  ECHARPE.visible = false; TOQUE.position.set(0, 0.86, 0); TOQUE.rotation.set(0, 0, 0); BONNET.position.set(0, 0.84, 0); BONNET.rotation.set(0, 0, 0);
   AFFICHES.forEach(a => (a.g.visible = a.q === "poule" ? true : t >= S("b2") - 0.1));
   MER.material.map.offset.set(t * 0.004, t * 0.006);
 
@@ -360,7 +376,7 @@ function scene3d(t) {
   if (t < S("n2")) {
     const mic = { x: M0[0], z: M0[1] };
     if (t < m.regle) jouer(MICRON, t, { ...mic, hanches: true, face: "fier" });
-    else if (t < m.mairie) { jouer(MICRON, t, { ...mic, hanches: true, face: "normal", teteY: 0.5 * Math.sin(t * 2.4) }); REGLE.visible = true; REGLE.position.set(0.16, 0, 5.94); REGLE.rotation.y = 0.1; }
+    else if (t < m.mairie) { jouer(MICRON, t, { ...mic, hanches: true, face: "normal", teteY: 0.5 * Math.sin(t * 2.4) }); REGLE.visible = true; REGLE.position.set(0.16, 0, 5.94); REGLE.rotation.y = 0.1; REGLE.scale.setScalar(0.82); }
     else if (t < S("mi1")) jouer(MICRON, t, { ...mic, ry: Math.PI, hanches: true, teteX: -0.35 });
     else if (t < m.pied) { const s = Math.abs(Math.sin((t - m.enbas) * 8)); jouer(MICRON, t, { ...mic, salut: t < m.enbas, brasLeves: t >= m.enbas, saut: t >= m.enbas ? 0.9 * s : 0, bouche: parle("mi1", t) ? (t >= m.enbas ? 2 : 1) : 0, face: t > fe("mi1") ? "peur" : t >= m.enbas ? "surpris" : "content", teteX: t > fe("mi1") ? -0.5 : 0 }); }
     else if (t < S("b1")) jouer(MICRON, t, { ...mic, z: M0[1] + 0.02, rx: Math.PI / 2 - 0.12, y: 0.03, ry: 0, affole: true, face: "douleur", bouche: 2, teteX: -1.35, sansOmbre: true });
@@ -605,7 +621,7 @@ scene("tout", {
     const f = m.noir + 0.1, bas = EP.DUREE - 0.45;
     texte("TU VOTES", CX, 560, 92, t, f, { fin: bas }); texte("POUR QUI ?", CX, 670, 112, t, f + 0.1, { couleur: JAUNE, fin: bas });
     texte("MICRON", CX, 850, 88, t, f + 0.3, { couleur: VIOLET, fin: bas }); texte("OU", CX, 935, 52, t, f + 0.4, { fin: bas }); texte("BERNADETTE", CX, 1020, 88, t, f + 0.5, { couleur: BLEU, fin: bas });
-    texte("PARODIE", CX, 1190, 52, t, f + 0.5, { alpha: 0.85, fin: bas }); texte("PERSONNAGES INVENTÉS", CX, 1260, 52, t, f + 0.5, { alpha: 0.85, fin: bas }); texte("VOIX : SYNTHÈSE IA", CX, 1330, 52, t, f + 0.6, { alpha: 0.85, fin: bas });
+    texte("PARODIE", CX, 1190, 52, t, f + 0.5, { alpha: 0.85, fin: bas }); texte("HISTOIRE INVENTÉE", CX, 1260, 52, t, f + 0.5, { alpha: 0.85, fin: bas }); texte("VOIX : SYNTHÈSE IA", CX, 1330, 52, t, f + 0.6, { alpha: 0.85, fin: bas });
   },
 });
 // ---------------------------------------------------------------- sound

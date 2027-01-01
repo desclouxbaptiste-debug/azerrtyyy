@@ -1,6 +1,6 @@
 # Monsieur Micron veut être maire (≈ 1 min 30)
 
-Personnage inventé, 12 cm de haut. Voix (ElevenLabs, eleven_v4) :
+Caricature en blocs, 12 cm de haut. Voix (ElevenLabs, eleven_v4) :
 narrateur Pierre tNzBzSLJ9eF9PpvcnIms ; Micron Gustave hVuyNYwcPvLM72slAVa0 ; Mamie Josette Grandma Clo EMuO6fFLrXKOryHzij6K ;
 présentateur Arnaud C4TrIysi6hK6vchin9Os ; boulanger Grégoire 6tFn0TWkv3WjwG4KPmEk ; Tom Zak xU6On3LjUXqeTQyn96xT.
 Sons : sons/projet.mp3 (« Parce que c'est notre projet ! », le mégaphone) ; sons/nua.mp3 (les cris de douleur, trois fois).
@@ -15,3 +15,5 @@ Sons : sons/projet.mp3 (« Parce que c'est notre projet ! », le mégaphone) ; s
 8. Fête, il est élu. Le soir, il partage la chaise avec la poule. « C'est beau, hein ? » « Mais qu'est-ce que tu me baragouines ? » La poule s'assoit sur lui : CRI. Coupé.
 
 Poule : sons/baragouines.mp3 (TK78, myinstants), coupé avant les insultes. Les répliques découpées sont dans voix/, le montage dans script.json.
+
+Look de Micron : caricature en blocs d'Emmanuel Macron (demande de l'utilisateur), signalée « PARODIE ». Le nom reste Micron et la voix n'imite pas la sienne.
