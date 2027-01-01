@@ -48,7 +48,7 @@
   },
   {
    "id": "h1",
-   "text": "Cot.",
+   "text": "Mais qu'est-ce que tu me baragouines ?",
    "fichier": "voix/h1.wav",
    "par": "el",
    "apres": 0.3
@@ -121,7 +121,7 @@
   },
   {
    "id": "h2",
-   "text": "Cot. Cot cot.",
+   "text": "Mais qu'est-ce que tu me baragouines ? T'es sah dans ce que tu dis, toi ?",
    "fichier": "voix/h2.wav",
    "par": "el",
    "apres": 0.1
@@ -194,14 +194,14 @@
    "text": "C'est beau, hein ?",
    "fichier": "voix/mi3.wav",
    "par": "el",
-   "apres": 0.25
+   "apres": 0.55
   },
   {
    "id": "h3",
-   "text": "Cot.",
+   "text": "Mais qu'est-ce que tu me baragouines ?",
    "fichier": "voix/h3.wav",
    "par": "el",
-   "apres": 0.3
+   "apres": 0.6
   },
   {
    "id": "cri3",

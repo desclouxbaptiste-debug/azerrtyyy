@@ -9,9 +9,9 @@ Sons : sons/projet.mp3 (« Parce que c'est notre projet ! », le mégaphone) ; s
 2. Toujours rien. Sa rivale : Bernadette, une poule, maire depuis douze ans. « Elle n'a jamais rien promis. Donc elle n'a jamais menti. »
 3. Il trouve un mégaphone qui ne sait dire qu'une phrase : PROJET. Première musique, épique. Tout le village se retourne.
 4. Campagne, musique joyeuse. Prix du pain ? PROJET. Le wifi ? PROJET. « Il a raison ! » « J'ai deux barres ! »
-5. Débat télé, musique de duel. Le bilan de la poule : « Cot. » La réponse de Micron : PROJET. Le micro tombe sur le pied du présentateur : CRI. « Un débat d'un très haut niveau ! »
+5. Débat télé, musique de duel. Le bilan de la poule : « Mais qu'est-ce que tu me baragouines ? T'es sah dans ce que tu dis, toi ? » La réponse de Micron : PROJET. Le micro tombe sur le pied du présentateur : CRI. « Un débat d'un très haut niveau ! »
 6. Égalité parfaite, il reste le bulletin de Mamie Josette. Western. « C'est quoi, le projet ? » La musique s'arrête net, le mégaphone n'a plus de batterie.
 7. Musique triste. Micron avoue : il voulait juste la chaise du maire, parce que de là-haut on voit la mer. « Fallait le dire plus tôt, mon petit. »
-8. Fête, il est élu. Le soir, il partage la chaise avec la poule. « C'est beau, hein ? » La poule s'assoit sur lui : CRI. Coupé.
+8. Fête, il est élu. Le soir, il partage la chaise avec la poule. « C'est beau, hein ? » « Mais qu'est-ce que tu me baragouines ? » La poule s'assoit sur lui : CRI. Coupé.
 
-Poule : Agathe kuhfKSumgV0xTgtZhfIY. Les répliques découpées sont dans voix/, le montage dans script.json.
+Poule : sons/baragouines.mp3 (TK78, myinstants), coupé avant les insultes. Les répliques découpées sont dans voix/, le montage dans script.json.

@@ -319,7 +319,7 @@ const macro = (pos, cible, fov = 45, pos2, cible2, fov2) => u => ({ ...glisse({ 
 const motsDe = id => EP.SEG[id].sentences.flatMap(s => s.words);
 const parle = (id, t) => { if (t < S(id) || t > EP.SEG[id].next) return 0; for (const w of motsDe(id)) if (t >= w.s - 0.03 && t <= w.e + 0.02) return 1; return 0; };
 const dans = (t, ...ids) => ids.some(id => t >= S(id) && t < E(id));
-const DUREES = { projet: 2.35, cri1: 2.9, cri2: 2.3, cri3: 1.7, h1: 0.8, h2: 1.9, h3: 1.5 };   // the real length of the sounds without clear words
+const DUREES = { projet: 2.35, cri1: 2.9, cri2: 2.3, cri3: 1.7 };   // the real length of the sounds without clear words
 const fe = id => (DUREES[id] || (id.startsWith("pj") && DUREES.projet) ? S(id) + (DUREES[id] || DUREES.projet) : motsDe(id).at(-1).e);
 const sonne = (id, t) => t >= S(id) && t < fe(id);
 const nieme = (id, w, n) => { const l = motsDe(id).filter(x => x.w.toLowerCase().startsWith(w)); return (l[n] || l.at(-1)).s; };
@@ -380,7 +380,7 @@ function scene3d(t) {
   // ---- 2. Bernadette
   if (entre(t, S("n2"), S("n3"))) {
     PODIUM.visible = true; const ec = clamp((t - m.promis) / 3);
-    animerPoule(t, { x: 0, y: 1.39, z: -10.5, ech: 1.35, mode: sonne("h1", t) ? "drame" : t < m.bern ? "normal" : t < m.maire ? "drame" : "normal", parle: sonne("h1", t), teteY: t < m.bern ? 0.5 * Math.sin(t * 1.8) : t < m.promis ? 0.25 : 0, teteZ: t >= m.promis ? 0.12 * ec : 0, ailes: false });
+    animerPoule(t, { x: 0, y: 1.39, z: -10.5, ech: 1.35, mode: sonne("h1", t) ? "drame" : t < m.bern ? "normal" : t < m.maire ? "drame" : "normal", parle: parle("h1", t), teteY: t < m.bern ? 0.5 * Math.sin(t * 1.8) : t < m.promis ? 0.25 : 0, teteZ: t >= m.promis ? 0.12 * ec : 0, ailes: false });
     if (t < m.bern) foule(t, [[-2.2, -6.2], [1.9, -6.6], [-0.6, -5.0], [2.9, -4.6], [-3.4, -4.4], [0.9, -4.2]], (i, x, z) => ({ ry: Math.PI + vers(x, z, 0, -10.5) * 0 + 0.1 * Math.sin(i), tient: i < 3, brasLeves: i >= 3, saut: 0.14 * Math.abs(Math.sin(t * 7 + i)), face: "etoiles" }));
     if (t < m.bern) PANC_P.forEach((p, i) => porter(p, VOISINS[i]));
   }
@@ -415,7 +415,7 @@ function scene3d(t) {
   // ---- 5. the debate
   if (entre(t, S("p1"), S("n5"))) {
     const mal = t >= m.micro && t < S("p3"), a = t - m.micro;
-    animerPoule(t, { x: TV - 1.95, y: 1.6, z: 0.05, ry: dans(t, "h2") ? 0.1 : 0.45, mode: dans(t, "h2") ? "drame" : sonne("cri2", t) ? "content" : "normal", parle: sonne("h2", t) && !entre(t, S("h2") + 0.72, S("h2") + 0.95), penche: dans(t, "h2") ? 0.08 : 0, teteX: dans(t, "h2") ? -0.12 : 0 });
+    animerPoule(t, { x: TV - 1.95, y: 1.6, z: 0.05, ry: dans(t, "h2") ? 0.1 : 0.45, mode: dans(t, "h2") ? "drame" : sonne("cri2", t) ? "content" : "normal", parle: parle("h2", t), penche: dans(t, "h2") ? 0.08 : 0, teteX: dans(t, "h2") ? -0.12 : 0 });
     mega(t, TV + 1.72, PILE - 0.1, 0.02, -0.85, "pj4", { face: sonne("pj4", t) ? "fier" : t < S("p2") ? "peur" : mal ? "surpris" : "normal", teteY: t < S("p2") ? -0.5 : t < S("pj4") ? 0.5 : 0 });
     jouer(PRESENT, t, { x: TV, z: 1.5, bouche: mal ? 2 : parle("p1", t) || parle("p2", t) || parle("p3", t), face: mal ? "douleur" : t >= S("p3") ? "etoiles" : sonne("pj4", t) ? "surpris" : dans(t, "h2") ? "emu" : "normal", ry: mal ? 0.12 * Math.sin(a * 9) : dans(t, "p1", "h2") ? -0.45 : t < S("cri2") ? 0.5 : 0, pied: mal ? 0.5 * clamp(a / 0.12) : 0, saut: mal ? 0.3 * Math.abs(Math.sin(a * 9)) : 0, affole: mal, teteX: mal ? -0.25 : 0, ecarte: t >= S("p3"), tend: false });
     const tb = S("pj4") + 1.0; MICRO.visible = true; if (t < tb) MICRO.position.set(TV + 0.5, 12, 2.0); else if (t < m.micro) { const k = (t - tb) / (m.micro - tb); MICRO.position.set(TV + 0.5 - 0.24 * k, lerp(5.0, 0.55, k * k), 2.0); MICRO.rotation.z = 0.5 * k; } else { const k = Math.min(1, a / 0.6); MICRO.position.set(TV + 0.26 + 1.0 * k, 0.28 + 0.9 * Math.sin(k * Math.PI), 2.0 + 0.8 * k); MICRO.rotation.z = 0.5 + 1.1 * k; } if (t < tb) MICRO.rotation.z = 0.06 * Math.sin(t * 2);
@@ -448,7 +448,7 @@ function scene3d(t) {
     ECHARPE.visible = true; const arr = clamp((t - m.decision) / 1.7), a = t - m.assise, pose = t < m.assise - 0.45 ? 0 : clamp((t - m.assise + 0.45) / 0.45);
     const hx = lerp(0.34, -0.3, doux(pose)), hy = ASSISE + 0.55 * Math.sin(pose * Math.PI) + (pose >= 1 ? 0.1 : 0);
     const finale = t >= m.assise;
-    animerPoule(t, { x: CH[0] + lerp(2.6, hx, doux(arr)), y: arr < 1 ? lerp(CH[1], ASSISE, clamp((arr - 0.7) / 0.3)) + 0.3 * Math.sin(clamp((arr - 0.6) / 0.4) * Math.PI) : hy, z: CH[2] + 0.12, ry: arr < 1 ? -1.1 * (1 - arr) : 0, marche: arr < 1 ? 1 : 0, assise: arr >= 1 && (pose === 0 || pose >= 1), ailes: pose > 0 && pose < 1, mode: finale ? "ferme" : dans(t, "h3") ? "ferme" : dans(t, "mi3") ? "emu" : "normal", parle: t >= S("h3") + 0.85 && sonne("h3", t), teteY: dans(t, "h3") && t < S("h3") + 0.9 ? -0.5 : 0, teteX: dans(t, "h3") && t < S("h3") + 0.8 ? -0.2 : 0 });
+    animerPoule(t, { x: CH[0] + lerp(2.6, hx, doux(arr)), y: arr < 1 ? lerp(CH[1], ASSISE, clamp((arr - 0.7) / 0.3)) + 0.3 * Math.sin(clamp((arr - 0.6) / 0.4) * Math.PI) : hy, z: CH[2] + 0.12, ry: arr < 1 ? -1.1 * (1 - arr) : 0, marche: arr < 1 ? 1 : 0, assise: arr >= 1 && (pose === 0 || pose >= 1), ailes: pose > 0 && pose < 1, mode: finale ? "ferme" : dans(t, "h3") ? "ferme" : dans(t, "mi3") ? "emu" : "normal", parle: parle("h3", t), teteY: t >= S("h3") - 0.3 && t < fe("h3") + 0.12 ? -0.5 : 0, teteX: t >= S("h3") - 0.3 && t < fe("h3") + 0.12 ? 0.12 : 0 });
     if (!finale) jouer(MICRON, t, { x: CH[0] - 0.3, y: ASSISE - 0.05, z: CH[2] + 0.34, assis: true, face: dans(t, "mi3") ? "emu" : "content", bouche: parle("mi3", t), teteY: dans(t, "h3") ? 0.35 : dans(t, "mi3") && t > mot("mi3", "hein", 0.6) ? 0.6 : 0, teteZ: dans(t, "h3") ? 0.1 : 0, sansOmbre: true });
     else jouer(MICRON, t, { x: CH[0] - 0.3, y: ASSISE + 0.06, z: CH[2] + 0.36, rx: Math.PI / 2 - 0.12, teteX: -1.35, affole: true, face: "douleur", bouche: 2, sansOmbre: true });
     void a;
@@ -495,7 +495,7 @@ function plans() {
     P(m.bern, camTete(POULE, 2.7, 2.3, { dy: -0.55, cy: 0.0, dry: 0.35, fov: 40 })),
     P(m.maire, glisse({ pos: [2.3, 2.0, -5.6], cible: [0, 2.55, -10.5], fov: 40 }, { pos: [-1.5, 2.0, -5.6], cible: [0, 2.55, -10.5], fov: 38 })),
     P(m.promis, camTete(POULE, 3.0, 1.7, { dy: 0.0, cy: 0.12, fov: 38 })),
-    P(S("h1") - 0.03, camTete(POULE, 1.45, 1.35, { dy: 0.0, cy: 0.06, fov: 42 })),
+    P(S("h1") - 0.03, camTete(POULE, 1.85, 1.7, { dy: 0.0, cy: 0.1, fov: 42 })),
     // 3
     P(S("n3") - 0.05, macro([gx + 1.9, 0.5, gz + 2.3], [gx + 0.7, 0.28, gz + 0.5], 44, [gx + 1.75, 0.42, gz + 1.95], [gx + 0.5, 0.3, gz + 0.35], 44)),
     P(m.seule, macro([gx + 1.05, 0.5, gz - 0.95], [gx + 0.02, 0.4, gz - 0.1], 42, [gx + 0.78, 0.47, gz - 0.7], [gx - 0.02, 0.4, gz - 0.14], 40)),
@@ -536,7 +536,7 @@ function plans() {
     // 8
     P(m.decision, glisse({ pos: [3.4, 15.2, -7.0], cible: [0.4, 13.9, -15], fov: 42 }, { pos: [1.5, 14.6, -8.4], cible: [0.1, 13.8, -15], fov: 40 })),
     P(S("mi3") - 0.1, glisse({ pos: [0.1, H0 + 0.95, CH[2] - 4.0], cible: [0, H0 + 0.62, CH[2]], fov: 44, near: 0.05 }, { pos: [0.05, H0 + 0.9, CH[2] - 3.5], cible: [0, H0 + 0.62, CH[2]], fov: 44 })),
-    P(S("h3") - 0.05, macro([0.1, H0 + 0.6, CH[2] + 3.5], [0.04, H0 + 0.62, CH[2] + 0.1], 40, [0.05, H0 + 0.55, CH[2] + 3.1], [0.02, H0 + 0.6, CH[2] + 0.1], 40)),
+    P(S("h3") - 0.35, macro([0.1, H0 + 0.6, CH[2] + 3.5], [0.04, H0 + 0.62, CH[2] + 0.1], 40, [0.05, H0 + 0.55, CH[2] + 3.1], [0.02, H0 + 0.6, CH[2] + 0.1], 40)),
     P(m.assise + 0.4, macro([-0.25, H0 + 0.3, CH[2] + 1.7], [-0.3, H0 + 0.22, CH[2] + 0.4], 42, [-0.28, H0 + 0.26, CH[2] + 1.25], [-0.3, H0 + 0.2, CH[2] + 0.4], 40)),
   ].sort((a, b) => a.t0 - b.t0);
 }
@@ -585,14 +585,14 @@ scene("tout", {
     nar("SA RIVALE", "TRÈS POPULAIRE", S("n2"), mot("n2", "très", 0.7) - 0.1, m.bern - 0.2);
     nar("BERNADETTE", "MAIRE DEPUIS 12 ANS", m.bern + 0.05, m.maire + 0.1, m.promis - 0.25, { c1: BLEU });
     nar("JAMAIS RIEN PROMIS…", "… JAMAIS MENTI.", m.promis + 0.1, m.menti + 0.15, E2("n2"));
-    lui("h1", "BERNADETTE :", "« COT. »", null, BLEU, S("n3") - 0.3);
+    lui("h1", "BERNADETTE :", "« MAIS QU'EST-CE QUE", "TU ME BARAGOUINES ? »", BLEU, S("n3") - 0.3);
     nar("IL TROUVE", "UN MÉGAPHONE", m.trouve - 0.5, m.trouve, m.seule - 0.25);
     nar("IL NE SAIT DIRE", "QU'UNE SEULE PHRASE", m.seule + 0.3, mot("n3", "seule", 4) - 0.15, E2("n3"));
     projet(t); batterie(t);
     lui("b2", "LE BOULANGER :", "« ET LE PRIX", "DU PAIN, ALORS ? »"); lui("b3", "LE BOULANGER :", "« IL A RAISON ! »", null);
     lui("t1", "TOM :", "« VOUS ALLEZ RÉPARER", "LE WIFI ? »", VERT); lui("t2", "TOM :", "« J'AI DEUX BARRES ! »", null, VERT);
     nar("C'EST QUOI, LE PROJET ?", "PERSONNE NE SAIT.", S("n4") + 0.1, S("n4") + 0.35, mot("n4", "Mais", 2) - 0.3); nar("TOUT LE MONDE", "EST POUR.", mot("n4", "Mais", 2) + 0.05, mot("n4", "pour", 2.8) - 0.1, E2("n4"));
-    lui("p1", "LE PRÉSENTATEUR :", "« VOTRE BILAN ? »", null); lui("h2", "BERNADETTE :", "« COT. COT COT. »", null, BLEU); lui("p2", "LE PRÉSENTATEUR :", "« VOTRE RÉPONSE ? »", null);
+    lui("p1", "LE PRÉSENTATEUR :", "« VOTRE BILAN ? »", null); lui("h2", "BERNADETTE :", "« MAIS QU'EST-CE QUE", "TU ME BARAGOUINES ? »", BLEU, mot("h2", "T'es", 1.35) - 0.25); { const a = mot("h2", "T'es", 1.35) - 0.02; texte("BERNADETTE :", CX, 300, 52, t, a, { fin: E2("h2"), couleur: BLEU }); texte("« T'ES SAH DANS CE", CX, 390, ajuste("« T'ES SAH DANS CE", 80), t, a, { fin: E2("h2") }); texte("QUE TU DIS, TOI ? »", CX, 485, ajuste("QUE TU DIS, TOI ? »", 80), t, a + 0.1, { fin: E2("h2") }); } lui("p2", "LE PRÉSENTATEUR :", "« VOTRE RÉPONSE ? »", null);
     lui("p3", "LE PRÉSENTATEUR :", "« UN DÉBAT D'UN", "TRÈS HAUT NIVEAU ! »");
     nar("50 VOIX PARTOUT", null, mot("n5", "cinquante", 1) - 0.1, 0, m.reste - 0.25); nar("IL RESTE", "1 BULLETIN", m.reste + 0.05, mot("n5", "seul", 3) - 0.1, E2("n5"));
     lui("m1", "MAMIE JOSETTE :", "« C'EST QUOI,", "LE PROJET ? »", "#FFB0D0", fe("m1") + 0.45);
@@ -600,7 +600,7 @@ scene("tout", {
     texte("« DE LÀ-HAUT…", CX, 390, 80, t, m.haut + 0.1, { fin: E2("mi2") }); texte("ON VOIT LA MER. »", CX, 485, 80, t, mot("mi2", "on", 4.4) - 0.1, { fin: E2("mi2"), couleur: BLEU });
     lui("m2", "MAMIE JOSETTE :", "« FALLAIT LE DIRE", "PLUS TÔT, MON PETIT. »", "#FFB0D0");
     nar("MICRON EST ÉLU !", null, S("n6") + 0.05, 0, m.decision - 0.05, { c1: JAUNE, t1: 104 }); nar("SA 1RE DÉCISION :", "PARTAGER LA CHAISE", m.decision + 0.1, mot("n6", "partager", 2.8) - 0.1, E2("n6"));
-    lui("mi3", "MICRON :", "« C'EST BEAU, HEIN ? »", null, VIOLET); lui("h3", "BERNADETTE :", "« COT. »", null, BLEU, m.assise - 0.35);
+    lui("mi3", "MICRON :", "« C'EST BEAU, HEIN ? »", null, VIOLET); lui("h3", "BERNADETTE :", "« MAIS QU'EST-CE QUE", "TU ME BARAGOUINES ? »", BLEU, m.assise - 0.35);
     // end card: a question to answer in the comments
     const f = m.noir + 0.1, bas = EP.DUREE - 0.45;
     texte("TU VOTES", CX, 560, 92, t, f, { fin: bas }); texte("POUR QUI ?", CX, 670, 112, t, f + 0.1, { couleur: JAUNE, fin: bas });
